@@ -1,11 +1,11 @@
 "use client";
 
-// Results: summary strip, filter tabs, one row per bank payment, and the review actions.
-// Decisions (accept a suggestion, or reject) live only in this browser tab. Export writes them to CSV.
+// Results: headline numbers, a payments view (one row per bank credit, with the review queue) and an
+// invoices view (what each invoice has received). Decisions live only in this browser tab; export writes them.
 
 import { Fragment, useMemo, useState } from "react";
 import type { Allocation, AnswerKey, Decision, InvoiceInfo, MatchResponse, Result, Status } from "./types";
-import { rupees, sameAllocations } from "./types";
+import { downloadCsv, rupees, rupeesShort, sameAllocations, toPaise } from "./types";
 
 const STATUS_TEXT: Record<Status, string> = { auto: "Auto", review: "Review", unmatched: "Unmatched" };
 const KIND_TEXT: Record<string, string> = {
@@ -21,8 +21,18 @@ const KIND_TEXT: Record<string, string> = {
   unresolved_payer: "Payer unclear",
   llm_payer: "Payer picked by model",
 };
+const STAGE_TEXT: Record<number, string> = {
+  0: "screening (non-invoice credits)",
+  1: "invoice reference in narration",
+  2: "payer and amount",
+  3: "combinations and short pays",
+  4: "model tie-break",
+};
+const PAGE = 60;
 
 type Filter = Status | "all" | "decided";
+type Sort = "date" | "amount" | "confidence";
+type InvFilter = "all" | "open" | "part" | "paid";
 
 // The match a payment ends with: the engine's auto match, or what the reviewer accepted.
 function finalAllocations(r: Result, d: Decision | undefined): Allocation[] {
@@ -31,23 +41,29 @@ function finalAllocations(r: Result, d: Decision | undefined): Allocation[] {
   return r.status === "auto" ? r.allocations : [];
 }
 
-function invoiceList(allocs: Allocation[], inv: InvoiceInfo, total: number) {
-  if (!allocs.length) return <span className="muted">none</span>;
-  const customer = inv[allocs[0].invoice_id]?.customer;
-  const sum = allocs.reduce((s, a) => s + a.amount, 0);
+function sum(allocs: Allocation[]) {
+  return allocs.reduce((s, a) => s + a.amount, 0);
+}
+
+function Meter({ value, status }: { value: number; status: Status }) {
+  const pct = Math.round(value * 100);
   return (
-    <span>
-      {customer && <span className="cust">{customer}: </span>}
-      {allocs.map((a) => a.invoice_id).join(", ")}
-      {sum !== total && <span className="muted"> ({rupees(sum)} applied)</span>}
+    <span className="meter" title={`Confidence ${pct}%`}>
+      <span className="meter-track"><span className={`meter-fill ${status}`} style={{ width: `${pct}%` }} /></span>
+      <span className="meter-num">{pct}%</span>
     </span>
   );
 }
 
 export default function Results({ data, answers, label }: { data: MatchResponse; answers: AnswerKey | null; label: string }) {
+  const [view, setView] = useState<"payments" | "invoices">("payments");
   const [filter, setFilter] = useState<Filter>("all");
+  const [sort, setSort] = useState<Sort>("date");
+  const [query, setQuery] = useState("");
+  const [limit, setLimit] = useState(PAGE);
   const [open, setOpen] = useState<string | null>(null);
   const [decisions, setDecisions] = useState<Record<string, Decision>>({});
+  const [invFilter, setInvFilter] = useState<InvFilter>("open");
   const { results, invoices, summary, llm } = data;
 
   const decide = (id: string, d: Decision | null) =>
@@ -58,15 +74,49 @@ export default function Results({ data, answers, label }: { data: MatchResponse;
       return next;
     });
 
-  const shown = useMemo(
-    () =>
-      results.filter((r) =>
-        filter === "all" ? true : filter === "decided" ? decisions[r.payment_id] : r.status === filter
-      ),
-    [results, filter, decisions]
-  );
+  // ---- Totals for the headline strip -------------------------------------------------------------
+  const totals = useMemo(() => {
+    const amt = { auto: 0, review: 0, unmatched: 0 } as Record<Status, number>;
+    let applied = 0, accepted = 0, rejected = 0, decidedReview = 0;
+    for (const r of results) {
+      amt[r.status] += r.amount;
+      const d = decisions[r.payment_id];
+      const fin = sum(finalAllocations(r, d));
+      applied += fin;
+      if (d?.kind === "accept") accepted += fin;
+      if (d?.kind === "reject" && r.status === "auto") rejected += r.amount;
+      if (r.status === "review" && d) decidedReview += 1;
+    }
+    const all = amt.auto + amt.review + amt.unmatched;
+    return { amt, all, applied, accepted, rejected, decidedReview };
+  }, [results, decisions]);
 
-  // Only for the samples: how many auto matches agree with the answer key.
+  // ---- Invoice ledger: what each invoice has received from final allocations ----------------------
+  const ledger = useMemo(() => {
+    const rows = Object.entries(invoices).map(([id, v]) => ({
+      id, customer: v.customer, date: v.date, amount: toPaise(v.amount), applied: 0, payments: [] as string[],
+    }));
+    const byId = new Map(rows.map((r) => [r.id, r]));
+    for (const r of results) {
+      for (const a of finalAllocations(r, decisions[r.payment_id])) {
+        const row = byId.get(a.invoice_id);
+        if (!row) continue;
+        row.applied += a.amount;
+        row.payments.push(r.payment_id);
+      }
+    }
+    const state = (x: (typeof rows)[number]): InvFilter =>
+      x.applied === 0 ? "open" : x.applied >= x.amount ? "paid" : "part";
+    const counts = { all: rows.length, open: 0, part: 0, paid: 0 } as Record<InvFilter, number>;
+    let outstanding = 0;
+    for (const x of rows) {
+      counts[state(x)] += 1;
+      outstanding += Math.max(0, x.amount - x.applied);
+    }
+    return { rows, state, counts, outstanding };
+  }, [invoices, results, decisions]);
+
+  // ---- Answer key check (samples only) -------------------------------------------------------------
   const keyCheck = useMemo(() => {
     if (!answers) return null;
     const autos = results.filter((r) => r.status === "auto");
@@ -74,113 +124,302 @@ export default function Results({ data, answers, label }: { data: MatchResponse;
     return { right: right.length, total: autos.length };
   }, [results, answers]);
 
-  const reviewLeft = results.filter((r) => r.status === "review" && !decisions[r.payment_id]).length;
+  // ---- Payments list: filter, search, sort ---------------------------------------------------------
+  const counts: Record<Filter, number> = {
+    all: results.length, auto: summary.auto, review: summary.review, unmatched: summary.unmatched,
+    decided: Object.keys(decisions).length,
+  };
+  const q = query.trim().toLowerCase();
+  const shown = useMemo(() => {
+    const list = results.filter((r) => {
+      if (filter === "decided" ? !decisions[r.payment_id] : filter !== "all" && r.status !== filter) return false;
+      if (!q) return true;
+      const hay = [r.payment_id, r.narration, r.payer, rupees(r.amount), String(r.amount / 100),
+        ...r.allocations.map((a) => a.invoice_id), ...r.suggestions.flatMap((s) => s.allocations.map((a) => a.invoice_id)),
+        ...r.suggestions.flatMap((s) => s.allocations.map((a) => invoices[a.invoice_id]?.customer ?? ""))].join(" ").toLowerCase();
+      return hay.includes(q);
+    });
+    if (sort === "amount") list.sort((a, b) => b.amount - a.amount);
+    else if (sort === "confidence") list.sort((a, b) => a.confidence - b.confidence);
+    return list;
+  }, [results, filter, decisions, q, sort, invoices]);
 
-  function exportCsv() {
-    const rows = [["payment_id", "date", "payment_amount", "engine_status", "decision", "invoice_id", "allocated_amount", "reason"]];
+  const openReviewShown = shown.filter((r) => r.status === "review" && !decisions[r.payment_id] && r.suggestions.length);
+  const reviewLeft = summary.review - totals.decidedReview;
+
+  function acceptTopForShown() {
+    setDecisions((prev) => {
+      const next = { ...prev };
+      for (const r of openReviewShown) next[r.payment_id] = { kind: "accept", index: 0 };
+      return next;
+    });
+  }
+
+  // ---- Exports ------------------------------------------------------------------------------------
+  function exportMatches() {
+    const rows: (string | number)[][] = [["payment_id", "date", "narration", "payment_amount", "engine_status", "confidence", "decision", "invoice_id", "customer", "allocated_amount", "reason"]];
     for (const r of results) {
       const d = decisions[r.payment_id];
       const decision = d ? (d.kind === "accept" ? `accepted option ${d.index + 1}` : "rejected") : r.status === "auto" ? "auto" : "open";
       const allocs = finalAllocations(r, d);
-      const base = [r.payment_id, r.date, (r.amount / 100).toFixed(2), r.status, decision];
-      if (!allocs.length) rows.push([...base, "", "", r.reason]);
-      for (const a of allocs) rows.push([...base, a.invoice_id, (a.amount / 100).toFixed(2), r.reason]);
+      const base = [r.payment_id, r.date, r.narration, (r.amount / 100).toFixed(2), r.status, r.confidence.toFixed(2), decision];
+      if (!allocs.length) rows.push([...base, "", "", "", r.reason]);
+      for (const a of allocs) rows.push([...base, a.invoice_id, invoices[a.invoice_id]?.customer ?? "", (a.amount / 100).toFixed(2), r.reason]);
     }
-    const csv = rows.map((row) => row.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
-    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "matches.csv";
-    a.click();
-    URL.revokeObjectURL(url);
+    downloadCsv("matches.csv", rows);
   }
 
+  function exportInvoices() {
+    const rows: (string | number)[][] = [["invoice_id", "customer", "invoice_date", "invoice_amount", "applied", "outstanding", "status", "payments"]];
+    for (const x of ledger.rows) {
+      rows.push([x.id, x.customer, x.date, (x.amount / 100).toFixed(2), (x.applied / 100).toFixed(2),
+        (Math.max(0, x.amount - x.applied) / 100).toFixed(2), ledger.state(x), x.payments.join(" ")]);
+    }
+    downloadCsv("invoices.csv", rows);
+  }
+
+  const pct = (n: number) => (totals.all ? (100 * n) / totals.all : 0);
+  const autoKept = totals.amt.auto - totals.rejected;
+  const unappliedOpen = totals.all - totals.applied;
+
   return (
-    <section className="card">
+    <section className="card results">
       <div className="results-head">
-        <h2>2. Results <span className="muted">{label}, {results.length} payments</span></h2>
-        <button onClick={exportCsv}>Export CSV</button>
+        <div>
+          <h2>Results</h2>
+          <p className="muted small">
+            {label} · {results.length} payments · {Object.keys(invoices).length} invoices · matched in {data.seconds}s
+          </p>
+        </div>
+        <div className="export">
+          <button onClick={exportMatches}>Export matches CSV</button>
+          <button onClick={exportInvoices}>Export invoices CSV</button>
+        </div>
       </div>
 
-      <div className="strip">
+      {/* Headline numbers. The three status tiles double as filters. */}
+      <div className="kpis">
         {(["auto", "review", "unmatched"] as Status[]).map((s) => (
-          <button key={s} className={`stat ${s} ${filter === s ? "on" : ""}`} onClick={() => setFilter(filter === s ? "all" : s)}>
+          <button
+            key={s}
+            className={`kpi ${s} ${view === "payments" && filter === s ? "on" : ""}`}
+            aria-pressed={view === "payments" && filter === s}
+            onClick={() => { setView("payments"); setFilter(filter === s ? "all" : s); setLimit(PAGE); }}
+          >
+            <span className="kpi-label"><i className={`dot ${s}`} />{s === "auto" ? "Auto-matched" : s === "review" ? "Needs review" : "Unmatched"}</span>
             <b>{summary[s]}</b>
-            <span>{STATUS_TEXT[s]}</span>
+            <span className="kpi-sub">
+              {rupeesShort(totals.amt[s])} · {Math.round((100 * summary[s]) / Math.max(1, results.length))}% of payments
+            </span>
+            {s === "review" && summary.review > 0 && (
+              <span className="progress" title={`${totals.decidedReview} of ${summary.review} decided`}>
+                <span style={{ width: `${(100 * totals.decidedReview) / summary.review}%` }} />
+              </span>
+            )}
+            {s === "review" && summary.review > 0 && (
+              <span className="kpi-sub">{reviewLeft ? `${reviewLeft} left to decide` : "All decided"}</span>
+            )}
           </button>
         ))}
+        <div className="kpi neutral">
+          <span className="kpi-label">Invoices settled</span>
+          <b>{ledger.counts.paid}<small> / {ledger.counts.all}</small></b>
+          <span className="kpi-sub">{ledger.counts.part} partly covered · {rupeesShort(ledger.outstanding)} outstanding</span>
+        </div>
         {keyCheck && (
-          <div className="stat key">
-            <b>{keyCheck.right} of {keyCheck.total}</b>
-            <span>auto matches agree with the answer key</span>
+          <div className="kpi neutral keycheck">
+            <span className="kpi-label">Answer key check</span>
+            <b>{keyCheck.right}<small> / {keyCheck.total}</small></b>
+            <span className="kpi-sub">auto matches agree with the sample&apos;s known answers</span>
           </div>
         )}
       </div>
 
+      {/* Where the money went: one bar for all credits received. */}
+      <div className="cashbar" aria-label="Cash received, by outcome">
+        <div className="bar">
+          <span className="seg auto" style={{ width: `${pct(autoKept)}%` }} />
+          <span className="seg accepted" style={{ width: `${pct(totals.accepted)}%` }} />
+          <span className="seg rest" style={{ width: `${pct(unappliedOpen)}%` }} />
+        </div>
+        <div className="legend">
+          <span><i className="dot auto" />Applied automatically {rupeesShort(autoKept)}</span>
+          <span><i className="dot accepted" />Applied by you {rupeesShort(totals.accepted)}</span>
+          <span><i className="dot rest" />Not applied yet {rupeesShort(unappliedOpen)}</span>
+          <span className="muted">of {rupeesShort(totals.all)} received</span>
+        </div>
+      </div>
+
       {llm.requested && (
-        <p className="hint">
+        <p className="note">
           {llm.used
             ? `Model ${llm.model}: ${llm.calls} call(s) answered${llm.failures ? `, ${llm.failures} failed` : ""}.${llm.skipped ? ` ${llm.skipped} payment(s) left to code only because of the per-run cap.` : ""}`
             : llm.note}
         </p>
       )}
 
-      <div className="tabs">
-        {(["all", "auto", "review", "unmatched", "decided"] as Filter[]).map((f) => (
-          <button key={f} className={filter === f ? "on" : ""} onClick={() => setFilter(f)}>
-            {f === "all" ? "All" : f === "decided" ? "Decided by you" : STATUS_TEXT[f as Status]}
-          </button>
-        ))}
-        {reviewLeft > 0 && <span className="muted">{reviewLeft} still to review</span>}
+      <div className="viewswitch" role="tablist">
+        <button role="tab" aria-selected={view === "payments"} className={view === "payments" ? "on" : ""} onClick={() => setView("payments")}>
+          Bank payments <span className="count">{results.length}</span>
+        </button>
+        <button role="tab" aria-selected={view === "invoices"} className={view === "invoices" ? "on" : ""} onClick={() => setView("invoices")}>
+          Invoices <span className="count">{ledger.counts.all}</span>
+        </button>
       </div>
 
-      <div className="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Bank narration</th>
-              <th className="num">Amount</th>
-              <th>Status</th>
-              <th>Matched to</th>
-              <th>Why</th>
-            </tr>
-          </thead>
-          <tbody>
-            {shown.map((r) => {
-              const d = decisions[r.payment_id];
-              const isOpen = open === r.payment_id;
-              const key = answers?.[r.payment_id];
-              const wrongAuto = key && r.status === "auto" && !sameAllocations(r.allocations, key.allocations);
-              return (
-                <Fragment key={r.payment_id}>
-                  <tr className={`row ${isOpen ? "open" : ""}`} onClick={() => setOpen(isOpen ? null : r.payment_id)}>
-                    <td className="nowrap" data-label="Date">{r.date}</td>
-                    <td className="narr" data-label="Narration">{r.narration}</td>
-                    <td className="num" data-label="Amount">{rupees(r.amount)}</td>
-                    <td data-label="Status">
-                      <span className={`badge ${r.status}`}>{STATUS_TEXT[r.status]}</span>
-                      {d && <span className={`badge decided`}>{d.kind === "accept" ? "Accepted" : "Rejected"}</span>}
-                      {wrongAuto && <span className="badge wrong" title="Does not match the answer key">Key differs</span>}
-                    </td>
-                    <td data-label="Matched to">{invoiceList(finalAllocations(r, d), invoices, r.amount)}</td>
-                    <td className="why" data-label="Why">{r.reason}</td>
-                  </tr>
-                  {isOpen && (
-                    <tr className="detail">
-                      <td colSpan={6}>
-                        <Detail r={r} d={d} invoices={invoices} answer={key} onDecide={(x) => decide(r.payment_id, x)} />
-                      </td>
-                    </tr>
-                  )}
-                </Fragment>
-              );
-            })}
-          </tbody>
-        </table>
-        {!shown.length && <p className="muted pad">Nothing here.</p>}
-      </div>
+      {view === "payments" ? (
+        <>
+          <div className="toolbar">
+            <div className="tabs" role="group" aria-label="Filter by status">
+              {(["all", "review", "auto", "unmatched", "decided"] as Filter[]).map((f) => (
+                <button key={f} className={filter === f ? "on" : ""} aria-pressed={filter === f} onClick={() => { setFilter(f); setLimit(PAGE); }}>
+                  {f === "all" ? "All" : f === "decided" ? "Decided by you" : STATUS_TEXT[f as Status]}
+                  <span className="count">{counts[f]}</span>
+                </button>
+              ))}
+            </div>
+            <div className="tools">
+              <input
+                type="search"
+                placeholder="Search payer, narration, invoice, amount"
+                value={query}
+                onChange={(e) => { setQuery(e.target.value); setLimit(PAGE); }}
+                aria-label="Search payments"
+              />
+              <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} aria-label="Sort">
+                <option value="date">Sort: date</option>
+                <option value="amount">Sort: largest amount</option>
+                <option value="confidence">Sort: least confident first</option>
+              </select>
+            </div>
+          </div>
+
+          {openReviewShown.length > 0 && (filter === "review" || filter === "all") && (
+            <div className="bulk">
+              <span>
+                {openReviewShown.length} open review item{openReviewShown.length > 1 ? "s" : ""} in this list. Check a few, then
+                accept the top suggestion for the rest in one go. You can undo any of them.
+              </span>
+              <button onClick={acceptTopForShown}>Accept top suggestion for {openReviewShown.length}</button>
+            </div>
+          )}
+          {counts.decided > 0 && (
+            <div className="bulk subtle">
+              <span>{counts.decided} decision{counts.decided > 1 ? "s" : ""} made in this tab. They are not saved anywhere until you export.</span>
+              <button onClick={() => setDecisions({})}>Clear all decisions</button>
+            </div>
+          )}
+
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Bank narration</th>
+                  <th className="num">Amount</th>
+                  <th>Status</th>
+                  <th>Matched to</th>
+                  <th>Why</th>
+                </tr>
+              </thead>
+              <tbody>
+                {shown.slice(0, limit).map((r) => {
+                  const d = decisions[r.payment_id];
+                  const isOpen = open === r.payment_id;
+                  const key = answers?.[r.payment_id];
+                  const wrongAuto = key && r.status === "auto" && !sameAllocations(r.allocations, key.allocations);
+                  const fin = finalAllocations(r, d);
+                  const toggle = () => setOpen(isOpen ? null : r.payment_id);
+                  return (
+                    <Fragment key={r.payment_id}>
+                      <tr
+                        className={`row ${r.status} ${isOpen ? "open" : ""}`}
+                        onClick={toggle}
+                        onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } }}
+                        tabIndex={0}
+                        aria-expanded={isOpen}
+                      >
+                        <td className="nowrap" data-label="Date">{r.date}</td>
+                        <td className="narr" data-label="Narration">
+                          <span className="payer">{r.payer || "Unknown payer"}</span>
+                          <code>{r.narration}</code>
+                        </td>
+                        <td className="num amt" data-label="Amount">₹{rupees(r.amount)}</td>
+                        <td data-label="Status">
+                          <span className={`badge ${r.status}`}>{STATUS_TEXT[r.status]}</span>
+                          {d && <span className={`badge decided ${d.kind}`}>{d.kind === "accept" ? "Accepted" : "Rejected"}</span>}
+                          {wrongAuto && <span className="badge wrong" title="Does not match the sample's answer key">Key differs</span>}
+                          <Meter value={r.confidence} status={r.status} />
+                        </td>
+                        <td data-label="Matched to">
+                          {fin.length ? (
+                            <InvoiceChips allocs={fin} invoices={invoices} total={r.amount} />
+                          ) : r.status === "review" && !d && r.suggestions.length ? (
+                            <span className="pending">
+                              <span className="muted">{r.suggestions.length} suggestion{r.suggestions.length > 1 ? "s" : ""}</span>
+                              <button
+                                className="mini"
+                                onClick={(e) => { e.stopPropagation(); decide(r.payment_id, { kind: "accept", index: 0 }); }}
+                                title={r.suggestions[0].allocations.map((a) => a.invoice_id).join(", ") || "Hold as advance"}
+                              >
+                                Accept top
+                              </button>
+                            </span>
+                          ) : (
+                            <span className="muted">Nothing applied</span>
+                          )}
+                        </td>
+                        <td className="why" data-label="Why">{r.reason}</td>
+                      </tr>
+                      {isOpen && (
+                        <tr className="detail">
+                          <td colSpan={6}>
+                            <Detail r={r} d={d} invoices={invoices} answer={key} onDecide={(x) => decide(r.payment_id, x)} />
+                          </td>
+                        </tr>
+                      )}
+                    </Fragment>
+                  );
+                })}
+              </tbody>
+            </table>
+            {!shown.length && (
+              <div className="empty-list">
+                <b>No payments match</b>
+                <span className="muted">
+                  {q ? `Nothing found for "${query}".` : filter === "decided" ? "You have not accepted or rejected anything yet." : "This group is empty."}
+                </span>
+                {(q || filter !== "all") && <button onClick={() => { setQuery(""); setFilter("all"); }}>Show all payments</button>}
+              </div>
+            )}
+          </div>
+          {shown.length > limit && (
+            <div className="more">
+              <span className="muted">Showing {limit} of {shown.length}</span>
+              <button onClick={() => setLimit(limit + PAGE * 2)}>Show more</button>
+              <button onClick={() => setLimit(shown.length)}>Show all</button>
+            </div>
+          )}
+        </>
+      ) : (
+        <InvoicesView ledger={ledger} filter={invFilter} setFilter={setInvFilter}
+          onPayment={(id) => { setView("payments"); setFilter("all"); setQuery(id); setOpen(id); }} />
+      )}
     </section>
+  );
+}
+
+function InvoiceChips({ allocs, invoices, total }: { allocs: Allocation[]; invoices: InvoiceInfo; total: number }) {
+  const customer = invoices[allocs[0].invoice_id]?.customer;
+  const applied = sum(allocs);
+  return (
+    <span className="chips">
+      {customer && <span className="cust">{customer}</span>}
+      <span>
+        {allocs.map((a) => <span key={a.invoice_id} className="chip">{a.invoice_id}</span>)}
+      </span>
+      {applied !== total && <span className="muted small">₹{rupees(applied)} applied, ₹{rupees(total - applied)} left over</span>}
+    </span>
   );
 }
 
@@ -188,68 +427,187 @@ function Detail({ r, d, invoices, answer, onDecide }: {
   r: Result; d: Decision | undefined; invoices: InvoiceInfo;
   answer: AnswerKey[string] | undefined; onDecide: (d: Decision | null) => void;
 }) {
+  const llmNote = r.llm
+    ? r.llm.ok
+      ? "The model was consulted on this one."
+      : r.llm.error === "LLM call cap reached"
+        ? "Model skipped (per-run cap reached), so this is the code result."
+        : "The model call failed, so this is the code result."
+    : null;
   return (
     <div className="detail-body">
-      <p className="muted">
-        Payer read as <b>{r.payer || "(none)"}</b>. Decided at stage {r.stage ?? "none"}, confidence {Math.round(r.confidence * 100)}%.
-        {r.llm &&
-          (r.llm.ok
-            ? " The model was consulted."
-            : r.llm.error === "LLM call cap reached"
-              ? " Model skipped (per-run cap reached), so this is the code result."
-              : " The model call failed, so this is the code result.")}
-      </p>
-
-      {r.suggestions.length > 0 ? (
-        <ol className="sugg">
-          {r.suggestions.map((s, i) => {
-            const chosen = d?.kind === "accept" && d.index === i;
-            return (
-              <li key={i} className={chosen ? "chosen" : ""}>
-                <div>
-                  <b>{KIND_TEXT[s.kind] ?? s.kind}</b>
-                  {s.reason && <span className="muted"> {s.reason}</span>}
-                  <ul>
-                    {s.allocations.map((a) => (
-                      <li key={a.invoice_id}>
-                        {a.invoice_id} ({invoices[a.invoice_id]?.customer}, {invoices[a.invoice_id]?.date}): {rupees(a.amount)}
-                      </li>
-                    ))}
-                    {!s.allocations.length && <li className="muted">No invoice. Hold the money as an advance.</li>}
-                  </ul>
-                </div>
-                {r.status !== "auto" && (
-                  <button className={chosen ? "primary" : ""} onClick={() => onDecide(chosen ? null : { kind: "accept", index: i })}>
-                    {chosen ? "Accepted" : "Accept"}
-                  </button>
-                )}
-              </li>
-            );
-          })}
-        </ol>
-      ) : (
-        <p className="muted">No suggestions.</p>
-      )}
-
-      <div className="actions">
-        {d?.kind === "reject" ? (
-          <button onClick={() => onDecide(null)}>Undo reject</button>
-        ) : (
-          <button onClick={() => onDecide({ kind: "reject" })}>
-            {r.status === "auto" ? "Reject this auto match" : "Reject all, leave unmatched"}
-          </button>
-        )}
+      <div className="bankline">
+        <h3>Bank credit</h3>
+        <dl>
+          <dt>Payment</dt><dd>{r.payment_id}{r.channel && r.channel !== "OTHER" ? ` · ${r.channel}` : ""}</dd>
+          <dt>Date</dt><dd>{r.date}</dd>
+          <dt>Amount</dt><dd className="amt">₹{rupees(r.amount)}</dd>
+          <dt>Payer read as</dt><dd>{r.payer || "(none)"}{r.payer_confident === false && <span className="muted"> · not sure</span>}</dd>
+          {r.refs && r.refs.length > 0 && (<><dt>References</dt><dd>{r.refs.join(", ")}</dd></>)}
+          <dt>Decided by</dt><dd>{r.stage == null ? "no stage fitted" : `stage ${r.stage}, ${STAGE_TEXT[r.stage] ?? ""}`}</dd>
+          <dt>Confidence</dt><dd><Meter value={r.confidence} status={r.status} /></dd>
+        </dl>
+        <code className="narr-full">{r.narration}</code>
+        <p className="reason">{r.reason}</p>
+        {llmNote && <p className="muted small">{llmNote}</p>}
       </div>
 
-      {answer && (
-        <p className="answer">
-          Answer key ({answer.scenario.replace(/_/g, " ")}, expected {answer.expected_status}):{" "}
-          {answer.allocations.length
-            ? answer.allocations.map((a) => `${a.invoice_id} ${rupees(a.amount)}`).join(", ")
-            : "no invoice"}
-          {answer.note && `. ${answer.note}`}
-        </p>
-      )}
+      <div className="options">
+        <h3>{r.status === "auto" ? "Applied match" : r.suggestions.length ? "Suggestions, best first" : "Suggestions"}</h3>
+        {r.suggestions.length > 0 ? (
+          <ol className="sugg">
+            {r.suggestions.map((s, i) => {
+              const chosen = d?.kind === "accept" && d.index === i;
+              const applied = sum(s.allocations);
+              return (
+                <li key={i} className={chosen ? "chosen" : ""}>
+                  <div className="sugg-head">
+                    <span><b>{KIND_TEXT[s.kind] ?? s.kind}</b>{s.reason && <span className="muted"> · {s.reason}</span>}</span>
+                    {r.status !== "auto" && (
+                      <button className={chosen ? "primary" : ""} aria-pressed={chosen}
+                        onClick={() => onDecide(chosen ? null : { kind: "accept", index: i })}>
+                        {chosen ? "Accepted ✓" : "Accept"}
+                      </button>
+                    )}
+                  </div>
+                  {s.allocations.length ? (
+                    <table className="mini-table">
+                      <thead><tr><th>Invoice</th><th>Customer</th><th>Dated</th><th className="num">Invoice total</th><th className="num">Applied</th><th className="num">Gap</th></tr></thead>
+                      <tbody>
+                        {s.allocations.map((a) => {
+                          const inv = invoices[a.invoice_id];
+                          const full = inv ? toPaise(inv.amount) : a.amount;
+                          const gap = full - a.amount;
+                          return (
+                            <tr key={a.invoice_id}>
+                              <td>{a.invoice_id}</td>
+                              <td>{inv?.customer ?? ""}</td>
+                              <td className="nowrap">{inv?.date ?? ""}</td>
+                              <td className="num">₹{rupees(full)}</td>
+                              <td className="num">₹{rupees(a.amount)}</td>
+                              <td className={`num ${gap ? "gap" : "muted"}`}>{gap ? `₹${rupees(gap)}` : "none"}</td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  ) : (
+                    <p className="muted small">No invoice. Hold the money as an advance on account.</p>
+                  )}
+                  {applied !== r.amount && s.allocations.length > 0 && (
+                    <p className="muted small">₹{rupees(r.amount - applied)} of the payment is not applied by this option.</p>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        ) : (
+          <p className="muted">
+            No invoice combination fits this credit. If it is a customer payment, find the invoice in your ledger and apply it by hand.
+          </p>
+        )}
+
+        <div className="actions">
+          {d?.kind === "reject" ? (
+            <button onClick={() => onDecide(null)}>Undo reject</button>
+          ) : d?.kind === "accept" ? (
+            <button onClick={() => onDecide(null)}>Undo accept</button>
+          ) : (
+            <button className="danger" onClick={() => onDecide({ kind: "reject" })}>
+              {r.status === "auto" ? "Reject this auto match" : r.suggestions.length ? "Reject all, leave unmatched" : "Mark as reviewed, leave unmatched"}
+            </button>
+          )}
+        </div>
+
+        {answer && (
+          <p className="answer">
+            <b>Answer key</b> ({answer.scenario.replace(/_/g, " ")}, expected {answer.expected_status}):{" "}
+            {answer.allocations.length
+              ? answer.allocations.map((a) => `${a.invoice_id} ₹${rupees(a.amount)}`).join(", ")
+              : "no invoice"}
+            {answer.note && `. ${answer.note}`}
+          </p>
+        )}
+      </div>
     </div>
+  );
+}
+
+type Ledger = {
+  rows: { id: string; customer: string; date: string; amount: number; applied: number; payments: string[] }[];
+  state: (x: Ledger["rows"][number]) => InvFilter;
+  counts: Record<InvFilter, number>;
+  outstanding: number;
+};
+
+function InvoicesView({ ledger, filter, setFilter, onPayment }: {
+  ledger: Ledger; filter: InvFilter; setFilter: (f: InvFilter) => void; onPayment: (id: string) => void;
+}) {
+  const [limit, setLimit] = useState(PAGE);
+  const [query, setQuery] = useState("");
+  const q = query.trim().toLowerCase();
+  const STATE_TEXT: Record<InvFilter, string> = { all: "All", open: "Open", part: "Part paid", paid: "Paid" };
+  const rows = ledger.rows.filter((x) =>
+    (filter === "all" || ledger.state(x) === filter) &&
+    (!q || `${x.id} ${x.customer} ${(x.amount / 100).toFixed(2)} ${x.payments.join(" ")}`.toLowerCase().includes(q)));
+
+  return (
+    <>
+      <div className="toolbar">
+        <div className="tabs" role="group" aria-label="Filter invoices">
+          {(["open", "part", "paid", "all"] as InvFilter[]).map((f) => (
+            <button key={f} className={filter === f ? "on" : ""} aria-pressed={filter === f} onClick={() => { setFilter(f); setLimit(PAGE); }}>
+              {STATE_TEXT[f]}<span className="count">{ledger.counts[f]}</span>
+            </button>
+          ))}
+        </div>
+        <div className="tools">
+          <input type="search" placeholder="Search invoice, customer, amount" value={query}
+            onChange={(e) => setQuery(e.target.value)} aria-label="Search invoices" />
+        </div>
+      </div>
+      <p className="hint">Updates as you accept or reject. Open invoices with no payment are what to chase next.</p>
+      <div className="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Invoice</th><th>Customer</th><th>Dated</th><th className="num">Amount</th><th className="num">Received</th><th className="num">Outstanding</th><th>Status</th><th>Paid by</th></tr>
+          </thead>
+          <tbody>
+            {rows.slice(0, limit).map((x) => {
+              const st = ledger.state(x);
+              return (
+                <tr key={x.id} className="inv-row">
+                  <td data-label="Invoice"><b>{x.id}</b></td>
+                  <td data-label="Customer">{x.customer}</td>
+                  <td className="nowrap" data-label="Dated">{x.date}</td>
+                  <td className="num" data-label="Amount">₹{rupees(x.amount)}</td>
+                  <td className="num" data-label="Received">{x.applied ? `₹${rupees(x.applied)}` : <span className="muted">none</span>}</td>
+                  <td className="num" data-label="Outstanding">{x.amount > x.applied ? `₹${rupees(x.amount - x.applied)}` : <span className="muted">none</span>}</td>
+                  <td data-label="Status"><span className={`badge inv-${st}`}>{STATE_TEXT[st]}</span></td>
+                  <td data-label="Paid by">
+                    {x.payments.length ? x.payments.map((p) => (
+                      <button key={p} className="linkish" onClick={() => onPayment(p)}>{p}</button>
+                    )) : <span className="muted">none</span>}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+        {!rows.length && (
+          <div className="empty-list">
+            <b>No invoices here</b>
+            <span className="muted">{q ? `Nothing found for "${query}".` : filter === "open" ? "Every invoice has received money." : "This group is empty."}</span>
+          </div>
+        )}
+      </div>
+      {rows.length > limit && (
+        <div className="more">
+          <span className="muted">Showing {limit} of {rows.length}</span>
+          <button onClick={() => setLimit(limit + PAGE * 2)}>Show more</button>
+          <button onClick={() => setLimit(rows.length)}>Show all</button>
+        </div>
+      )}
+    </>
   );
 }

@@ -17,6 +17,9 @@ export type Result = {
   amount: number;
   narration: string;
   payer: string;
+  channel?: string;
+  refs?: string[];
+  payer_confident?: boolean;
   status: Status;
   stage: number | null;
   confidence: number;
@@ -26,6 +29,7 @@ export type Result = {
   llm?: { ok: boolean; error?: string };
 };
 
+// Invoice amount here is the CSV text in rupees, e.g. "12000.00".
 export type InvoiceInfo = Record<string, { customer: string; date: string; amount: string }>;
 
 export type MatchResponse = {
@@ -49,7 +53,29 @@ export function rupees(paise: number): string {
   return (paise / 100).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
+// Short form for headline numbers: ₹12.4 L, ₹1.2 Cr.
+export function rupeesShort(paise: number): string {
+  const r = paise / 100;
+  if (r >= 1e7) return `₹${(r / 1e7).toFixed(2)} Cr`;
+  if (r >= 1e5) return `₹${(r / 1e5).toFixed(1)} L`;
+  return `₹${Math.round(r).toLocaleString("en-IN")}`;
+}
+
+export function toPaise(rupeeText: string): number {
+  return Math.round(parseFloat(rupeeText.replace(/,/g, "")) * 100) || 0;
+}
+
 export function sameAllocations(a: Allocation[], b: Allocation[]): boolean {
   const key = (x: Allocation[]) => x.map((y) => `${y.invoice_id}:${y.amount}`).sort().join("|");
   return key(a) === key(b);
+}
+
+export function downloadCsv(name: string, rows: (string | number)[][]) {
+  const csv = rows.map((row) => row.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
+  const url = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  a.click();
+  URL.revokeObjectURL(url);
 }
