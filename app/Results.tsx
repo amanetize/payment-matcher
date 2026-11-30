@@ -49,7 +49,7 @@ function Meter({ value, status }: { value: number; status: Status }) {
   const pct = Math.round(value * 100);
   return (
     <span className="meter" title={`Confidence ${pct}%`}>
-      <span className="meter-track"><span className={`meter-fill ${status}`} style={{ width: `${pct}%` }} /></span>
+      <span className="meter-track" aria-hidden="true"><span className={`meter-fill ${status}`} style={{ width: `${pct}%` }} /></span>
       <span className="meter-num">{pct}%</span>
     </span>
   );
@@ -183,10 +183,10 @@ export default function Results({ data, answers, label }: { data: MatchResponse;
   const unappliedOpen = totals.all - totals.applied;
 
   return (
-    <section className="card results">
+    <section className="card results" aria-labelledby="results-title">
       <div className="results-head">
         <div>
-          <h2>Results</h2>
+          <h2 id="results-title" tabIndex={-1}>Results</h2>
           <p className="muted small">
             {label} · {results.length} payments · {Object.keys(invoices).length} invoices · matched in {data.seconds}s
           </p>
@@ -198,7 +198,7 @@ export default function Results({ data, answers, label }: { data: MatchResponse;
       </div>
 
       {/* Headline numbers. The three status tiles double as filters. */}
-      <div className="kpis">
+      <div className="kpis" role="group" aria-label="Summary. Status tiles filter the payments list.">
         {(["auto", "review", "unmatched"] as Status[]).map((s) => (
           <button
             key={s}
@@ -236,8 +236,8 @@ export default function Results({ data, answers, label }: { data: MatchResponse;
       </div>
 
       {/* Where the money went: one bar for all credits received. */}
-      <div className="cashbar" aria-label="Cash received, by outcome">
-        <div className="bar">
+      <div className="cashbar" role="group" aria-label="Cash received, by outcome">
+        <div className="bar" aria-hidden="true">
           <span className="seg auto" style={{ width: `${pct(autoKept)}%` }} />
           <span className="seg accepted" style={{ width: `${pct(totals.accepted)}%` }} />
           <span className="seg rest" style={{ width: `${pct(unappliedOpen)}%` }} />
@@ -258,11 +258,11 @@ export default function Results({ data, answers, label }: { data: MatchResponse;
         </p>
       )}
 
-      <div className="viewswitch" role="tablist">
-        <button role="tab" aria-selected={view === "payments"} className={view === "payments" ? "on" : ""} onClick={() => setView("payments")}>
+      <div className="viewswitch" role="group" aria-label="View">
+        <button aria-pressed={view === "payments"} className={view === "payments" ? "on" : ""} onClick={() => setView("payments")}>
           Bank payments <span className="count">{results.length}</span>
         </button>
-        <button role="tab" aria-selected={view === "invoices"} className={view === "invoices" ? "on" : ""} onClick={() => setView("invoices")}>
+        <button aria-pressed={view === "invoices"} className={view === "invoices" ? "on" : ""} onClick={() => setView("invoices")}>
           Invoices <span className="count">{ledger.counts.all}</span>
         </button>
       </div>
@@ -281,12 +281,12 @@ export default function Results({ data, answers, label }: { data: MatchResponse;
             <div className="tools">
               <input
                 type="search"
-                placeholder="Search payer, narration, invoice, amount"
+                placeholder="Search payer, invoice, amount"
                 value={query}
                 onChange={(e) => { setQuery(e.target.value); setLimit(PAGE); }}
                 aria-label="Search payments"
               />
-              <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} aria-label="Sort">
+              <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} aria-label="Sort payments">
                 <option value="date">Sort: date</option>
                 <option value="amount">Sort: largest amount</option>
                 <option value="confidence">Sort: least confident first</option>
@@ -312,14 +312,15 @@ export default function Results({ data, answers, label }: { data: MatchResponse;
 
           <div className="table-wrap">
             <table>
+              <caption className="sr-only">Bank payments. Use the button at the start of a row to show its details and suggestions.</caption>
               <thead>
                 <tr>
-                  <th>Date</th>
-                  <th>Bank narration</th>
-                  <th className="num">Amount</th>
-                  <th>Status</th>
-                  <th>Matched to</th>
-                  <th>Why</th>
+                  <th scope="col">Date</th>
+                  <th scope="col">Bank narration</th>
+                  <th scope="col" className="num">Amount</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Matched to</th>
+                  <th scope="col">Why</th>
                 </tr>
               </thead>
               <tbody>
@@ -332,14 +333,19 @@ export default function Results({ data, answers, label }: { data: MatchResponse;
                   const toggle = () => setOpen(isOpen ? null : r.payment_id);
                   return (
                     <Fragment key={r.payment_id}>
-                      <tr
-                        className={`row ${r.status} ${isOpen ? "open" : ""}`}
-                        onClick={toggle}
-                        onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } }}
-                        tabIndex={0}
-                        aria-expanded={isOpen}
-                      >
-                        <td className="nowrap" data-label="Date">{r.date}</td>
+                      <tr className={`row ${r.status} ${isOpen ? "open" : ""}`} onClick={toggle}>
+                        <td className="nowrap" data-label="Date">
+                          <button
+                            className="rowtoggle"
+                            aria-expanded={isOpen}
+                            aria-controls={`detail-${r.payment_id}`}
+                            aria-label={`Details for ${r.payment_id}`}
+                            onClick={(e) => { e.stopPropagation(); toggle(); }}
+                          >
+                            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                          </button>
+                          {r.date}
+                        </td>
                         <td className="narr" data-label="Narration">
                           <span className="payer">{r.payer || "Unknown payer"}</span>
                           <code>{r.narration}</code>
@@ -372,7 +378,7 @@ export default function Results({ data, answers, label }: { data: MatchResponse;
                         <td className="why" data-label="Why">{r.reason}</td>
                       </tr>
                       {isOpen && (
-                        <tr className="detail">
+                        <tr className="detail" id={`detail-${r.payment_id}`}>
                           <td colSpan={6}>
                             <Detail r={r} d={d} invoices={invoices} answer={key} onDecide={(x) => decide(r.payment_id, x)} />
                           </td>
@@ -569,8 +575,9 @@ function InvoicesView({ ledger, filter, setFilter, onPayment }: {
       <p className="hint">Updates as you accept or reject. Open invoices with no payment are what to chase next.</p>
       <div className="table-wrap">
         <table>
+          <caption className="sr-only">Invoices and what each has received</caption>
           <thead>
-            <tr><th>Invoice</th><th>Customer</th><th>Dated</th><th className="num">Amount</th><th className="num">Received</th><th className="num">Outstanding</th><th>Status</th><th>Paid by</th></tr>
+            <tr><th scope="col">Invoice</th><th scope="col">Customer</th><th scope="col">Dated</th><th scope="col" className="num">Amount</th><th scope="col" className="num">Received</th><th scope="col" className="num">Outstanding</th><th scope="col">Status</th><th scope="col">Paid by</th></tr>
           </thead>
           <tbody>
             {rows.slice(0, limit).map((x) => {
@@ -586,7 +593,7 @@ function InvoicesView({ ledger, filter, setFilter, onPayment }: {
                   <td data-label="Status"><span className={`badge inv-${st}`}>{STATE_TEXT[st]}</span></td>
                   <td data-label="Paid by">
                     {x.payments.length ? x.payments.map((p) => (
-                      <button key={p} className="linkish" onClick={() => onPayment(p)}>{p}</button>
+                      <button key={p} className="linkish" onClick={() => onPayment(p)} title={`Show payment ${p}`}>{p}</button>
                     )) : <span className="muted">none</span>}
                   </td>
                 </tr>

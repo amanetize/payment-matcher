@@ -5,7 +5,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import Results from "./Results";
+import Tour from "./Tour";
 import type { AnswerKey, MatchResponse, Status } from "./types";
+import { scrollBehavior } from "./types";
 
 const SAMPLES = [
   { id: "tier1", name: "Clean", size: "150 invoices · 10 customers", detail: "Mostly one payment per invoice, with references in the narration." },
@@ -44,6 +46,38 @@ function Check() {
   );
 }
 
+// Light/dark switch. With no saved choice the page follows the system setting.
+function ThemeToggle() {
+  const [dark, setDark] = useState<boolean | null>(null);
+  useEffect(() => {
+    const read = () => {
+      const t = document.documentElement.dataset.theme;
+      setDark(t ? t === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches);
+    };
+    read();
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    mq.addEventListener("change", read);
+    return () => mq.removeEventListener("change", read);
+  }, []);
+  const flip = () => {
+    const next = dark ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("pm-theme", next); } catch {}
+    setDark(!dark);
+  };
+  return (
+    <button className="icon-btn" onClick={flip} aria-pressed={dark ?? false} aria-label="Dark theme" title={dark ? "Switch to light theme" : "Switch to dark theme"}>
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        {dark ? (
+          <><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5" /></>
+        ) : (
+          <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />
+        )}
+      </svg>
+    </button>
+  );
+}
+
 function Arrow() {
   return (
     <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
@@ -66,6 +100,8 @@ export default function Home() {
   const [bankFile, setBankFile] = useState<File | null>(null);
   const [uploadOpen, setUploadOpen] = useState(false);
   const [mix, setMix] = useState<Record<string, Mix>>({});
+  const [tourOpen, setTourOpen] = useState(false);
+  const [announce, setAnnounce] = useState(""); // read out by screen readers via the status region
   const resultsRef = useRef<HTMLDivElement>(null);
   const pickerRef = useRef<HTMLElement>(null);
 
@@ -92,6 +128,15 @@ export default function Home() {
     );
   }, []);
 
+  // First visit: open the tour once. Finishing or skipping it sets the flag.
+  useEffect(() => {
+    let seen = false;
+    try { seen = localStorage.getItem("pm-tour-done") === "1"; } catch {}
+    if (seen) return;
+    const t = setTimeout(() => setTourOpen(true), 900);
+    return () => clearTimeout(t);
+  }, []);
+
   // Elapsed-seconds counter while a request is running.
   useEffect(() => {
     if (!busy) return;
@@ -106,7 +151,8 @@ export default function Home() {
     setBusy(true);
     setPending(r.sample ?? "upload");
     setAttempt(r);
-    requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    setAnnounce(`Matching the ${r.label}. This usually takes a few seconds.`);
+    requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: scrollBehavior(), block: "start" }));
     try {
       const res = await fetch("/api/match", {
         method: "POST",
@@ -117,11 +163,17 @@ export default function Home() {
       if (!res.ok) throw new Error(body.error || `The server returned an error (${res.status}).`);
       setData(body);
       setRun(r);
-      requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+      const s = (body as MatchResponse).summary;
+      setAnnounce(`Results ready: ${s.auto} auto-matched, ${s.review} need review, ${s.unmatched} unmatched.`);
+      requestAnimationFrame(() => {
+        resultsRef.current?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
+        document.getElementById("results-title")?.focus({ preventScroll: true });
+      });
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e);
       setError(msg === "Failed to fetch" ? "Could not reach the server. Check your connection and try again." : msg);
-      requestAnimationFrame(() => pickerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+      setAnnounce("");
+      requestAnimationFrame(() => pickerRef.current?.scrollIntoView({ behavior: scrollBehavior(), block: "start" }));
     } finally {
       setBusy(false);
       setPending("");
@@ -156,12 +208,13 @@ export default function Home() {
 
   function openUpload() {
     setUploadOpen(true);
-    requestAnimationFrame(() => pickerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    requestAnimationFrame(() => pickerRef.current?.scrollIntoView({ behavior: scrollBehavior(), block: "start" }));
   }
 
   return (
     <>
-      <nav className="topbar">
+      <a className="skip" href="#main">Skip to content</a>
+      <header className="topbar">
         <div className="topbar-in">
           <span className="brand">
             <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
@@ -171,11 +224,16 @@ export default function Home() {
             </svg>
             Payment Matcher
           </span>
-          <span className="topbar-note">Synthetic data · not connected to any bank</span>
+          <span className="topbar-right">
+            <span className="topbar-note">Synthetic data · not connected to any bank</span>
+            <button className="tour-open" onClick={() => setTourOpen(true)}>Take the tour</button>
+            <ThemeToggle />
+          </span>
         </div>
-      </nav>
+      </header>
 
-      <main className="wrap">
+      <main className="wrap" id="main" tabIndex={-1}>
+        <p className="sr-only" role="status" aria-live="polite">{announce}</p>
         <section className="hero">
           <div className="hero-copy">
             <h1>Match every bank credit to the invoice it pays.</h1>
@@ -222,9 +280,9 @@ export default function Home() {
           </figure>
         </section>
 
-        <section className="picker" ref={pickerRef}>
+        <section className="picker" ref={pickerRef} aria-labelledby="picker-title">
           <div className="picker-head">
-            <h2>Pick a dataset</h2>
+            <h2 id="picker-title">Pick a dataset</h2>
             <p className="muted">
               Each sample is synthetic and ships with an answer key, so you can see where the matcher agrees with it.
             </p>
@@ -241,7 +299,6 @@ export default function Home() {
                   className={`sample ${current ? "current" : ""}`}
                   disabled={busy}
                   onClick={() => runSample(s.id)}
-                  aria-label={`Run the ${s.name} sample`}
                 >
                   <span className="sample-top">
                     <strong>{s.name}</strong>
@@ -319,7 +376,7 @@ export default function Home() {
         <div ref={resultsRef} className="anchor" />
 
         {busy && (
-          <section className="card loading" aria-live="polite">
+          <section className="card loading" aria-busy="true" aria-label="Matching in progress">
             <div className="loading-row">
               <span className="spinner" aria-hidden />
               <b>Matching{useLlm ? " with the model stage" : ""}…</b>
@@ -338,11 +395,13 @@ export default function Home() {
           <Results key={run.label + data.seconds} data={data} answers={run.key} label={run.label} />
         )}
 
-        <footer>
-          Code does all the matching and checks every amount. The model, when used, only picks between options the
-          code already found. Not connected to any bank or accounting system.
-        </footer>
+        <Tour open={tourOpen} onClose={() => setTourOpen(false)} onRunSample={() => runSample("tier3")} />
+
       </main>
+      <footer className="site-footer wrap">
+        Code does all the matching and checks every amount. The model, when used, only picks between options the
+        code already found. Not connected to any bank or accounting system.
+      </footer>
     </>
   );
 }
