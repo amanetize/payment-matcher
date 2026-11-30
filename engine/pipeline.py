@@ -106,6 +106,8 @@ def match_payment(pay: dict, invoices: list[Invoice], customers: list[Customer],
 
     # Stage 2: lump-sum solver over the most likely customers.
     candidates = [(s, c) for s, c in ranked if s >= config.PAYER_MIN_SCORE][: config.PAYER_MAX_CUSTOMERS]
+    if confident:  # a weaker name match must not crowd the payer's own options out of the suggestions
+        candidates = [(top_score, top_cust)]
     found = []  # (customer score, customer, solution, order)
     for s, c in candidates:
         pool = open_invoices(invoices, on, c.customer_id)
