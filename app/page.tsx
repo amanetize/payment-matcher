@@ -5,13 +5,22 @@
 
 import { useEffect, useRef, useState } from "react";
 import Results from "./Results";
-import type { AnswerKey, MatchResponse } from "./types";
+import type { AnswerKey, MatchResponse, Status } from "./types";
 
 const SAMPLES = [
-  { id: "tier1", name: "Clean", size: "150 invoices · 10 customers", detail: "Mostly one payment per invoice, references present." },
+  { id: "tier1", name: "Clean", size: "150 invoices · 10 customers", detail: "Mostly one payment per invoice, with references in the narration." },
   { id: "tier2", name: "Typical", size: "300 invoices · 20 customers", detail: "Missing references, lump sums, misspelled payer names." },
   { id: "tier3", name: "Hard", size: "500 invoices · 30 customers", detail: "Short pays, part payments, advances, look-alike amounts." },
 ];
+
+// Four real rows from the Hard sample, shown in the hero so a first-time visitor sees the output before running anything.
+const PREVIEW: { payer: string; narration: string; amount: string; status: Status; to: string; why: string }[] = [
+  { payer: "Menon Logistics", narration: "NEFT-SBINN2628…-INV 1025", amount: "21,122.00", status: "auto", to: "INV-1025", why: "Invoice named in narration, amount exact" },
+  { payer: "Sinha Glass Works", narration: "IMPS/P2A/…/SINHAGLASSWORKS/SETTLEMENT", amount: "51,830.00", status: "auto", to: "INV-1024 + INV-1028", why: "One payment covering two invoices" },
+  { payer: "Kulkarni Dairy", narration: "NEFT-PUNBN6581…-KULKARNIDAIRY-DUES", amount: "40,770.00", status: "review", to: "INV-1009?", why: "Total minus 1% deduction. Rate unconfirmed" },
+  { payer: "IRCTC refund", narration: "REFUND/IRCTC/7565491459", amount: "13,283.63", status: "unmatched", to: "None", why: "Not an invoice payment" },
+];
+const STATUS_TEXT: Record<Status, string> = { auto: "Auto", review: "Review", unmatched: "Unmatched" };
 
 const INVOICE_COLS = ["invoice_id", "customer_id", "customer_name", "invoice_date", "amount"];
 const BANK_COLS = ["payment_id", "date", "narration", "amount"];
@@ -25,6 +34,23 @@ function checkHeader(text: string, needed: string[], label: string): string | nu
 }
 
 type Run = { invoices: string; bank: string; label: string; key: AnswerKey | null; sample?: string };
+type Mix = Record<Status, number>;
+
+function Check() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" className="tick">
+      <path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function Arrow() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
 export default function Home() {
   const [llmAvailable, setLlmAvailable] = useState(false);
@@ -38,14 +64,32 @@ export default function Home() {
   const [pending, setPending] = useState<string>("");
   const [invoiceFile, setInvoiceFile] = useState<File | null>(null);
   const [bankFile, setBankFile] = useState<File | null>(null);
+  const [uploadOpen, setUploadOpen] = useState(false);
+  const [mix, setMix] = useState<Record<string, Mix>>({});
   const resultsRef = useRef<HTMLDivElement>(null);
+  const pickerRef = useRef<HTMLElement>(null);
 
-  // Ask the API once whether a model key is configured, so the checkbox can say so.
+  // Ask the API once whether a model key is configured, so the toggle only shows when it can work.
   useEffect(() => {
     fetch("/api/match")
       .then((r) => r.json())
       .then((d) => setLlmAvailable(Boolean(d.llm_available)))
       .catch(() => setLlmAvailable(false));
+  }, []);
+
+  // What each sample contains, read from its answer key: how many payments should auto-match,
+  // need a person, or are not invoice payments at all.
+  useEffect(() => {
+    SAMPLES.forEach((s) =>
+      fetch(`/samples/${s.id}/answers.json`)
+        .then((r) => r.json())
+        .then((k: { payments: AnswerKey }) => {
+          const m: Mix = { auto: 0, review: 0, unmatched: 0 };
+          for (const p of Object.values(k.payments)) m[p.expected_status] += 1;
+          setMix((prev) => ({ ...prev, [s.id]: m }));
+        })
+        .catch(() => {})
+    );
   }, []);
 
   // Elapsed-seconds counter while a request is running.
@@ -62,6 +106,7 @@ export default function Home() {
     setBusy(true);
     setPending(r.sample ?? "upload");
     setAttempt(r);
+    requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
     try {
       const res = await fetch("/api/match", {
         method: "POST",
@@ -76,21 +121,23 @@ export default function Home() {
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e);
       setError(msg === "Failed to fetch" ? "Could not reach the server. Check your connection and try again." : msg);
+      requestAnimationFrame(() => pickerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
     } finally {
       setBusy(false);
       setPending("");
     }
   }
 
-  async function runSample(id: string, name: string) {
+  async function runSample(id: string) {
+    const s = SAMPLES.find((x) => x.id === id)!;
     try {
       const get = (f: string) =>
         fetch(`/samples/${id}/${f}`).then((r) => {
-          if (!r.ok) throw new Error(`Could not load the ${name} sample.`);
+          if (!r.ok) throw new Error(`Could not load the ${s.name} sample.`);
           return r.text();
         });
       const [inv, bank, key] = await Promise.all([get("invoices.csv"), get("bank.csv"), get("answers.json")]);
-      await runMatch({ invoices: inv, bank, label: `${name} sample`, key: JSON.parse(key).payments, sample: id });
+      await runMatch({ invoices: inv, bank, label: `${s.name} sample`, key: JSON.parse(key).payments, sample: id });
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     }
@@ -107,125 +154,195 @@ export default function Home() {
     await runMatch({ invoices: inv, bank, label: bankFile.name, key: null });
   }
 
+  function openUpload() {
+    setUploadOpen(true);
+    requestAnimationFrame(() => pickerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  }
+
   return (
-    <main className="wrap">
-      <header className="hero">
-        <div>
-          <p className="eyebrow">Accounts receivable · cash application</p>
-          <h1>Payment Matcher</h1>
-          <p className="lede">
-            Works out which bank payment pays which invoice. Confident matches are applied automatically. Anything
-            unclear goes to a review queue with the reason and up to three suggestions, so a person makes the call.
-          </p>
-        </div>
-        <ol className="how">
-          <li><b>Code matches</b><span>References, exact amounts, lump sums and short pays, checked to the paisa.</span></li>
-          <li><b>You review</b><span>Accept a suggestion or reject it. Nothing unclear is applied silently.</span></li>
-          <li><b>Export</b><span>Download the matches and the invoices still open as CSV.</span></li>
-        </ol>
-      </header>
-
-      <section className="card">
-        <h2>Choose data</h2>
-        <div className="samples">
-          {SAMPLES.map((s) => (
-            <button
-              key={s.id}
-              className={`sample ${run?.sample === s.id && data ? "current" : ""}`}
-              disabled={busy}
-              onClick={() => runSample(s.id, s.name)}
-            >
-              <span className="sample-top">
-                <strong>{s.name}</strong>
-                {pending === s.id ? <span className="spinner" aria-hidden /> : <span className="go">Run →</span>}
-              </span>
-              <span className="size">{s.size}</span>
-              <span>{s.detail}</span>
-            </button>
-          ))}
-        </div>
-        <p className="hint">Samples are synthetic and come with an answer key, so the page can show where the matcher agrees with it.</p>
-
-        <details className="upload">
-          <summary>Or upload your own two CSV files</summary>
-          <div className="drops">
-            <label className={`drop ${invoiceFile ? "has" : ""}`}>
-              <span className="drop-title">Invoices</span>
-              <span className="hint">{invoiceFile ? invoiceFile.name : INVOICE_COLS.join(", ")}</span>
-              <input type="file" accept=".csv,text/csv" onChange={(e) => setInvoiceFile(e.target.files?.[0] ?? null)} />
-            </label>
-            <label className={`drop ${bankFile ? "has" : ""}`}>
-              <span className="drop-title">Bank statement (credits only)</span>
-              <span className="hint">{bankFile ? bankFile.name : BANK_COLS.join(", ")}</span>
-              <input type="file" accept=".csv,text/csv" onChange={(e) => setBankFile(e.target.files?.[0] ?? null)} />
-            </label>
-          </div>
-          <div className="upload-foot">
-            <span className="hint">
-              Format examples: <a href="/samples/tier2/invoices.csv">invoices.csv</a> and{" "}
-              <a href="/samples/tier2/bank.csv">bank.csv</a>. Files are processed for this request only and not stored.
-            </span>
-            <button className="primary" disabled={busy || !invoiceFile || !bankFile} onClick={runUpload}>
-              {pending === "upload" ? "Matching…" : "Match my files"}
-            </button>
-          </div>
-        </details>
-
-        <label className={`llm ${llmAvailable ? "" : "off"}`}>
-          <input type="checkbox" checked={useLlm} disabled={!llmAvailable || busy} onChange={(e) => setUseLlm(e.target.checked)} />
-          <span>
-            Ask the model about unclear payers and ties
-            <span className="hint">
-              {llmAvailable
-                ? " Limited calls per run. Code still checks every amount."
-                : " Not configured on this deployment."}
-            </span>
+    <>
+      <nav className="topbar">
+        <div className="topbar-in">
+          <span className="brand">
+            <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+              <rect x="1" y="3" width="9" height="16" rx="2" fill="none" stroke="currentColor" strokeWidth="1.6" />
+              <rect x="12" y="3" width="9" height="16" rx="2" fill="none" stroke="currentColor" strokeWidth="1.6" />
+              <path d="M4 8h3M4 11h3M15 8h3M15 11h3M8.5 14.5h5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+            </svg>
+            Payment Matcher
           </span>
-        </label>
+          <span className="topbar-note">Synthetic data · not connected to any bank</span>
+        </div>
+      </nav>
 
-        {error && (
-          <div className="error" role="alert">
-            <span>{error}</span>
-            {attempt && !busy && (
-              <button onClick={() => runMatch(attempt)}>Try again</button>
-            )}
+      <main className="wrap">
+        <section className="hero">
+          <div className="hero-copy">
+            <h1>Match every bank credit to the invoice it pays.</h1>
+            <p className="lede">
+              Upload an invoice list and a bank statement. Confident matches are applied automatically. Short pays,
+              part payments and unclear payers go to a review queue with the reason and up to three suggestions, so a
+              person makes the call.
+            </p>
+            <div className="cta">
+              <button className="primary big" disabled={busy} onClick={() => runSample("tier3")}>
+                {pending === "tier3" ? <span className="spinner light" aria-hidden /> : null}
+                Run the Hard sample <Arrow />
+              </button>
+              <button className="ghost big" disabled={busy} onClick={openUpload}>Upload your CSVs</button>
+            </div>
+            <ul className="facts">
+              <li><Check />Every amount checked to the paisa by code</li>
+              <li><Check />Nothing uncertain is applied silently</li>
+              <li><Check />Export matches and open invoices as CSV</li>
+            </ul>
           </div>
+
+          <figure className="preview" aria-label="Example output from the Hard sample">
+            <figcaption>
+              <span>Example output</span>
+              <span className="muted">Hard sample, 4 of 327 payments</span>
+            </figcaption>
+            <ul>
+              {PREVIEW.map((p) => (
+                <li key={p.payer} className={`pv ${p.status}`}>
+                  <div className="pv-top">
+                    <span className="pv-payer">{p.payer}</span>
+                    <span className="pv-amt">₹{p.amount}</span>
+                  </div>
+                  <code className="pv-narr">{p.narration}</code>
+                  <div className="pv-bottom">
+                    <span className={`badge ${p.status}`}>{STATUS_TEXT[p.status]}</span>
+                    <span className="pv-to">{p.to}</span>
+                    <span className="pv-why">{p.why}</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </figure>
+        </section>
+
+        <section className="picker" ref={pickerRef}>
+          <div className="picker-head">
+            <h2>Pick a dataset</h2>
+            <p className="muted">
+              Each sample is synthetic and ships with an answer key, so you can see where the matcher agrees with it.
+            </p>
+          </div>
+
+          <div className="samples">
+            {SAMPLES.map((s) => {
+              const m = mix[s.id];
+              const total = m ? m.auto + m.review + m.unmatched : 0;
+              const current = run?.sample === s.id && data;
+              return (
+                <button
+                  key={s.id}
+                  className={`sample ${current ? "current" : ""}`}
+                  disabled={busy}
+                  onClick={() => runSample(s.id)}
+                  aria-label={`Run the ${s.name} sample`}
+                >
+                  <span className="sample-top">
+                    <strong>{s.name}</strong>
+                    {pending === s.id ? <span className="spinner" aria-hidden /> : <span className="go">{current ? "Run again" : "Run"} <Arrow /></span>}
+                  </span>
+                  <span className="size">{s.size}{m ? ` · ${total} payments` : ""}</span>
+                  <span className="detail">{s.detail}</span>
+                  <span className="mix" aria-hidden={!m}>
+                    <span className="mixbar">
+                      {m && (["auto", "review", "unmatched"] as Status[]).map((k) => (
+                        <span key={k} className={`seg ${k}`} style={{ flexGrow: m[k] }} />
+                      ))}
+                    </span>
+                    {m ? (
+                      <span className="mixlegend">
+                        <span><i className="dot auto" />{m.auto} should auto-match</span>
+                        <span><i className="dot review" />{m.review} need a person</span>
+                        <span><i className="dot unmatched" />{m.unmatched} not invoices</span>
+                      </span>
+                    ) : (
+                      <span className="mixlegend muted">Reading answer key…</span>
+                    )}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <details className="upload" open={uploadOpen} onToggle={(e) => setUploadOpen((e.target as HTMLDetailsElement).open)}>
+            <summary>
+              <span>Use your own files</span>
+              <span className="muted">Two CSVs: invoices and a bank statement</span>
+            </summary>
+            <div className="drops">
+              <label className={`drop ${invoiceFile ? "has" : ""}`}>
+                <span className="drop-title">{invoiceFile ? invoiceFile.name : "Invoices CSV"}</span>
+                <span className="hint">{invoiceFile ? "Ready. Click to change." : INVOICE_COLS.join(", ")}</span>
+                <input type="file" accept=".csv,text/csv" onChange={(e) => setInvoiceFile(e.target.files?.[0] ?? null)} />
+              </label>
+              <label className={`drop ${bankFile ? "has" : ""}`}>
+                <span className="drop-title">{bankFile ? bankFile.name : "Bank statement CSV"}</span>
+                <span className="hint">{bankFile ? "Ready. Click to change." : `Credits only: ${BANK_COLS.join(", ")}`}</span>
+                <input type="file" accept=".csv,text/csv" onChange={(e) => setBankFile(e.target.files?.[0] ?? null)} />
+              </label>
+            </div>
+            <div className="upload-foot">
+              <span className="hint">
+                Format examples: <a href="/samples/tier2/invoices.csv">invoices.csv</a>,{" "}
+                <a href="/samples/tier2/bank.csv">bank.csv</a>. Processed for this request only, never stored.
+              </span>
+              <button className="primary" disabled={busy || !invoiceFile || !bankFile} onClick={runUpload}>
+                {pending === "upload" ? "Matching…" : "Match my files"}
+              </button>
+            </div>
+          </details>
+
+          {llmAvailable && (
+            <label className="llm">
+              <input type="checkbox" checked={useLlm} disabled={busy} onChange={(e) => setUseLlm(e.target.checked)} />
+              <span>
+                <b>Ask the model about unclear payers and ties.</b>{" "}
+                <span className="muted">Limited calls per run. Code still checks every amount.</span>
+              </span>
+            </label>
+          )}
+
+          {error && (
+            <div className="error" role="alert">
+              <span>{error}</span>
+              {attempt && !busy && <button onClick={() => runMatch(attempt)}>Try again</button>}
+            </div>
+          )}
+        </section>
+
+        <div ref={resultsRef} className="anchor" />
+
+        {busy && (
+          <section className="card loading" aria-live="polite">
+            <div className="loading-row">
+              <span className="spinner" aria-hidden />
+              <b>Matching{useLlm ? " with the model stage" : ""}…</b>
+              <span className="muted">{elapsed}s</span>
+            </div>
+            <p className="hint">
+              {useLlm ? "The model stage can take up to a minute." : "Code-only matching usually takes a second or two."}
+            </p>
+            <div className="skeleton">
+              {Array.from({ length: 4 }).map((_, i) => <span key={i} />)}
+            </div>
+          </section>
         )}
-      </section>
 
-      <div ref={resultsRef} className="anchor" />
+        {!busy && data && run && (
+          <Results key={run.label + data.seconds} data={data} answers={run.key} label={run.label} />
+        )}
 
-      {busy && (
-        <section className="card loading" aria-live="polite">
-          <div className="loading-row">
-            <span className="spinner" aria-hidden />
-            <b>Matching{useLlm ? " with the model stage" : ""}…</b>
-            <span className="muted">{elapsed}s</span>
-          </div>
-          <p className="hint">
-            {useLlm ? "The model stage can take up to a minute." : "Code-only matching usually takes a second or two."}
-          </p>
-          <div className="skeleton">
-            {Array.from({ length: 4 }).map((_, i) => <span key={i} />)}
-          </div>
-        </section>
-      )}
-
-      {!busy && data && run && (
-        <Results key={run.label + data.seconds} data={data} answers={run.key} label={run.label} />
-      )}
-
-      {!busy && !data && !error && (
-        <section className="card empty">
-          <b>No results yet</b>
-          <p className="muted">Run a sample above to see auto matches, the review queue and unmatched payments.</p>
-        </section>
-      )}
-
-      <footer>
-        Code does all the matching and checks every amount. The model, when used, only picks between options the
-        code already found. Not connected to any bank or accounting system.
-      </footer>
-    </main>
+        <footer>
+          Code does all the matching and checks every amount. The model, when used, only picks between options the
+          code already found. Not connected to any bank or accounting system.
+        </footer>
+      </main>
+    </>
   );
 }
