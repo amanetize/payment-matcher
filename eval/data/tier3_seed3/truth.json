@@ -1,0 +1,4288 @@
+{
+ "meta": {
+  "tier": 3,
+  "seed": 3,
+  "split": "dev",
+  "allocation_unit": "paise",
+  "deduction_rates_confirmed": false
+ },
+ "payments": {
+  "P0001": {
+   "scenario": "ref_1to1",
+   "customer_id": "C01",
+   "allocations": [
+    [
+     "INV-1018",
+     2312800
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0002": {
+   "scenario": "non_invoice",
+   "customer_id": null,
+   "allocations": [],
+   "expected_status": "unmatched",
+   "note": "not an invoice payment"
+  },
+  "P0003": {
+   "scenario": "non_invoice",
+   "customer_id": null,
+   "allocations": [],
+   "expected_status": "unmatched",
+   "note": "not an invoice payment"
+  },
+  "P0004": {
+   "scenario": "short_pay",
+   "customer_id": "C07",
+   "allocations": [
+    [
+     "INV-1013",
+     1710000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "deduction 10%"
+  },
+  "P0005": {
+   "scenario": "partial",
+   "customer_id": "C03",
+   "allocations": [
+    [
+     "INV-1025",
+     400000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "part payment"
+  },
+  "P0006": {
+   "scenario": "ref_1to1",
+   "customer_id": "C17",
+   "allocations": [
+    [
+     "INV-1022",
+     2500000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0007": {
+   "scenario": "ref_1to1",
+   "customer_id": "C07",
+   "allocations": [
+    [
+     "INV-1006",
+     2200000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0008": {
+   "scenario": "non_invoice",
+   "customer_id": null,
+   "allocations": [],
+   "expected_status": "unmatched",
+   "note": "not an invoice payment"
+  },
+  "P0009": {
+   "scenario": "ref_1to1",
+   "customer_id": "C30",
+   "allocations": [
+    [
+     "INV-1016",
+     2784800
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0010": {
+   "scenario": "non_invoice",
+   "customer_id": null,
+   "allocations": [],
+   "expected_status": "unmatched",
+   "note": "not an invoice payment"
+  },
+  "P0011": {
+   "scenario": "noref_1to1",
+   "customer_id": "C15",
+   "allocations": [
+    [
+     "INV-1011",
+     1239000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0012": {
+   "scenario": "short_pay",
+   "customer_id": "C13",
+   "allocations": [
+    [
+     "INV-1027",
+     1040800
+    ]
+   ],
+   "expected_status": "review",
+   "note": "deduction 2%"
+  },
+  "P0013": {
+   "scenario": "non_invoice",
+   "customer_id": null,
+   "allocations": [],
+   "expected_status": "unmatched",
+   "note": "not an invoice payment"
+  },
+  "P0014": {
+   "scenario": "lump",
+   "customer_id": "C24",
+   "allocations": [
+    [
+     "INV-1028",
+     2100000
+    ],
+    [
+     "INV-1046",
+     2832000
+    ],
+    [
+     "INV-1047",
+     2400000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0015": {
+   "scenario": "noref_1to1",
+   "customer_id": "C08",
+   "allocations": [
+    [
+     "INV-1061",
+     1000000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0016": {
+   "scenario": "noref_1to1",
+   "customer_id": "C12",
+   "allocations": [
+    [
+     "INV-1043",
+     1600000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0017": {
+   "scenario": "noref_1to1",
+   "customer_id": "C07",
+   "allocations": [
+    [
+     "INV-1023",
+     500000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0018": {
+   "scenario": "lump",
+   "customer_id": "C13",
+   "allocations": [
+    [
+     "INV-1048",
+     2200000
+    ],
+    [
+     "INV-1056",
+     6431000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0019": {
+   "scenario": "ref_1to1",
+   "customer_id": "C03",
+   "allocations": [
+    [
+     "INV-1054",
+     1286200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0020": {
+   "scenario": "ref_1to1",
+   "customer_id": "C17",
+   "allocations": [
+    [
+     "INV-1003",
+     2100000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0021": {
+   "scenario": "non_invoice",
+   "customer_id": null,
+   "allocations": [],
+   "expected_status": "unmatched",
+   "note": "not an invoice payment"
+  },
+  "P0022": {
+   "scenario": "payer_differs",
+   "customer_id": "C30",
+   "allocations": [
+    [
+     "INV-1020",
+     10395800
+    ],
+    [
+     "INV-1039",
+     1463200
+    ]
+   ],
+   "expected_status": "review",
+   "note": "payer is not the customer name"
+  },
+  "P0023": {
+   "scenario": "ref_1to1",
+   "customer_id": "C23",
+   "allocations": [
+    [
+     "INV-1030",
+     1073800
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0024": {
+   "scenario": "ref_1to1",
+   "customer_id": "C14",
+   "allocations": [
+    [
+     "INV-1055",
+     2400000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0025": {
+   "scenario": "advance",
+   "customer_id": "C04",
+   "allocations": [
+    [
+     "INV-1079",
+     3799600
+    ]
+   ],
+   "expected_status": "review",
+   "note": "overpayment, 5000 rupees unapplied"
+  },
+  "P0026": {
+   "scenario": "non_invoice",
+   "customer_id": null,
+   "allocations": [],
+   "expected_status": "unmatched",
+   "note": "not an invoice payment"
+  },
+  "P0027": {
+   "scenario": "partial",
+   "customer_id": "C14",
+   "allocations": [
+    [
+     "INV-1077",
+     1150000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "part payment"
+  },
+  "P0028": {
+   "scenario": "noref_1to1",
+   "customer_id": "C26",
+   "allocations": [
+    [
+     "INV-1024",
+     2135800
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0029": {
+   "scenario": "ref_1to1",
+   "customer_id": "C16",
+   "allocations": [
+    [
+     "INV-1008",
+     1500000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0030": {
+   "scenario": "noref_1to1",
+   "customer_id": "C09",
+   "allocations": [
+    [
+     "INV-1004",
+     900000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0031": {
+   "scenario": "non_invoice",
+   "customer_id": null,
+   "allocations": [],
+   "expected_status": "unmatched",
+   "note": "not an invoice payment"
+  },
+  "P0032": {
+   "scenario": "payer_differs",
+   "customer_id": "C24",
+   "allocations": [
+    [
+     "INV-1040",
+     4700000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "payer is not the customer name"
+  },
+  "P0033": {
+   "scenario": "lump",
+   "customer_id": "C06",
+   "allocations": [
+    [
+     "INV-1014",
+     3256800
+    ],
+    [
+     "INV-1032",
+     5274600
+    ],
+    [
+     "INV-1063",
+     1840800
+    ],
+    [
+     "INV-1066",
+     1947000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0034": {
+   "scenario": "short_pay",
+   "customer_id": "C24",
+   "allocations": [
+    [
+     "INV-1087",
+     5457900
+    ]
+   ],
+   "expected_status": "review",
+   "note": "deduction 0.1%"
+  },
+  "P0035": {
+   "scenario": "ref_1to1",
+   "customer_id": "C03",
+   "allocations": [
+    [
+     "INV-1005",
+     9617000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0036": {
+   "scenario": "short_pay",
+   "customer_id": "C19",
+   "allocations": [
+    [
+     "INV-1007",
+     4395600
+    ]
+   ],
+   "expected_status": "review",
+   "note": "deduction 0.1%"
+  },
+  "P0037": {
+   "scenario": "noref_1to1",
+   "customer_id": "C08",
+   "allocations": [
+    [
+     "INV-1010",
+     3516400
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0038": {
+   "scenario": "partial",
+   "customer_id": "C20",
+   "allocations": [
+    [
+     "INV-1108",
+     2650000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "part payment"
+  },
+  "P0039": {
+   "scenario": "ref_1to1",
+   "customer_id": "C28",
+   "allocations": [
+    [
+     "INV-1083",
+     4082800
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0040": {
+   "scenario": "ref_1to1",
+   "customer_id": "C05",
+   "allocations": [
+    [
+     "INV-1126",
+     8071200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0041": {
+   "scenario": "lump",
+   "customer_id": "C01",
+   "allocations": [
+    [
+     "INV-1053",
+     9062400
+    ],
+    [
+     "INV-1059",
+     1500000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0042": {
+   "scenario": "partial",
+   "customer_id": "C08",
+   "allocations": [
+    [
+     "INV-1090",
+     2450000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "part payment"
+  },
+  "P0043": {
+   "scenario": "noref_1to1",
+   "customer_id": "C10",
+   "allocations": [
+    [
+     "INV-1074",
+     1050200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0044": {
+   "scenario": "ref_1to1",
+   "customer_id": "C03",
+   "allocations": [
+    [
+     "INV-1082",
+     1687400
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0045": {
+   "scenario": "partial",
+   "customer_id": "C29",
+   "allocations": [
+    [
+     "INV-1001",
+     600000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "part payment"
+  },
+  "P0046": {
+   "scenario": "ref_1to1",
+   "customer_id": "C08",
+   "allocations": [
+    [
+     "INV-1036",
+     2666800
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0047": {
+   "scenario": "payer_differs",
+   "customer_id": "C14",
+   "allocations": [
+    [
+     "INV-1065",
+     3700000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "payer is not the customer name"
+  },
+  "P0048": {
+   "scenario": "noref_1to1",
+   "customer_id": "C12",
+   "allocations": [
+    [
+     "INV-1012",
+     1500000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0049": {
+   "scenario": "noref_1to1",
+   "customer_id": "C08",
+   "allocations": [
+    [
+     "INV-1067",
+     3200000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0050": {
+   "scenario": "noref_1to1",
+   "customer_id": "C03",
+   "allocations": [
+    [
+     "INV-1050",
+     2914600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0051": {
+   "scenario": "payer_differs",
+   "customer_id": "C19",
+   "allocations": [
+    [
+     "INV-1075",
+     2666800
+    ],
+    [
+     "INV-1137",
+     2124000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "payer is not the customer name"
+  },
+  "P0052": {
+   "scenario": "partial",
+   "customer_id": "C28",
+   "allocations": [
+    [
+     "INV-1038",
+     1450000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "part payment"
+  },
+  "P0053": {
+   "scenario": "partial",
+   "customer_id": "C16",
+   "allocations": [
+    [
+     "INV-1026",
+     1450000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "part payment"
+  },
+  "P0054": {
+   "scenario": "non_invoice",
+   "customer_id": null,
+   "allocations": [],
+   "expected_status": "unmatched",
+   "note": "not an invoice payment"
+  },
+  "P0055": {
+   "scenario": "payer_differs",
+   "customer_id": "C03",
+   "allocations": [
+    [
+     "INV-1042",
+     2200000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "payer is not the customer name"
+  },
+  "P0056": {
+   "scenario": "noref_1to1",
+   "customer_id": "C01",
+   "allocations": [
+    [
+     "INV-1034",
+     3900000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0057": {
+   "scenario": "ref_1to1",
+   "customer_id": "C28",
+   "allocations": [
+    [
+     "INV-1031",
+     3400000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0058": {
+   "scenario": "ref_1to1",
+   "customer_id": "C24",
+   "allocations": [
+    [
+     "INV-1057",
+     1900000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0059": {
+   "scenario": "payer_differs",
+   "customer_id": "C29",
+   "allocations": [
+    [
+     "INV-1128",
+     2900000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "payer is not the customer name"
+  },
+  "P0060": {
+   "scenario": "short_pay",
+   "customer_id": "C08",
+   "allocations": [
+    [
+     "INV-1095",
+     259300
+    ]
+   ],
+   "expected_status": "review",
+   "note": "deduction 0.1%"
+  },
+  "P0061": {
+   "scenario": "advance",
+   "customer_id": "C18",
+   "allocations": [
+    [
+     "INV-1129",
+     2000000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "overpayment, 9000 rupees unapplied"
+  },
+  "P0062": {
+   "scenario": "partial",
+   "customer_id": "C04",
+   "allocations": [
+    [
+     "INV-1084",
+     5400000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "part payment"
+  },
+  "P0063": {
+   "scenario": "ref_1to1",
+   "customer_id": "C25",
+   "allocations": [
+    [
+     "INV-1110",
+     3870400
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0064": {
+   "scenario": "noref_1to1",
+   "customer_id": "C08",
+   "allocations": [
+    [
+     "INV-1060",
+     625400
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0065": {
+   "scenario": "short_pay",
+   "customer_id": "C14",
+   "allocations": [
+    [
+     "INV-1033",
+     2381200
+    ]
+   ],
+   "expected_status": "review",
+   "note": "deduction 0.1%"
+  },
+  "P0066": {
+   "scenario": "noref_1to1",
+   "customer_id": "C15",
+   "allocations": [
+    [
+     "INV-1147",
+     4000000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0067": {
+   "scenario": "ref_1to1",
+   "customer_id": "C26",
+   "allocations": [
+    [
+     "INV-1078",
+     1200000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0068": {
+   "scenario": "trap",
+   "customer_id": "C29",
+   "allocations": [
+    [
+     "INV-1159",
+     1900000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "identical amount open on INV-1135 and INV-1159"
+  },
+  "P0069": {
+   "scenario": "noref_1to1",
+   "customer_id": "C30",
+   "allocations": [
+    [
+     "INV-1152",
+     2961800
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0070": {
+   "scenario": "short_pay",
+   "customer_id": "C28",
+   "allocations": [
+    [
+     "INV-1100",
+     2999486
+    ]
+   ],
+   "expected_status": "review",
+   "note": "bank charges"
+  },
+  "P0071": {
+   "scenario": "ref_1to1",
+   "customer_id": "C23",
+   "allocations": [
+    [
+     "INV-1071",
+     4600000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0072": {
+   "scenario": "payer_differs",
+   "customer_id": "C26",
+   "allocations": [
+    [
+     "INV-1160",
+     2800000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "payer is not the customer name"
+  },
+  "P0073": {
+   "scenario": "short_pay",
+   "customer_id": "C08",
+   "allocations": [
+    [
+     "INV-1096",
+     1376100
+    ],
+    [
+     "INV-1141",
+     2156000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "deduction 2%"
+  },
+  "P0074": {
+   "scenario": "partial",
+   "customer_id": "C05",
+   "allocations": [
+    [
+     "INV-1114",
+     750000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "part payment"
+  },
+  "P0075": {
+   "scenario": "ref_1to1",
+   "customer_id": "C28",
+   "allocations": [
+    [
+     "INV-1069",
+     1569400
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0076": {
+   "scenario": "noref_1to1",
+   "customer_id": "C07",
+   "allocations": [
+    [
+     "INV-1089",
+     900000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0077": {
+   "scenario": "lump",
+   "customer_id": "C21",
+   "allocations": [
+    [
+     "INV-1009",
+     4236200
+    ],
+    [
+     "INV-1015",
+     2300000
+    ],
+    [
+     "INV-1051",
+     5097600
+    ],
+    [
+     "INV-1058",
+     967600
+    ],
+    [
+     "INV-1062",
+     6808600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0078": {
+   "scenario": "trap",
+   "customer_id": "C25",
+   "allocations": [
+    [
+     "INV-1109",
+     1652000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "identical amount open on INV-1021 and INV-1109"
+  },
+  "P0079": {
+   "scenario": "ref_1to1",
+   "customer_id": "C30",
+   "allocations": [
+    [
+     "INV-1102",
+     4200000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0080": {
+   "scenario": "short_pay",
+   "customer_id": "C17",
+   "allocations": [
+    [
+     "INV-1068",
+     7083500
+    ],
+    [
+     "INV-1101",
+     2293900
+    ]
+   ],
+   "expected_status": "review",
+   "note": "deduction 10%"
+  },
+  "P0081": {
+   "scenario": "noref_1to1",
+   "customer_id": "C01",
+   "allocations": [
+    [
+     "INV-1072",
+     17216200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0082": {
+   "scenario": "ref_1to1",
+   "customer_id": "C18",
+   "allocations": [
+    [
+     "INV-1124",
+     2678600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0083": {
+   "scenario": "lump",
+   "customer_id": "C29",
+   "allocations": [
+    [
+     "INV-1017",
+     3091600
+    ],
+    [
+     "INV-1035",
+     2619600
+    ],
+    [
+     "INV-1094",
+     1500000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0084": {
+   "scenario": "non_invoice",
+   "customer_id": null,
+   "allocations": [],
+   "expected_status": "unmatched",
+   "note": "not an invoice payment"
+  },
+  "P0085": {
+   "scenario": "ref_1to1",
+   "customer_id": "C06",
+   "allocations": [
+    [
+     "INV-1119",
+     2900000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0086": {
+   "scenario": "noref_1to1",
+   "customer_id": "C25",
+   "allocations": [
+    [
+     "INV-1145",
+     1500000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0087": {
+   "scenario": "payer_differs",
+   "customer_id": "C10",
+   "allocations": [
+    [
+     "INV-1133",
+     1600000
+    ],
+    [
+     "INV-1140",
+     4082800
+    ]
+   ],
+   "expected_status": "review",
+   "note": "payer is not the customer name"
+  },
+  "P0088": {
+   "scenario": "lump",
+   "customer_id": "C18",
+   "allocations": [
+    [
+     "INV-1002",
+     7528400
+    ],
+    [
+     "INV-1044",
+     1900000
+    ],
+    [
+     "INV-1080",
+     1522200
+    ],
+    [
+     "INV-1088",
+     1262600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0089": {
+   "scenario": "short_pay",
+   "customer_id": "C17",
+   "allocations": [
+    [
+     "INV-1165",
+     742449
+    ]
+   ],
+   "expected_status": "review",
+   "note": "bank charges"
+  },
+  "P0090": {
+   "scenario": "payer_differs",
+   "customer_id": "C05",
+   "allocations": [
+    [
+     "INV-1081",
+     4800000
+    ],
+    [
+     "INV-1093",
+     900000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "payer is not the customer name"
+  },
+  "P0091": {
+   "scenario": "ref_1to1",
+   "customer_id": "C16",
+   "allocations": [
+    [
+     "INV-1076",
+     5463400
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0092": {
+   "scenario": "short_pay",
+   "customer_id": "C13",
+   "allocations": [
+    [
+     "INV-1070",
+     2230200
+    ]
+   ],
+   "expected_status": "review",
+   "note": "deduction 10%"
+  },
+  "P0093": {
+   "scenario": "advance",
+   "customer_id": "C26",
+   "allocations": [],
+   "expected_status": "review",
+   "note": "advance, no invoice yet"
+  },
+  "P0094": {
+   "scenario": "lump",
+   "customer_id": "C15",
+   "allocations": [
+    [
+     "INV-1049",
+     1600000
+    ],
+    [
+     "INV-1073",
+     2600000
+    ],
+    [
+     "INV-1144",
+     1300000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0095": {
+   "scenario": "noref_1to1",
+   "customer_id": "C24",
+   "allocations": [
+    [
+     "INV-1115",
+     7245200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0096": {
+   "scenario": "noref_1to1",
+   "customer_id": "C28",
+   "allocations": [
+    [
+     "INV-1103",
+     2879200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0097": {
+   "scenario": "advance",
+   "customer_id": "C27",
+   "allocations": [],
+   "expected_status": "review",
+   "note": "advance, no invoice yet"
+  },
+  "P0098": {
+   "scenario": "noref_1to1",
+   "customer_id": "C07",
+   "allocations": [
+    [
+     "INV-1175",
+     1800000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0099": {
+   "scenario": "ref_1to1",
+   "customer_id": "C14",
+   "allocations": [
+    [
+     "INV-1097",
+     900000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0100": {
+   "scenario": "noref_1to1",
+   "customer_id": "C06",
+   "allocations": [
+    [
+     "INV-1106",
+     3300000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0101": {
+   "scenario": "short_pay",
+   "customer_id": "C16",
+   "allocations": [
+    [
+     "INV-1112",
+     2623100
+    ]
+   ],
+   "expected_status": "review",
+   "note": "deduction 10%"
+  },
+  "P0102": {
+   "scenario": "payer_differs",
+   "customer_id": "C12",
+   "allocations": [
+    [
+     "INV-1052",
+     5000000
+    ],
+    [
+     "INV-1111",
+     5003200
+    ]
+   ],
+   "expected_status": "review",
+   "note": "payer is not the customer name"
+  },
+  "P0103": {
+   "scenario": "partial",
+   "customer_id": "C26",
+   "allocations": [
+    [
+     "INV-1163",
+     850000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "part payment"
+  },
+  "P0104": {
+   "scenario": "noref_1to1",
+   "customer_id": "C03",
+   "allocations": [
+    [
+     "INV-1146",
+     1675600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0105": {
+   "scenario": "short_pay",
+   "customer_id": "C10",
+   "allocations": [
+    [
+     "INV-1181",
+     6775600
+    ],
+    [
+     "INV-1185",
+     3095700
+    ]
+   ],
+   "expected_status": "review",
+   "note": "deduction 1%"
+  },
+  "P0106": {
+   "scenario": "short_pay",
+   "customer_id": "C28",
+   "allocations": [
+    [
+     "INV-1099",
+     630000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "deduction 10%"
+  },
+  "P0107": {
+   "scenario": "partial",
+   "customer_id": "C16",
+   "allocations": [
+    [
+     "INV-1026",
+     874600
+    ]
+   ],
+   "expected_status": "review",
+   "note": "final instalment"
+  },
+  "P0108": {
+   "scenario": "payer_differs",
+   "customer_id": "C26",
+   "allocations": [
+    [
+     "INV-1104",
+     3091600
+    ],
+    [
+     "INV-1113",
+     1817200
+    ]
+   ],
+   "expected_status": "review",
+   "note": "payer is not the customer name"
+  },
+  "P0109": {
+   "scenario": "short_pay",
+   "customer_id": "C20",
+   "allocations": [
+    [
+     "INV-1123",
+     3112100
+    ]
+   ],
+   "expected_status": "review",
+   "note": "deduction 0.1%"
+  },
+  "P0110": {
+   "scenario": "noref_1to1",
+   "customer_id": "C16",
+   "allocations": [
+    [
+     "INV-1157",
+     3100000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0111": {
+   "scenario": "lump",
+   "customer_id": "C22",
+   "allocations": [
+    [
+     "INV-1098",
+     4000200
+    ],
+    [
+     "INV-1169",
+     2395400
+    ],
+    [
+     "INV-1184",
+     3422000
+    ],
+    [
+     "INV-1188",
+     6900000
+    ],
+    [
+     "INV-1191",
+     800000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0112": {
+   "scenario": "non_invoice",
+   "customer_id": null,
+   "allocations": [],
+   "expected_status": "unmatched",
+   "note": "not an invoice payment"
+  },
+  "P0113": {
+   "scenario": "noref_1to1",
+   "customer_id": "C18",
+   "allocations": [
+    [
+     "INV-1143",
+     300000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0114": {
+   "scenario": "ref_1to1",
+   "customer_id": "C20",
+   "allocations": [
+    [
+     "INV-1138",
+     1711000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0115": {
+   "scenario": "ref_1to1",
+   "customer_id": "C19",
+   "allocations": [
+    [
+     "INV-1230",
+     2100000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0116": {
+   "scenario": "trap",
+   "customer_id": "C20",
+   "allocations": [
+    [
+     "INV-1134",
+     6265800
+    ]
+   ],
+   "expected_status": "review",
+   "note": "identical amount open on INV-1064 and INV-1134"
+  },
+  "P0117": {
+   "scenario": "noref_1to1",
+   "customer_id": "C17",
+   "allocations": [
+    [
+     "INV-1156",
+     3600000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0118": {
+   "scenario": "ref_1to1",
+   "customer_id": "C25",
+   "allocations": [
+    [
+     "INV-1198",
+     800000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0119": {
+   "scenario": "noref_1to1",
+   "customer_id": "C03",
+   "allocations": [
+    [
+     "INV-1227",
+     4100000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0120": {
+   "scenario": "noref_1to1",
+   "customer_id": "C13",
+   "allocations": [
+    [
+     "INV-1150",
+     1600000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0121": {
+   "scenario": "noref_1to1",
+   "customer_id": "C16",
+   "allocations": [
+    [
+     "INV-1213",
+     2500000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0122": {
+   "scenario": "ref_1to1",
+   "customer_id": "C18",
+   "allocations": [
+    [
+     "INV-1151",
+     2430800
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0123": {
+   "scenario": "payer_differs",
+   "customer_id": "C11",
+   "allocations": [
+    [
+     "INV-1117",
+     1300000
+    ],
+    [
+     "INV-1130",
+     6655200
+    ]
+   ],
+   "expected_status": "review",
+   "note": "payer is not the customer name"
+  },
+  "P0124": {
+   "scenario": "short_pay",
+   "customer_id": "C05",
+   "allocations": [
+    [
+     "INV-1161",
+     3551300
+    ]
+   ],
+   "expected_status": "review",
+   "note": "deduction 1%"
+  },
+  "P0125": {
+   "scenario": "lump",
+   "customer_id": "C08",
+   "allocations": [
+    [
+     "INV-1183",
+     2200000
+    ],
+    [
+     "INV-1233",
+     4200000
+    ],
+    [
+     "INV-1265",
+     755200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0126": {
+   "scenario": "advance",
+   "customer_id": "C24",
+   "allocations": [],
+   "expected_status": "review",
+   "note": "advance, no invoice yet"
+  },
+  "P0127": {
+   "scenario": "noref_1to1",
+   "customer_id": "C05",
+   "allocations": [
+    [
+     "INV-1158",
+     1050200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0128": {
+   "scenario": "noref_1to1",
+   "customer_id": "C06",
+   "allocations": [
+    [
+     "INV-1148",
+     500000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0129": {
+   "scenario": "non_invoice",
+   "customer_id": null,
+   "allocations": [],
+   "expected_status": "unmatched",
+   "note": "not an invoice payment"
+  },
+  "P0130": {
+   "scenario": "non_invoice",
+   "customer_id": null,
+   "allocations": [],
+   "expected_status": "unmatched",
+   "note": "not an invoice payment"
+  },
+  "P0131": {
+   "scenario": "lump",
+   "customer_id": "C18",
+   "allocations": [
+    [
+     "INV-1236",
+     6749600
+    ],
+    [
+     "INV-1239",
+     1700000
+    ],
+    [
+     "INV-1252",
+     3600000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0132": {
+   "scenario": "ref_1to1",
+   "customer_id": "C25",
+   "allocations": [
+    [
+     "INV-1136",
+     900000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0133": {
+   "scenario": "payer_differs",
+   "customer_id": "C04",
+   "allocations": [
+    [
+     "INV-1091",
+     7600000
+    ],
+    [
+     "INV-1142",
+     2194800
+    ]
+   ],
+   "expected_status": "review",
+   "note": "payer is not the customer name"
+  },
+  "P0134": {
+   "scenario": "ref_1to1",
+   "customer_id": "C21",
+   "allocations": [
+    [
+     "INV-1259",
+     900000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0135": {
+   "scenario": "lump",
+   "customer_id": "C09",
+   "allocations": [
+    [
+     "INV-1029",
+     1994200
+    ],
+    [
+     "INV-1045",
+     2000000
+    ],
+    [
+     "INV-1085",
+     600000
+    ],
+    [
+     "INV-1120",
+     15670400
+    ],
+    [
+     "INV-1195",
+     1911600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0136": {
+   "scenario": "noref_1to1",
+   "customer_id": "C14",
+   "allocations": [
+    [
+     "INV-1284",
+     16300000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0137": {
+   "scenario": "noref_1to1",
+   "customer_id": "C19",
+   "allocations": [
+    [
+     "INV-1221",
+     2200000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0138": {
+   "scenario": "lump",
+   "customer_id": "C28",
+   "allocations": [
+    [
+     "INV-1122",
+     1534000
+    ],
+    [
+     "INV-1193",
+     1746400
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0139": {
+   "scenario": "noref_1to1",
+   "customer_id": "C23",
+   "allocations": [
+    [
+     "INV-1262",
+     4295200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0140": {
+   "scenario": "lump",
+   "customer_id": "C19",
+   "allocations": [
+    [
+     "INV-1041",
+     3799600
+    ],
+    [
+     "INV-1116",
+     743400
+    ],
+    [
+     "INV-1170",
+     9723200
+    ],
+    [
+     "INV-1180",
+     1100000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0141": {
+   "scenario": "short_pay",
+   "customer_id": "C16",
+   "allocations": [
+    [
+     "INV-1223",
+     588000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "deduction 2%"
+  },
+  "P0142": {
+   "scenario": "lump",
+   "customer_id": "C23",
+   "allocations": [
+    [
+     "INV-1127",
+     2796600
+    ],
+    [
+     "INV-1131",
+     600000
+    ],
+    [
+     "INV-1167",
+     13800000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0143": {
+   "scenario": "short_pay",
+   "customer_id": "C01",
+   "allocations": [
+    [
+     "INV-1177",
+     3822000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "deduction 2%"
+  },
+  "P0144": {
+   "scenario": "payer_differs",
+   "customer_id": "C22",
+   "allocations": [
+    [
+     "INV-1255",
+     4200000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "payer is not the customer name"
+  },
+  "P0145": {
+   "scenario": "lump",
+   "customer_id": "C07",
+   "allocations": [
+    [
+     "INV-1217",
+     2938200
+    ],
+    [
+     "INV-1257",
+     578200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0146": {
+   "scenario": "noref_1to1",
+   "customer_id": "C14",
+   "allocations": [
+    [
+     "INV-1299",
+     600000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0147": {
+   "scenario": "advance",
+   "customer_id": "C09",
+   "allocations": [],
+   "expected_status": "review",
+   "note": "advance, no invoice yet"
+  },
+  "P0148": {
+   "scenario": "lump",
+   "customer_id": "C01",
+   "allocations": [
+    [
+     "INV-1092",
+     8932600
+    ],
+    [
+     "INV-1155",
+     2714000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0149": {
+   "scenario": "lump",
+   "customer_id": "C27",
+   "allocations": [
+    [
+     "INV-1019",
+     4600000
+    ],
+    [
+     "INV-1125",
+     7292400
+    ],
+    [
+     "INV-1196",
+     1700000
+    ],
+    [
+     "INV-1211",
+     11658400
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0150": {
+   "scenario": "lump",
+   "customer_id": "C11",
+   "allocations": [
+    [
+     "INV-1232",
+     1758200
+    ],
+    [
+     "INV-1266",
+     3900000
+    ],
+    [
+     "INV-1273",
+     3900000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0151": {
+   "scenario": "non_invoice",
+   "customer_id": null,
+   "allocations": [],
+   "expected_status": "unmatched",
+   "note": "not an invoice payment"
+  },
+  "P0152": {
+   "scenario": "lump",
+   "customer_id": "C02",
+   "allocations": [
+    [
+     "INV-1105",
+     2560600
+    ],
+    [
+     "INV-1132",
+     2000000
+    ],
+    [
+     "INV-1172",
+     700000
+    ],
+    [
+     "INV-1173",
+     2800000
+    ],
+    [
+     "INV-1204",
+     1500000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0153": {
+   "scenario": "ref_1to1",
+   "customer_id": "C17",
+   "allocations": [
+    [
+     "INV-1168",
+     2820200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0154": {
+   "scenario": "advance",
+   "customer_id": "C23",
+   "allocations": [
+    [
+     "INV-1254",
+     1829000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "overpayment, 4000 rupees unapplied"
+  },
+  "P0155": {
+   "scenario": "short_pay",
+   "customer_id": "C05",
+   "allocations": [
+    [
+     "INV-1224",
+     1176000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "deduction 2%"
+  },
+  "P0156": {
+   "scenario": "ref_1to1",
+   "customer_id": "C25",
+   "allocations": [
+    [
+     "INV-1166",
+     625400
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0157": {
+   "scenario": "payer_differs",
+   "customer_id": "C26",
+   "allocations": [
+    [
+     "INV-1037",
+     2159400
+    ],
+    [
+     "INV-1220",
+     1600000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "payer is not the customer name"
+  },
+  "P0158": {
+   "scenario": "payer_differs",
+   "customer_id": "C12",
+   "allocations": [
+    [
+     "INV-1171",
+     1711000
+    ],
+    [
+     "INV-1187",
+     5498800
+    ]
+   ],
+   "expected_status": "review",
+   "note": "payer is not the customer name"
+  },
+  "P0159": {
+   "scenario": "lump",
+   "customer_id": "C06",
+   "allocations": [
+    [
+     "INV-1162",
+     1500000
+    ],
+    [
+     "INV-1176",
+     932200
+    ],
+    [
+     "INV-1190",
+     3600000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0160": {
+   "scenario": "noref_1to1",
+   "customer_id": "C29",
+   "allocations": [
+    [
+     "INV-1182",
+     1100000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0161": {
+   "scenario": "payer_differs",
+   "customer_id": "C04",
+   "allocations": [
+    [
+     "INV-1215",
+     9100000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "payer is not the customer name"
+  },
+  "P0162": {
+   "scenario": "short_pay",
+   "customer_id": "C19",
+   "allocations": [
+    [
+     "INV-1235",
+     3254488
+    ]
+   ],
+   "expected_status": "review",
+   "note": "bank charges"
+  },
+  "P0163": {
+   "scenario": "lump",
+   "customer_id": "C27",
+   "allocations": [
+    [
+     "INV-1238",
+     1958800
+    ],
+    [
+     "INV-1244",
+     16744200
+    ],
+    [
+     "INV-1283",
+     5700000
+    ],
+    [
+     "INV-1306",
+     1300000
+    ],
+    [
+     "INV-1318",
+     2253800
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0164": {
+   "scenario": "ref_1to1",
+   "customer_id": "C04",
+   "allocations": [
+    [
+     "INV-1228",
+     1262600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0165": {
+   "scenario": "partial",
+   "customer_id": "C07",
+   "allocations": [
+    [
+     "INV-1286",
+     400000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "part payment"
+  },
+  "P0166": {
+   "scenario": "lump",
+   "customer_id": "C05",
+   "allocations": [
+    [
+     "INV-1245",
+     613600
+    ],
+    [
+     "INV-1285",
+     5829200
+    ],
+    [
+     "INV-1292",
+     7552000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0167": {
+   "scenario": "ref_1to1",
+   "customer_id": "C17",
+   "allocations": [
+    [
+     "INV-1178",
+     1239000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0168": {
+   "scenario": "short_pay",
+   "customer_id": "C13",
+   "allocations": [
+    [
+     "INV-1164",
+     5198500
+    ],
+    [
+     "INV-1194",
+     2838700
+    ]
+   ],
+   "expected_status": "review",
+   "note": "deduction 1%"
+  },
+  "P0169": {
+   "scenario": "lump",
+   "customer_id": "C03",
+   "allocations": [
+    [
+     "INV-1296",
+     1758200
+    ],
+    [
+     "INV-1301",
+     1109200
+    ],
+    [
+     "INV-1328",
+     4000000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0170": {
+   "scenario": "partial",
+   "customer_id": "C01",
+   "allocations": [
+    [
+     "INV-1197",
+     7450000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "part payment"
+  },
+  "P0171": {
+   "scenario": "lump",
+   "customer_id": "C07",
+   "allocations": [
+    [
+     "INV-1107",
+     1400000
+    ],
+    [
+     "INV-1149",
+     2065000
+    ],
+    [
+     "INV-1216",
+     3304000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0172": {
+   "scenario": "noref_1to1",
+   "customer_id": "C04",
+   "allocations": [
+    [
+     "INV-1199",
+     800000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0173": {
+   "scenario": "noref_1to1",
+   "customer_id": "C27",
+   "allocations": [
+    [
+     "INV-1333",
+     4100000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0174": {
+   "scenario": "ref_1to1",
+   "customer_id": "C19",
+   "allocations": [
+    [
+     "INV-1202",
+     4400000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0175": {
+   "scenario": "noref_1to1",
+   "customer_id": "C29",
+   "allocations": [
+    [
+     "INV-1336",
+     6900000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0176": {
+   "scenario": "lump",
+   "customer_id": "C29",
+   "allocations": [
+    [
+     "INV-1139",
+     2171200
+    ],
+    [
+     "INV-1203",
+     2277400
+    ],
+    [
+     "INV-1206",
+     1900000
+    ],
+    [
+     "INV-1315",
+     1227200
+    ],
+    [
+     "INV-1316",
+     1300000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0177": {
+   "scenario": "lump",
+   "customer_id": "C21",
+   "allocations": [
+    [
+     "INV-1174",
+     3610800
+    ],
+    [
+     "INV-1201",
+     4800000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0178": {
+   "scenario": "lump",
+   "customer_id": "C25",
+   "allocations": [
+    [
+     "INV-1121",
+     6065200
+    ],
+    [
+     "INV-1308",
+     2900000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0179": {
+   "scenario": "partial",
+   "customer_id": "C16",
+   "allocations": [
+    [
+     "INV-1321",
+     900000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "part payment"
+  },
+  "P0180": {
+   "scenario": "short_pay",
+   "customer_id": "C11",
+   "allocations": [
+    [
+     "INV-1205",
+     2058400
+    ]
+   ],
+   "expected_status": "review",
+   "note": "deduction 2%"
+  },
+  "P0181": {
+   "scenario": "advance",
+   "customer_id": "C22",
+   "allocations": [],
+   "expected_status": "review",
+   "note": "advance, no invoice yet"
+  },
+  "P0182": {
+   "scenario": "lump",
+   "customer_id": "C30",
+   "allocations": [
+    [
+     "INV-1153",
+     2041400
+    ],
+    [
+     "INV-1248",
+     1298000
+    ],
+    [
+     "INV-1279",
+     9510800
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0183": {
+   "scenario": "noref_1to1",
+   "customer_id": "C13",
+   "allocations": [
+    [
+     "INV-1251",
+     600000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0184": {
+   "scenario": "lump",
+   "customer_id": "C29",
+   "allocations": [
+    [
+     "INV-1154",
+     5262800
+    ],
+    [
+     "INV-1219",
+     495600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0185": {
+   "scenario": "lump",
+   "customer_id": "C10",
+   "allocations": [
+    [
+     "INV-1246",
+     3929400
+    ],
+    [
+     "INV-1250",
+     7729000
+    ],
+    [
+     "INV-1256",
+     1700000
+    ],
+    [
+     "INV-1288",
+     295000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0186": {
+   "scenario": "ref_1to1",
+   "customer_id": "C08",
+   "allocations": [
+    [
+     "INV-1311",
+     3900000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0187": {
+   "scenario": "noref_1to1",
+   "customer_id": "C11",
+   "allocations": [
+    [
+     "INV-1331",
+     4165400
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0188": {
+   "scenario": "trap",
+   "customer_id": "C01",
+   "allocations": [
+    [
+     "INV-1267",
+     7988600
+    ]
+   ],
+   "expected_status": "review",
+   "note": "identical amount open on INV-1267 and INV-1272"
+  },
+  "P0189": {
+   "scenario": "lump",
+   "customer_id": "C22",
+   "allocations": [
+    [
+     "INV-1212",
+     1100000
+    ],
+    [
+     "INV-1225",
+     800000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0190": {
+   "scenario": "noref_1to1",
+   "customer_id": "C10",
+   "allocations": [
+    [
+     "INV-1334",
+     2112200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0191": {
+   "scenario": "short_pay",
+   "customer_id": "C08",
+   "allocations": [
+    [
+     "INV-1327",
+     5088200
+    ]
+   ],
+   "expected_status": "review",
+   "note": "deduction 2%"
+  },
+  "P0192": {
+   "scenario": "noref_1to1",
+   "customer_id": "C25",
+   "allocations": [
+    [
+     "INV-1263",
+     29500000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0193": {
+   "scenario": "lump",
+   "customer_id": "C14",
+   "allocations": [
+    [
+     "INV-1243",
+     1097400
+    ],
+    [
+     "INV-1261",
+     700000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0194": {
+   "scenario": "payer_differs",
+   "customer_id": "C26",
+   "allocations": [
+    [
+     "INV-1298",
+     1000000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "payer is not the customer name"
+  },
+  "P0195": {
+   "scenario": "payer_differs",
+   "customer_id": "C28",
+   "allocations": [
+    [
+     "INV-1207",
+     7400000
+    ],
+    [
+     "INV-1237",
+     1876200
+    ]
+   ],
+   "expected_status": "review",
+   "note": "payer is not the customer name"
+  },
+  "P0196": {
+   "scenario": "payer_differs",
+   "customer_id": "C12",
+   "allocations": [
+    [
+     "INV-1269",
+     2700000
+    ],
+    [
+     "INV-1335",
+     3599000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "payer is not the customer name"
+  },
+  "P0197": {
+   "scenario": "ref_1to1",
+   "customer_id": "C26",
+   "allocations": [
+    [
+     "INV-1280",
+     3256800
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0198": {
+   "scenario": "noref_1to1",
+   "customer_id": "C03",
+   "allocations": [
+    [
+     "INV-1222",
+     4578400
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0199": {
+   "scenario": "partial",
+   "customer_id": "C08",
+   "allocations": [
+    [
+     "INV-1090",
+     1150000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "final instalment"
+  },
+  "P0200": {
+   "scenario": "short_pay",
+   "customer_id": "C06",
+   "allocations": [
+    [
+     "INV-1247",
+     630000
+    ],
+    [
+     "INV-1249",
+     3547100
+    ]
+   ],
+   "expected_status": "review",
+   "note": "deduction 10%"
+  },
+  "P0201": {
+   "scenario": "noref_1to1",
+   "customer_id": "C21",
+   "allocations": [
+    [
+     "INV-1342",
+     1500000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0202": {
+   "scenario": "partial",
+   "customer_id": "C25",
+   "allocations": [
+    [
+     "INV-1277",
+     9800000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "part payment"
+  },
+  "P0203": {
+   "scenario": "lump",
+   "customer_id": "C15",
+   "allocations": [
+    [
+     "INV-1240",
+     684400
+    ],
+    [
+     "INV-1241",
+     2655000
+    ],
+    [
+     "INV-1357",
+     1500000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0204": {
+   "scenario": "noref_1to1",
+   "customer_id": "C16",
+   "allocations": [
+    [
+     "INV-1303",
+     2737600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0205": {
+   "scenario": "lump",
+   "customer_id": "C03",
+   "allocations": [
+    [
+     "INV-1186",
+     4700000
+    ],
+    [
+     "INV-1226",
+     1200000
+    ],
+    [
+     "INV-1287",
+     700000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0206": {
+   "scenario": "non_invoice",
+   "customer_id": null,
+   "allocations": [],
+   "expected_status": "unmatched",
+   "note": "not an invoice payment"
+  },
+  "P0207": {
+   "scenario": "partial",
+   "customer_id": "C05",
+   "allocations": [
+    [
+     "INV-1317",
+     650000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "part payment"
+  },
+  "P0208": {
+   "scenario": "ref_1to1",
+   "customer_id": "C07",
+   "allocations": [
+    [
+     "INV-1347",
+     1357000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0209": {
+   "scenario": "noref_1to1",
+   "customer_id": "C27",
+   "allocations": [
+    [
+     "INV-1324",
+     1800000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0210": {
+   "scenario": "lump",
+   "customer_id": "C26",
+   "allocations": [
+    [
+     "INV-1307",
+     3457400
+    ],
+    [
+     "INV-1361",
+     849600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0211": {
+   "scenario": "lump",
+   "customer_id": "C13",
+   "allocations": [
+    [
+     "INV-1086",
+     1604800
+    ],
+    [
+     "INV-1229",
+     4118200
+    ],
+    [
+     "INV-1276",
+     6900000
+    ],
+    [
+     "INV-1340",
+     2159400
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0212": {
+   "scenario": "lump",
+   "customer_id": "C02",
+   "allocations": [
+    [
+     "INV-1208",
+     4389600
+    ],
+    [
+     "INV-1300",
+     1463200
+    ],
+    [
+     "INV-1305",
+     8979800
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0213": {
+   "scenario": "noref_1to1",
+   "customer_id": "C18",
+   "allocations": [
+    [
+     "INV-1345",
+     11300000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0214": {
+   "scenario": "noref_1to1",
+   "customer_id": "C23",
+   "allocations": [
+    [
+     "INV-1258",
+     3127000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0215": {
+   "scenario": "payer_differs",
+   "customer_id": "C06",
+   "allocations": [
+    [
+     "INV-1290",
+     5500000
+    ],
+    [
+     "INV-1304",
+     2065000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "payer is not the customer name"
+  },
+  "P0216": {
+   "scenario": "short_pay",
+   "customer_id": "C04",
+   "allocations": [
+    [
+     "INV-1380",
+     922900
+    ]
+   ],
+   "expected_status": "review",
+   "note": "deduction 1%"
+  },
+  "P0217": {
+   "scenario": "noref_1to1",
+   "customer_id": "C21",
+   "allocations": [
+    [
+     "INV-1339",
+     4400000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0218": {
+   "scenario": "non_invoice",
+   "customer_id": null,
+   "allocations": [],
+   "expected_status": "unmatched",
+   "note": "not an invoice payment"
+  },
+  "P0219": {
+   "scenario": "partial",
+   "customer_id": "C07",
+   "allocations": [
+    [
+     "INV-1281",
+     1100000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "part payment"
+  },
+  "P0220": {
+   "scenario": "payer_differs",
+   "customer_id": "C11",
+   "allocations": [
+    [
+     "INV-1289",
+     13924000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "payer is not the customer name"
+  },
+  "P0221": {
+   "scenario": "noref_1to1",
+   "customer_id": "C23",
+   "allocations": [
+    [
+     "INV-1293",
+     3400000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0222": {
+   "scenario": "payer_differs",
+   "customer_id": "C11",
+   "allocations": [
+    [
+     "INV-1349",
+     2112200
+    ],
+    [
+     "INV-1362",
+     22903800
+    ]
+   ],
+   "expected_status": "review",
+   "note": "payer is not the customer name"
+  },
+  "P0223": {
+   "scenario": "noref_1to1",
+   "customer_id": "C30",
+   "allocations": [
+    [
+     "INV-1355",
+     7327800
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0224": {
+   "scenario": "payer_differs",
+   "customer_id": "C30",
+   "allocations": [
+    [
+     "INV-1313",
+     4900000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "payer is not the customer name"
+  },
+  "P0225": {
+   "scenario": "trap",
+   "customer_id": "C11",
+   "allocations": [
+    [
+     "INV-1343",
+     1758200
+    ]
+   ],
+   "expected_status": "review",
+   "note": "identical amount open on INV-1343 and INV-1356"
+  },
+  "P0226": {
+   "scenario": "payer_differs",
+   "customer_id": "C01",
+   "allocations": [
+    [
+     "INV-1393",
+     2619600
+    ],
+    [
+     "INV-1400",
+     3882200
+    ]
+   ],
+   "expected_status": "review",
+   "note": "payer is not the customer name"
+  },
+  "P0227": {
+   "scenario": "short_pay",
+   "customer_id": "C27",
+   "allocations": [
+    [
+     "INV-1383",
+     3901800
+    ]
+   ],
+   "expected_status": "review",
+   "note": "deduction 1%"
+  },
+  "P0228": {
+   "scenario": "trap",
+   "customer_id": "C12",
+   "allocations": [
+    [
+     "INV-1209",
+     2600000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "identical amount open on INV-1209 and INV-1403"
+  },
+  "P0229": {
+   "scenario": "noref_1to1",
+   "customer_id": "C25",
+   "allocations": [
+    [
+     "INV-1399",
+     2631400
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0230": {
+   "scenario": "noref_1to1",
+   "customer_id": "C29",
+   "allocations": [
+    [
+     "INV-1405",
+     2690400
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0231": {
+   "scenario": "noref_1to1",
+   "customer_id": "C21",
+   "allocations": [
+    [
+     "INV-1388",
+     1852600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0232": {
+   "scenario": "payer_differs",
+   "customer_id": "C09",
+   "allocations": [
+    [
+     "INV-1381",
+     719800
+    ],
+    [
+     "INV-1402",
+     3976600
+    ]
+   ],
+   "expected_status": "review",
+   "note": "payer is not the customer name"
+  },
+  "P0233": {
+   "scenario": "advance",
+   "customer_id": "C20",
+   "allocations": [],
+   "expected_status": "review",
+   "note": "advance, no invoice yet"
+  },
+  "P0234": {
+   "scenario": "payer_differs",
+   "customer_id": "C08",
+   "allocations": [
+    [
+     "INV-1386",
+     500000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "payer is not the customer name"
+  },
+  "P0235": {
+   "scenario": "trap",
+   "customer_id": "C21",
+   "allocations": [
+    [
+     "INV-1260",
+     1100000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "identical amount open on INV-1260 and INV-1351"
+  },
+  "P0236": {
+   "scenario": "lump",
+   "customer_id": "C16",
+   "allocations": [
+    [
+     "INV-1264",
+     2124000
+    ],
+    [
+     "INV-1274",
+     2832000
+    ],
+    [
+     "INV-1295",
+     6100000
+    ],
+    [
+     "INV-1302",
+     1357000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0237": {
+   "scenario": "noref_1to1",
+   "customer_id": "C01",
+   "allocations": [
+    [
+     "INV-1312",
+     1050200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0238": {
+   "scenario": "partial",
+   "customer_id": "C25",
+   "allocations": [
+    [
+     "INV-1277",
+     11800000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "final instalment"
+  },
+  "P0239": {
+   "scenario": "partial",
+   "customer_id": "C01",
+   "allocations": [
+    [
+     "INV-1197",
+     5600800
+    ]
+   ],
+   "expected_status": "review",
+   "note": "final instalment"
+  },
+  "P0240": {
+   "scenario": "ref_1to1",
+   "customer_id": "C10",
+   "allocations": [
+    [
+     "INV-1392",
+     3100000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0241": {
+   "scenario": "short_pay",
+   "customer_id": "C10",
+   "allocations": [
+    [
+     "INV-1329",
+     5238500
+    ]
+   ],
+   "expected_status": "review",
+   "note": "deduction 2%"
+  },
+  "P0242": {
+   "scenario": "noref_1to1",
+   "customer_id": "C12",
+   "allocations": [
+    [
+     "INV-1424",
+     3941200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0243": {
+   "scenario": "payer_differs",
+   "customer_id": "C25",
+   "allocations": [
+    [
+     "INV-1385",
+     6300000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "payer is not the customer name"
+  },
+  "P0244": {
+   "scenario": "noref_1to1",
+   "customer_id": "C08",
+   "allocations": [
+    [
+     "INV-1420",
+     483800
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0245": {
+   "scenario": "payer_differs",
+   "customer_id": "C11",
+   "allocations": [
+    [
+     "INV-1429",
+     3599000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "payer is not the customer name"
+  },
+  "P0246": {
+   "scenario": "noref_1to1",
+   "customer_id": "C14",
+   "allocations": [
+    [
+     "INV-1320",
+     1100000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0247": {
+   "scenario": "advance",
+   "customer_id": "C20",
+   "allocations": [],
+   "expected_status": "review",
+   "note": "advance, no invoice yet"
+  },
+  "P0248": {
+   "scenario": "advance",
+   "customer_id": "C27",
+   "allocations": [
+    [
+     "INV-1401",
+     19127800
+    ]
+   ],
+   "expected_status": "review",
+   "note": "overpayment, 6000 rupees unapplied"
+  },
+  "P0249": {
+   "scenario": "advance",
+   "customer_id": "C17",
+   "allocations": [],
+   "expected_status": "review",
+   "note": "advance, no invoice yet"
+  },
+  "P0250": {
+   "scenario": "noref_1to1",
+   "customer_id": "C29",
+   "allocations": [
+    [
+     "INV-1377",
+     2525200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0251": {
+   "scenario": "ref_1to1",
+   "customer_id": "C08",
+   "allocations": [
+    [
+     "INV-1367",
+     2584200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0252": {
+   "scenario": "trap",
+   "customer_id": "C19",
+   "allocations": [
+    [
+     "INV-1350",
+     4684600
+    ]
+   ],
+   "expected_status": "review",
+   "note": "identical amount open on INV-1350 and INV-1450"
+  },
+  "P0253": {
+   "scenario": "noref_1to1",
+   "customer_id": "C13",
+   "allocations": [
+    [
+     "INV-1444",
+     8519600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0254": {
+   "scenario": "lump",
+   "customer_id": "C13",
+   "allocations": [
+    [
+     "INV-1189",
+     12130400
+    ],
+    [
+     "INV-1282",
+     6100000
+    ],
+    [
+     "INV-1395",
+     1427800
+    ],
+    [
+     "INV-1438",
+     2400000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0255": {
+   "scenario": "non_invoice",
+   "customer_id": null,
+   "allocations": [],
+   "expected_status": "unmatched",
+   "note": "not an invoice payment"
+  },
+  "P0256": {
+   "scenario": "non_invoice",
+   "customer_id": null,
+   "allocations": [],
+   "expected_status": "unmatched",
+   "note": "not an invoice payment"
+  },
+  "P0257": {
+   "scenario": "partial",
+   "customer_id": "C09",
+   "allocations": [
+    [
+     "INV-1456",
+     900000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "part payment"
+  },
+  "P0258": {
+   "scenario": "non_invoice",
+   "customer_id": null,
+   "allocations": [],
+   "expected_status": "unmatched",
+   "note": "not an invoice payment"
+  },
+  "P0259": {
+   "scenario": "lump",
+   "customer_id": "C22",
+   "allocations": [
+    [
+     "INV-1270",
+     1600000
+    ],
+    [
+     "INV-1275",
+     2336400
+    ],
+    [
+     "INV-1291",
+     1200000
+    ],
+    [
+     "INV-1394",
+     1100000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0260": {
+   "scenario": "noref_1to1",
+   "customer_id": "C12",
+   "allocations": [
+    [
+     "INV-1369",
+     3600000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0261": {
+   "scenario": "lump",
+   "customer_id": "C07",
+   "allocations": [
+    [
+     "INV-1314",
+     1274400
+    ],
+    [
+     "INV-1353",
+     3787800
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0262": {
+   "scenario": "payer_differs",
+   "customer_id": "C18",
+   "allocations": [
+    [
+     "INV-1431",
+     1121000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "payer is not the customer name"
+  },
+  "P0263": {
+   "scenario": "payer_differs",
+   "customer_id": "C19",
+   "allocations": [
+    [
+     "INV-1396",
+     6000000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "payer is not the customer name"
+  },
+  "P0264": {
+   "scenario": "payer_differs",
+   "customer_id": "C04",
+   "allocations": [
+    [
+     "INV-1360",
+     3292200
+    ]
+   ],
+   "expected_status": "review",
+   "note": "payer is not the customer name"
+  },
+  "P0265": {
+   "scenario": "payer_differs",
+   "customer_id": "C29",
+   "allocations": [
+    [
+     "INV-1397",
+     1000000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "payer is not the customer name"
+  },
+  "P0266": {
+   "scenario": "lump",
+   "customer_id": "C23",
+   "allocations": [
+    [
+     "INV-1332",
+     2700000
+    ],
+    [
+     "INV-1407",
+     1380600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0267": {
+   "scenario": "lump",
+   "customer_id": "C14",
+   "allocations": [
+    [
+     "INV-1448",
+     3150600
+    ],
+    [
+     "INV-1467",
+     2112200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0268": {
+   "scenario": "ref_1to1",
+   "customer_id": "C15",
+   "allocations": [
+    [
+     "INV-1374",
+     1900000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0269": {
+   "scenario": "noref_1to1",
+   "customer_id": "C18",
+   "allocations": [
+    [
+     "INV-1417",
+     4413200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0270": {
+   "scenario": "noref_1to1",
+   "customer_id": "C12",
+   "allocations": [
+    [
+     "INV-1459",
+     3600000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0271": {
+   "scenario": "payer_differs",
+   "customer_id": "C10",
+   "allocations": [
+    [
+     "INV-1408",
+     500000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "payer is not the customer name"
+  },
+  "P0272": {
+   "scenario": "ref_1to1",
+   "customer_id": "C30",
+   "allocations": [
+    [
+     "INV-1371",
+     3044400
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0273": {
+   "scenario": "noref_1to1",
+   "customer_id": "C15",
+   "allocations": [
+    [
+     "INV-1376",
+     7575600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0274": {
+   "scenario": "noref_1to1",
+   "customer_id": "C08",
+   "allocations": [
+    [
+     "INV-1488",
+     1982400
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0275": {
+   "scenario": "ref_1to1",
+   "customer_id": "C25",
+   "allocations": [
+    [
+     "INV-1462",
+     2900000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0276": {
+   "scenario": "ref_1to1",
+   "customer_id": "C15",
+   "allocations": [
+    [
+     "INV-1390",
+     3422000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0277": {
+   "scenario": "lump",
+   "customer_id": "C27",
+   "allocations": [
+    [
+     "INV-1439",
+     2289200
+    ],
+    [
+     "INV-1475",
+     6737800
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0278": {
+   "scenario": "advance",
+   "customer_id": "C10",
+   "allocations": [],
+   "expected_status": "review",
+   "note": "advance, no invoice yet"
+  },
+  "P0279": {
+   "scenario": "lump",
+   "customer_id": "C09",
+   "allocations": [
+    [
+     "INV-1322",
+     12555200
+    ],
+    [
+     "INV-1373",
+     4271600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0280": {
+   "scenario": "short_pay",
+   "customer_id": "C19",
+   "allocations": [
+    [
+     "INV-1476",
+     1620000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "deduction 10%"
+  },
+  "P0281": {
+   "scenario": "partial",
+   "customer_id": "C12",
+   "allocations": [
+    [
+     "INV-1382",
+     4750000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "part payment"
+  },
+  "P0282": {
+   "scenario": "payer_differs",
+   "customer_id": "C30",
+   "allocations": [
+    [
+     "INV-1409",
+     4908800
+    ]
+   ],
+   "expected_status": "review",
+   "note": "payer is not the customer name"
+  },
+  "P0283": {
+   "scenario": "ref_1to1",
+   "customer_id": "C26",
+   "allocations": [
+    [
+     "INV-1384",
+     2714000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0284": {
+   "scenario": "noref_1to1",
+   "customer_id": "C08",
+   "allocations": [
+    [
+     "INV-1398",
+     7375000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0285": {
+   "scenario": "ref_1to1",
+   "customer_id": "C12",
+   "allocations": [
+    [
+     "INV-1416",
+     236000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0286": {
+   "scenario": "trap",
+   "customer_id": "C18",
+   "allocations": [
+    [
+     "INV-1449",
+     1700000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "identical amount open on INV-1319 and INV-1449"
+  },
+  "P0287": {
+   "scenario": "trap",
+   "customer_id": "C14",
+   "allocations": [
+    [
+     "INV-1425",
+     3900000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "identical amount open on INV-1271 and INV-1425"
+  },
+  "P0288": {
+   "scenario": "noref_1to1",
+   "customer_id": "C25",
+   "allocations": [
+    [
+     "INV-1481",
+     4059200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0289": {
+   "scenario": "ref_1to1",
+   "customer_id": "C23",
+   "allocations": [
+    [
+     "INV-1436",
+     7363200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0290": {
+   "scenario": "short_pay",
+   "customer_id": "C22",
+   "allocations": [
+    [
+     "INV-1410",
+     397314
+    ]
+   ],
+   "expected_status": "review",
+   "note": "bank charges"
+  },
+  "P0291": {
+   "scenario": "lump",
+   "customer_id": "C29",
+   "allocations": [
+    [
+     "INV-1465",
+     5829200
+    ],
+    [
+     "INV-1496",
+     800000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0292": {
+   "scenario": "advance",
+   "customer_id": "C06",
+   "allocations": [],
+   "expected_status": "review",
+   "note": "advance, no invoice yet"
+  },
+  "P0293": {
+   "scenario": "noref_1to1",
+   "customer_id": "C23",
+   "allocations": [
+    [
+     "INV-1432",
+     4200000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0294": {
+   "scenario": "payer_differs",
+   "customer_id": "C14",
+   "allocations": [
+    [
+     "INV-1413",
+     2041400
+    ]
+   ],
+   "expected_status": "review",
+   "note": "payer is not the customer name"
+  },
+  "P0295": {
+   "scenario": "advance",
+   "customer_id": "C24",
+   "allocations": [],
+   "expected_status": "review",
+   "note": "advance, no invoice yet"
+  },
+  "P0296": {
+   "scenario": "noref_1to1",
+   "customer_id": "C20",
+   "allocations": [
+    [
+     "INV-1427",
+     1746400
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0297": {
+   "scenario": "ref_1to1",
+   "customer_id": "C20",
+   "allocations": [
+    [
+     "INV-1497",
+     10600000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0298": {
+   "scenario": "ref_1to1",
+   "customer_id": "C15",
+   "allocations": [
+    [
+     "INV-1426",
+     3900000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0299": {
+   "scenario": "advance",
+   "customer_id": "C07",
+   "allocations": [
+    [
+     "INV-1478",
+     5770200
+    ]
+   ],
+   "expected_status": "review",
+   "note": "overpayment, 9000 rupees unapplied"
+  },
+  "P0300": {
+   "scenario": "lump",
+   "customer_id": "C03",
+   "allocations": [
+    [
+     "INV-1330",
+     7516600
+    ],
+    [
+     "INV-1368",
+     424800
+    ],
+    [
+     "INV-1372",
+     2124000
+    ],
+    [
+     "INV-1379",
+     3032600
+    ],
+    [
+     "INV-1414",
+     5900000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0301": {
+   "scenario": "noref_1to1",
+   "customer_id": "C19",
+   "allocations": [
+    [
+     "INV-1454",
+     3221400
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0302": {
+   "scenario": "ref_1to1",
+   "customer_id": "C14",
+   "allocations": [
+    [
+     "INV-1437",
+     1168200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0303": {
+   "scenario": "ref_1to1",
+   "customer_id": "C25",
+   "allocations": [
+    [
+     "INV-1491",
+     900000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0304": {
+   "scenario": "noref_1to1",
+   "customer_id": "C30",
+   "allocations": [
+    [
+     "INV-1484",
+     1100000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0305": {
+   "scenario": "noref_1to1",
+   "customer_id": "C09",
+   "allocations": [
+    [
+     "INV-1422",
+     3300000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0306": {
+   "scenario": "lump",
+   "customer_id": "C20",
+   "allocations": [
+    [
+     "INV-1200",
+     5200000
+    ],
+    [
+     "INV-1309",
+     2600000
+    ],
+    [
+     "INV-1412",
+     5300000
+    ],
+    [
+     "INV-1468",
+     6000000
+    ],
+    [
+     "INV-1471",
+     2442600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0307": {
+   "scenario": "noref_1to1",
+   "customer_id": "C29",
+   "allocations": [
+    [
+     "INV-1442",
+     1800000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0308": {
+   "scenario": "partial",
+   "customer_id": "C11",
+   "allocations": [
+    [
+     "INV-1489",
+     1250000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "part payment"
+  },
+  "P0309": {
+   "scenario": "lump",
+   "customer_id": "C16",
+   "allocations": [
+    [
+     "INV-1352",
+     4684600
+    ],
+    [
+     "INV-1358",
+     11151000
+    ],
+    [
+     "INV-1411",
+     979400
+    ],
+    [
+     "INV-1419",
+     2678600
+    ],
+    [
+     "INV-1499",
+     2242000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0310": {
+   "scenario": "trap",
+   "customer_id": "C03",
+   "allocations": [
+    [
+     "INV-1370",
+     4259800
+    ]
+   ],
+   "expected_status": "review",
+   "note": "identical amount open on INV-1370 and INV-1458"
+  },
+  "P0311": {
+   "scenario": "lump",
+   "customer_id": "C19",
+   "allocations": [
+    [
+     "INV-1452",
+     1400000
+    ],
+    [
+     "INV-1463",
+     7100000
+    ],
+    [
+     "INV-1466",
+     849600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0312": {
+   "scenario": "noref_1to1",
+   "customer_id": "C04",
+   "allocations": [
+    [
+     "INV-1434",
+     873200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0313": {
+   "scenario": "lump",
+   "customer_id": "C02",
+   "allocations": [
+    [
+     "INV-1338",
+     8814600
+    ],
+    [
+     "INV-1433",
+     2796600
+    ],
+    [
+     "INV-1440",
+     1300000
+    ],
+    [
+     "INV-1451",
+     2430800
+    ],
+    [
+     "INV-1461",
+     3200000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0314": {
+   "scenario": "non_invoice",
+   "customer_id": null,
+   "allocations": [],
+   "expected_status": "unmatched",
+   "note": "not an invoice payment"
+  },
+  "P0315": {
+   "scenario": "lump",
+   "customer_id": "C18",
+   "allocations": [
+    [
+     "INV-1447",
+     2100000
+    ],
+    [
+     "INV-1464",
+     3900000
+    ],
+    [
+     "INV-1493",
+     1805400
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0316": {
+   "scenario": "partial",
+   "customer_id": "C16",
+   "allocations": [
+    [
+     "INV-1321",
+     1601600
+    ]
+   ],
+   "expected_status": "review",
+   "note": "final instalment"
+  },
+  "P0317": {
+   "scenario": "payer_differs",
+   "customer_id": "C06",
+   "allocations": [
+    [
+     "INV-1494",
+     9605200
+    ]
+   ],
+   "expected_status": "review",
+   "note": "payer is not the customer name"
+  },
+  "P0318": {
+   "scenario": "trap",
+   "customer_id": "C10",
+   "allocations": [
+    [
+     "INV-1487",
+     1298000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "identical amount open on INV-1435 and INV-1487"
+  },
+  "P0319": {
+   "scenario": "noref_1to1",
+   "customer_id": "C15",
+   "allocations": [
+    [
+     "INV-1457",
+     4200000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0320": {
+   "scenario": "payer_differs",
+   "customer_id": "C30",
+   "allocations": [
+    [
+     "INV-1472",
+     6619800
+    ]
+   ],
+   "expected_status": "review",
+   "note": "payer is not the customer name"
+  },
+  "P0321": {
+   "scenario": "ref_1to1",
+   "customer_id": "C12",
+   "allocations": [
+    [
+     "INV-1500",
+     500000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0322": {
+   "scenario": "short_pay",
+   "customer_id": "C06",
+   "allocations": [
+    [
+     "INV-1483",
+     4439200
+    ]
+   ],
+   "expected_status": "review",
+   "note": "deduction 10%"
+  },
+  "P0323": {
+   "scenario": "payer_differs",
+   "customer_id": "C02",
+   "allocations": [
+    [
+     "INV-1498",
+     2800000
+    ]
+   ],
+   "expected_status": "review",
+   "note": "payer is not the customer name"
+  }
+ }
+}

@@ -1,0 +1,1383 @@
+{
+ "meta": {
+  "tier": 1,
+  "seed": 4,
+  "split": "test",
+  "allocation_unit": "paise",
+  "deduction_rates_confirmed": false
+ },
+ "payments": {
+  "P0001": {
+   "scenario": "ref_1to1",
+   "customer_id": "C02",
+   "allocations": [
+    [
+     "INV-1002",
+     7268800
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0002": {
+   "scenario": "ref_1to1",
+   "customer_id": "C10",
+   "allocations": [
+    [
+     "INV-1012",
+     700000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0003": {
+   "scenario": "ref_1to1",
+   "customer_id": "C05",
+   "allocations": [
+    [
+     "INV-1003",
+     3964800
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0004": {
+   "scenario": "ref_1to1",
+   "customer_id": "C05",
+   "allocations": [
+    [
+     "INV-1001",
+     400000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0005": {
+   "scenario": "ref_1to1",
+   "customer_id": "C05",
+   "allocations": [
+    [
+     "INV-1023",
+     4023800
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0006": {
+   "scenario": "non_invoice",
+   "customer_id": null,
+   "allocations": [],
+   "expected_status": "unmatched",
+   "note": "not an invoice payment"
+  },
+  "P0007": {
+   "scenario": "ref_1to1",
+   "customer_id": "C04",
+   "allocations": [
+    [
+     "INV-1017",
+     2300000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0008": {
+   "scenario": "ref_1to1",
+   "customer_id": "C07",
+   "allocations": [
+    [
+     "INV-1009",
+     5200000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0009": {
+   "scenario": "noref_1to1",
+   "customer_id": "C09",
+   "allocations": [
+    [
+     "INV-1006",
+     8200000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0010": {
+   "scenario": "ref_1to1",
+   "customer_id": "C05",
+   "allocations": [
+    [
+     "INV-1014",
+     15505200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0011": {
+   "scenario": "noref_1to1",
+   "customer_id": "C08",
+   "allocations": [
+    [
+     "INV-1011",
+     700000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0012": {
+   "scenario": "ref_1to1",
+   "customer_id": "C04",
+   "allocations": [
+    [
+     "INV-1039",
+     2053200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0013": {
+   "scenario": "ref_1to1",
+   "customer_id": "C02",
+   "allocations": [
+    [
+     "INV-1028",
+     700000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0014": {
+   "scenario": "ref_1to1",
+   "customer_id": "C09",
+   "allocations": [
+    [
+     "INV-1016",
+     1545800
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0015": {
+   "scenario": "ref_1to1",
+   "customer_id": "C06",
+   "allocations": [
+    [
+     "INV-1010",
+     6400000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0016": {
+   "scenario": "non_invoice",
+   "customer_id": null,
+   "allocations": [],
+   "expected_status": "unmatched",
+   "note": "not an invoice payment"
+  },
+  "P0017": {
+   "scenario": "noref_1to1",
+   "customer_id": "C09",
+   "allocations": [
+    [
+     "INV-1020",
+     2336400
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0018": {
+   "scenario": "ref_1to1",
+   "customer_id": "C07",
+   "allocations": [
+    [
+     "INV-1015",
+     6000000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0019": {
+   "scenario": "ref_1to1",
+   "customer_id": "C10",
+   "allocations": [
+    [
+     "INV-1032",
+     3811400
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0020": {
+   "scenario": "ref_1to1",
+   "customer_id": "C04",
+   "allocations": [
+    [
+     "INV-1027",
+     2100000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0021": {
+   "scenario": "ref_1to1",
+   "customer_id": "C07",
+   "allocations": [
+    [
+     "INV-1024",
+     3339400
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0022": {
+   "scenario": "ref_1to1",
+   "customer_id": "C05",
+   "allocations": [
+    [
+     "INV-1007",
+     1000000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0023": {
+   "scenario": "ref_1to1",
+   "customer_id": "C02",
+   "allocations": [
+    [
+     "INV-1008",
+     2832000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0024": {
+   "scenario": "ref_1to1",
+   "customer_id": "C06",
+   "allocations": [
+    [
+     "INV-1025",
+     5074000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0025": {
+   "scenario": "ref_1to1",
+   "customer_id": "C07",
+   "allocations": [
+    [
+     "INV-1004",
+     684400
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0026": {
+   "scenario": "ref_1to1",
+   "customer_id": "C09",
+   "allocations": [
+    [
+     "INV-1047",
+     3127000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0027": {
+   "scenario": "non_invoice",
+   "customer_id": null,
+   "allocations": [],
+   "expected_status": "unmatched",
+   "note": "not an invoice payment"
+  },
+  "P0028": {
+   "scenario": "ref_1to1",
+   "customer_id": "C05",
+   "allocations": [
+    [
+     "INV-1046",
+     8873600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0029": {
+   "scenario": "ref_1to1",
+   "customer_id": "C08",
+   "allocations": [
+    [
+     "INV-1005",
+     1500000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0030": {
+   "scenario": "ref_1to1",
+   "customer_id": "C03",
+   "allocations": [
+    [
+     "INV-1029",
+     500000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0031": {
+   "scenario": "ref_1to1",
+   "customer_id": "C01",
+   "allocations": [
+    [
+     "INV-1021",
+     2000000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0032": {
+   "scenario": "ref_1to1",
+   "customer_id": "C04",
+   "allocations": [
+    [
+     "INV-1019",
+     1522200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0033": {
+   "scenario": "lump",
+   "customer_id": "C08",
+   "allocations": [
+    [
+     "INV-1026",
+     4130000
+    ],
+    [
+     "INV-1031",
+     1800000
+    ],
+    [
+     "INV-1037",
+     2053200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0034": {
+   "scenario": "noref_1to1",
+   "customer_id": "C08",
+   "allocations": [
+    [
+     "INV-1044",
+     1900000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0035": {
+   "scenario": "ref_1to1",
+   "customer_id": "C02",
+   "allocations": [
+    [
+     "INV-1013",
+     1427800
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0036": {
+   "scenario": "ref_1to1",
+   "customer_id": "C03",
+   "allocations": [
+    [
+     "INV-1034",
+     1215400
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0037": {
+   "scenario": "ref_1to1",
+   "customer_id": "C09",
+   "allocations": [
+    [
+     "INV-1030",
+     2100000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0038": {
+   "scenario": "ref_1to1",
+   "customer_id": "C04",
+   "allocations": [
+    [
+     "INV-1036",
+     600000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0039": {
+   "scenario": "ref_1to1",
+   "customer_id": "C09",
+   "allocations": [
+    [
+     "INV-1056",
+     8437000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0040": {
+   "scenario": "ref_1to1",
+   "customer_id": "C04",
+   "allocations": [
+    [
+     "INV-1038",
+     1100000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0041": {
+   "scenario": "ref_1to1",
+   "customer_id": "C04",
+   "allocations": [
+    [
+     "INV-1022",
+     7000000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0042": {
+   "scenario": "ref_1to1",
+   "customer_id": "C07",
+   "allocations": [
+    [
+     "INV-1040",
+     4554800
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0043": {
+   "scenario": "noref_1to1",
+   "customer_id": "C06",
+   "allocations": [
+    [
+     "INV-1033",
+     2466200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0044": {
+   "scenario": "ref_1to1",
+   "customer_id": "C09",
+   "allocations": [
+    [
+     "INV-1043",
+     4460400
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0045": {
+   "scenario": "ref_1to1",
+   "customer_id": "C04",
+   "allocations": [
+    [
+     "INV-1057",
+     944000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0046": {
+   "scenario": "ref_1to1",
+   "customer_id": "C04",
+   "allocations": [
+    [
+     "INV-1053",
+     2500000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0047": {
+   "scenario": "lump",
+   "customer_id": "C01",
+   "allocations": [
+    [
+     "INV-1018",
+     15900000
+    ],
+    [
+     "INV-1041",
+     2400000
+    ],
+    [
+     "INV-1042",
+     1200000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0048": {
+   "scenario": "ref_1to1",
+   "customer_id": "C01",
+   "allocations": [
+    [
+     "INV-1052",
+     1321600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0049": {
+   "scenario": "ref_1to1",
+   "customer_id": "C07",
+   "allocations": [
+    [
+     "INV-1049",
+     1800000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0050": {
+   "scenario": "non_invoice",
+   "customer_id": null,
+   "allocations": [],
+   "expected_status": "unmatched",
+   "note": "not an invoice payment"
+  },
+  "P0051": {
+   "scenario": "ref_1to1",
+   "customer_id": "C05",
+   "allocations": [
+    [
+     "INV-1048",
+     979400
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0052": {
+   "scenario": "ref_1to1",
+   "customer_id": "C08",
+   "allocations": [
+    [
+     "INV-1050",
+     12767600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0053": {
+   "scenario": "ref_1to1",
+   "customer_id": "C06",
+   "allocations": [
+    [
+     "INV-1070",
+     5180200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0054": {
+   "scenario": "ref_1to1",
+   "customer_id": "C07",
+   "allocations": [
+    [
+     "INV-1067",
+     600000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0055": {
+   "scenario": "ref_1to1",
+   "customer_id": "C07",
+   "allocations": [
+    [
+     "INV-1060",
+     2900000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0056": {
+   "scenario": "ref_1to1",
+   "customer_id": "C08",
+   "allocations": [
+    [
+     "INV-1084",
+     3610800
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0057": {
+   "scenario": "ref_1to1",
+   "customer_id": "C10",
+   "allocations": [
+    [
+     "INV-1073",
+     1699200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0058": {
+   "scenario": "non_invoice",
+   "customer_id": null,
+   "allocations": [],
+   "expected_status": "unmatched",
+   "note": "not an invoice payment"
+  },
+  "P0059": {
+   "scenario": "ref_1to1",
+   "customer_id": "C06",
+   "allocations": [
+    [
+     "INV-1066",
+     3233200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0060": {
+   "scenario": "noref_1to1",
+   "customer_id": "C09",
+   "allocations": [
+    [
+     "INV-1069",
+     4500000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0061": {
+   "scenario": "non_invoice",
+   "customer_id": null,
+   "allocations": [],
+   "expected_status": "unmatched",
+   "note": "not an invoice payment"
+  },
+  "P0062": {
+   "scenario": "ref_1to1",
+   "customer_id": "C10",
+   "allocations": [
+    [
+     "INV-1062",
+     2584200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0063": {
+   "scenario": "ref_1to1",
+   "customer_id": "C10",
+   "allocations": [
+    [
+     "INV-1065",
+     5000000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0064": {
+   "scenario": "noref_1to1",
+   "customer_id": "C08",
+   "allocations": [
+    [
+     "INV-1068",
+     2500000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0065": {
+   "scenario": "ref_1to1",
+   "customer_id": "C02",
+   "allocations": [
+    [
+     "INV-1064",
+     1321600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0066": {
+   "scenario": "ref_1to1",
+   "customer_id": "C08",
+   "allocations": [
+    [
+     "INV-1106",
+     1500000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0067": {
+   "scenario": "ref_1to1",
+   "customer_id": "C05",
+   "allocations": [
+    [
+     "INV-1087",
+     300000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0068": {
+   "scenario": "lump",
+   "customer_id": "C03",
+   "allocations": [
+    [
+     "INV-1090",
+     3200000
+    ],
+    [
+     "INV-1098",
+     3575400
+    ],
+    [
+     "INV-1103",
+     700000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0069": {
+   "scenario": "ref_1to1",
+   "customer_id": "C10",
+   "allocations": [
+    [
+     "INV-1081",
+     1262600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0070": {
+   "scenario": "noref_1to1",
+   "customer_id": "C10",
+   "allocations": [
+    [
+     "INV-1071",
+     5000000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0071": {
+   "scenario": "noref_1to1",
+   "customer_id": "C05",
+   "allocations": [
+    [
+     "INV-1082",
+     400000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0072": {
+   "scenario": "lump",
+   "customer_id": "C03",
+   "allocations": [
+    [
+     "INV-1035",
+     2230200
+    ],
+    [
+     "INV-1054",
+     2324600
+    ],
+    [
+     "INV-1055",
+     2277400
+    ],
+    [
+     "INV-1085",
+     5003200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0073": {
+   "scenario": "ref_1to1",
+   "customer_id": "C05",
+   "allocations": [
+    [
+     "INV-1063",
+     2537000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0074": {
+   "scenario": "noref_1to1",
+   "customer_id": "C05",
+   "allocations": [
+    [
+     "INV-1102",
+     1604800
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0075": {
+   "scenario": "ref_1to1",
+   "customer_id": "C08",
+   "allocations": [
+    [
+     "INV-1089",
+     2500000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0076": {
+   "scenario": "ref_1to1",
+   "customer_id": "C08",
+   "allocations": [
+    [
+     "INV-1105",
+     3327600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0077": {
+   "scenario": "ref_1to1",
+   "customer_id": "C05",
+   "allocations": [
+    [
+     "INV-1077",
+     696200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0078": {
+   "scenario": "non_invoice",
+   "customer_id": null,
+   "allocations": [],
+   "expected_status": "unmatched",
+   "note": "not an invoice payment"
+  },
+  "P0079": {
+   "scenario": "ref_1to1",
+   "customer_id": "C09",
+   "allocations": [
+    [
+     "INV-1110",
+     1357000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0080": {
+   "scenario": "ref_1to1",
+   "customer_id": "C08",
+   "allocations": [
+    [
+     "INV-1075",
+     7375000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0081": {
+   "scenario": "lump",
+   "customer_id": "C04",
+   "allocations": [
+    [
+     "INV-1058",
+     1663800
+    ],
+    [
+     "INV-1074",
+     3540000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0082": {
+   "scenario": "noref_1to1",
+   "customer_id": "C07",
+   "allocations": [
+    [
+     "INV-1088",
+     778800
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0083": {
+   "scenario": "ref_1to1",
+   "customer_id": "C02",
+   "allocations": [
+    [
+     "INV-1100",
+     1345200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0084": {
+   "scenario": "noref_1to1",
+   "customer_id": "C03",
+   "allocations": [
+    [
+     "INV-1083",
+     1050200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0085": {
+   "scenario": "ref_1to1",
+   "customer_id": "C10",
+   "allocations": [
+    [
+     "INV-1080",
+     472000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0086": {
+   "scenario": "ref_1to1",
+   "customer_id": "C02",
+   "allocations": [
+    [
+     "INV-1094",
+     1900000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0087": {
+   "scenario": "ref_1to1",
+   "customer_id": "C04",
+   "allocations": [
+    [
+     "INV-1107",
+     4826200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0088": {
+   "scenario": "ref_1to1",
+   "customer_id": "C02",
+   "allocations": [
+    [
+     "INV-1092",
+     1852600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0089": {
+   "scenario": "lump",
+   "customer_id": "C02",
+   "allocations": [
+    [
+     "INV-1072",
+     9817600
+    ],
+    [
+     "INV-1095",
+     3422000
+    ],
+    [
+     "INV-1108",
+     1062000
+    ],
+    [
+     "INV-1116",
+     3504600
+    ],
+    [
+     "INV-1122",
+     1300000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0090": {
+   "scenario": "lump",
+   "customer_id": "C10",
+   "allocations": [
+    [
+     "INV-1086",
+     1500000
+    ],
+    [
+     "INV-1093",
+     5133000
+    ],
+    [
+     "INV-1101",
+     2501600
+    ],
+    [
+     "INV-1109",
+     1404200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0091": {
+   "scenario": "ref_1to1",
+   "customer_id": "C07",
+   "allocations": [
+    [
+     "INV-1115",
+     1333400
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0092": {
+   "scenario": "ref_1to1",
+   "customer_id": "C04",
+   "allocations": [
+    [
+     "INV-1125",
+     672600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0093": {
+   "scenario": "ref_1to1",
+   "customer_id": "C04",
+   "allocations": [
+    [
+     "INV-1134",
+     578200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0094": {
+   "scenario": "ref_1to1",
+   "customer_id": "C02",
+   "allocations": [
+    [
+     "INV-1135",
+     3032600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0095": {
+   "scenario": "ref_1to1",
+   "customer_id": "C04",
+   "allocations": [
+    [
+     "INV-1121",
+     2914600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0096": {
+   "scenario": "ref_1to1",
+   "customer_id": "C08",
+   "allocations": [
+    [
+     "INV-1119",
+     1829000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0097": {
+   "scenario": "ref_1to1",
+   "customer_id": "C07",
+   "allocations": [
+    [
+     "INV-1118",
+     1200000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0098": {
+   "scenario": "ref_1to1",
+   "customer_id": "C08",
+   "allocations": [
+    [
+     "INV-1132",
+     4100000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0099": {
+   "scenario": "lump",
+   "customer_id": "C07",
+   "allocations": [
+    [
+     "INV-1114",
+     1109200
+    ],
+    [
+     "INV-1120",
+     2843800
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0100": {
+   "scenario": "ref_1to1",
+   "customer_id": "C10",
+   "allocations": [
+    [
+     "INV-1124",
+     1722800
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0101": {
+   "scenario": "ref_1to1",
+   "customer_id": "C07",
+   "allocations": [
+    [
+     "INV-1137",
+     4590200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0102": {
+   "scenario": "ref_1to1",
+   "customer_id": "C10",
+   "allocations": [
+    [
+     "INV-1126",
+     1262600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0103": {
+   "scenario": "ref_1to1",
+   "customer_id": "C10",
+   "allocations": [
+    [
+     "INV-1130",
+     5200000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0104": {
+   "scenario": "noref_1to1",
+   "customer_id": "C08",
+   "allocations": [
+    [
+     "INV-1136",
+     5487000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0105": {
+   "scenario": "ref_1to1",
+   "customer_id": "C02",
+   "allocations": [
+    [
+     "INV-1150",
+     700000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0106": {
+   "scenario": "ref_1to1",
+   "customer_id": "C01",
+   "allocations": [
+    [
+     "INV-1147",
+     2737600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0107": {
+   "scenario": "non_invoice",
+   "customer_id": null,
+   "allocations": [],
+   "expected_status": "unmatched",
+   "note": "not an invoice payment"
+  },
+  "P0108": {
+   "scenario": "lump",
+   "customer_id": "C01",
+   "allocations": [
+    [
+     "INV-1059",
+     2525200
+    ],
+    [
+     "INV-1096",
+     2218400
+    ],
+    [
+     "INV-1129",
+     3100000
+    ],
+    [
+     "INV-1141",
+     4318800
+    ],
+    [
+     "INV-1144",
+     814200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  },
+  "P0109": {
+   "scenario": "lump",
+   "customer_id": "C09",
+   "allocations": [
+    [
+     "INV-1104",
+     1600000
+    ],
+    [
+     "INV-1128",
+     4106400
+    ],
+    [
+     "INV-1133",
+     5463400
+    ],
+    [
+     "INV-1146",
+     1700000
+    ],
+    [
+     "INV-1149",
+     1640200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": ""
+  }
+ }
+}

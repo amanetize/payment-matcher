@@ -10,11 +10,11 @@
 
 ## 2026-11-30: Matcher code will live in engine/ inside this repo
 - Vercel bundles only files inside the project root, so api/match.py can import engine/ only if engine/ sits in this repo.
-- The matcher is being built separately in matcher/. When it is ready it gets copied in as engine/.
+- The matcher was built and evaluated separately, then moved in as engine/ with its eval/ and tests/. Engine decisions are in engine-decisions.md.
 
 ## 2026-11-30: /api/match takes CSV text as JSON, samples are static files
 - The page fetches the sample CSVs from `public/samples/` and posts their text to `/api/match`, the same path an upload takes. One code path, and reviewers can download the sample files.
-- Samples are held-out seed 4 of each tier. Their answer key ships too, so the page can show how many auto matches agree with it. That is a demo aid, not the eval. The eval numbers come from `matcher/eval/results/`.
+- Samples are held-out seed 4 of each tier. Their answer key ships too, so the page can show how many auto matches agree with it. That is a demo aid, not the eval. The eval numbers come from `eval/results/`.
 
 ## 2026-11-30: Model stage off by default, capped per request
 - Code stages always run (free, under a second). The model runs only when the user ticks the box and `GROQ_API_KEY` is set.

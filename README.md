@@ -35,7 +35,7 @@ The `/eval` page shows the held-out numbers, the AI-step comparison, the learnin
 
 ## Results (held-out seeds 4 to 8)
 
-Hardest tier, 1,639 payments. Full tables for all tiers, with ranges and failure examples, are in `matcher/eval/results/report.md` (code stages) and `matcher/eval/results/llm_report.md` (model stage).
+Hardest tier, 1,639 payments. Full tables for all tiers, with ranges and failure examples, are in [`eval/results/report.md`](eval/results/report.md) (code stages) and [`eval/results/llm_report.md`](eval/results/llm_report.md) (model stage). To rerun them, see [Reproduce the numbers](#reproduce-the-numbers).
 
 | | Rules only (B0) | Code stages 0 to 3 | + model (stage 4) |
 |---|---|---|---|
@@ -79,15 +79,18 @@ Typical tier (807 payments): auto coverage 64.8% → 90.4%, payments fully right
 
 ## Layout
 
-- `app/page.tsx` pick a sample or upload two CSVs, then call `/api/match`.
-- `app/Results.tsx` summary strip, filter tabs, results table, accept and reject, AI decision panel, payer learning, CSV export.
-- `app/eval/page.tsx` the evaluation page (static figures from `matcher/eval/results/`).
-- `app/types.ts` shapes of the API's JSON, plus small helpers. `app/globals.css` all styling. `app/layout.tsx` wraps every page.
+- `engine/` the matcher, Python standard library only. Used by the API and the eval alike.
 - `api/match.py` Python function at `/api/match`. Reads the two CSVs, runs the engine, returns JSON.
-- `api/hello.py` the first deploy check, kept for reference.
-- `engine/` the matcher. A copy of `matcher/engine/` (source of truth). Do not edit here; copy it in again.
+- `app/page.tsx` pick a sample or upload two CSVs, then call `/api/match`.
+- `app/Results.tsx` summary, queue tabs, accept and reject, AI decision panel, payer learning, CSV export.
+- `app/eval/page.tsx` the evaluation page (static figures from `eval/results/`).
+- `app/types.ts` shapes of the API's JSON, plus small helpers. `app/layout.tsx` wraps every page.
+- `eval/` synthetic data generator, metrics, reports, the B1 single-prompt baseline and the learning-loop test.
+- `eval/data/` tiers 1 to 3, seeds 1 to 8, each with `invoices.csv`, `bank.csv` and `truth.json`. Seeds 1 to 3 were used for tuning; 4 to 8 are held out.
+- `eval/results/` output of the last full run, including raw model outputs per seed.
+- `tests/` unit tests for the engine.
 - `public/samples/tier1..3/` held-out seed 4 of each tier, with `answers.json` as the answer key.
-- `docs/decision-log.md` choices made and why.
+- `docs/decision-log.md` (app) and `docs/engine-decisions.md` (matcher): choices made and why.
 
 ## Run locally
 
@@ -96,7 +99,23 @@ Typical tier (807 payments): auto coverage 64.8% → 90.4%, payments fully right
 
 `npm run dev` runs only Next.js, so `/api/match` will 404.
 
-To enable the model stage, set `GROQ_API_KEY` in Vercel (Settings, Environment Variables) and redeploy.
+To enable the model stage, set `GROQ_API_KEY` (locally in `.env.local`, or in Vercel under Settings, Environment Variables).
 Model defaults to `openai/gpt-oss-20b` (the evaluated one); override with `GROQ_MODEL`.
 Without it the app runs the code stages only. Limits: `LLM_CALLS_PER_REQUEST`, `LLM_TIME_BUDGET_S`, `LLM_RUNS_PER_IP_PER_HOUR`.
-Also set a spend limit in the Groq console.
+
+## Reproduce the numbers
+
+Python 3.10 or later, no packages to install. From the repo root:
+
+    python -m unittest discover tests        # engine tests
+    python -m eval.run_eval                  # code stages and B0 on all tiers and seeds, writes eval/results/report.md
+    python eval/run_learning_eval.py . eval/data   # learning-loop test (Hard tier, second half)
+
+The code-stage numbers are deterministic, so `report.md` should come out the same apart from its timestamp.
+The model stage needs a key and makes about 250 calls on Groq's free tier:
+
+    python -m eval.run_llm_eval --dry-run    # count the calls, no network
+    LLM_PROVIDER=groq GROQ_API_KEY=... python -m eval.run_llm_eval --model openai/gpt-oss-20b --tier 3 --seeds 4 5 6 7 8 --b1-sample 0
+    python -m eval.llm_report                # rebuild eval/results/llm_report.md
+
+To make new data: `python -m eval.generate` (see its `--help`).

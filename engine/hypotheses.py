@@ -46,7 +46,7 @@ def deduction_hypotheses(amount: int, pool: list[Invoice]) -> list[Hypothesis]:
                 if abs(diff) <= config.ROUNDING_TOLERANCE_PAISE * k:
                     allocs[-1] = (allocs[-1][0], allocs[-1][1] + diff)
                     out.append(Hypothesis("deduction", allocs,
-                                          f"the invoice total less a {rate * 100:g}% deduction, but that rate isn't confirmed",
+                                          f"the invoice total less {rate * 100:g}% TDS",
                                           closeness=abs(diff) / max(total, 1) + 0.001 * k, invoices=list(combo)))
     out.sort(key=lambda h: h.closeness)
     return out

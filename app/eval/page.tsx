@@ -1,5 +1,5 @@
 // Evaluation: the held-out numbers behind the matcher, so a reviewer does not need the repo.
-// Static on purpose. Figures come from matcher/eval/results/report.md, llm_report.md and the learning-loop run
+// Static on purpose. Figures come from eval/results/report.md, llm_report.md and the learning-loop run
 // (run 2026-11-30). Synthetic data, small N: read them as evidence of behaviour, not as a production forecast.
 
 import type { Metadata } from "next";

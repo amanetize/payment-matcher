@@ -1,13 +1,12 @@
 """Tunable settings for the matcher. Tune on dev seeds (1 to 3) only."""
 
 # Deduction rates for short-pay hypotheses, as fractions of the invoice amount.
-# GUESS, NOT CONFIRMED. These are common Indian TDS rates (0.1%, 1%, 2%, 10%).
-# The plan says to confirm them from an official source before relying on them.
-# Note: the Income Tax Act 2025 (in force from April 2026) renumbered TDS
-# sections, so section-based tables from older guides may be out of date.
-# Check https://www.incometaxindia.gov.in/w/tds-rates-1 before submission.
+# Indian TDS rates under the Income-tax Act 2025, s.393 (from 1 Apr 2026); same rates as the 1961 Act.
+# 0.1% purchase of goods, 1% or 2% contractors, 2% commission or technical fees, 10% professional fees or rent.
+# Checked against incometaxindia.gov.in on 2026-11-30.
+# Known gap: real TDS is on the pre-GST value; here it is applied to the invoice amount as given.
 DEDUCTION_RATES = [0.001, 0.01, 0.02, 0.10]
-DEDUCTION_RATES_CONFIRMED = False
+DEDUCTION_RATES_CONFIRMED = True
 
 # Bank charges / rounding: payment may be short of the invoice total by up to this much (paise).
 BANK_CHARGE_TOLERANCE_PAISE = 50_00  # 50 rupees, GUESS

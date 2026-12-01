@@ -1,0 +1,695 @@
+{
+ "meta": {
+  "created": "2026-11-30T18:54:16+00:00",
+  "tier": 3,
+  "seeds": [
+   6
+  ],
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "runs": 1,
+  "b1_sample": 0,
+  "b1_runs": 1
+ },
+ "final_llm": [
+  {
+   "seed": 6,
+   "run": 0,
+   "metrics": {
+    "payments": 318,
+    "auto_precision": 0.9949494949494949,
+    "wrong_confident_rate": 0.0031446540880503146,
+    "auto_coverage": 0.6226415094339622,
+    "review_share": 0.33647798742138363,
+    "unmatched_share": 0.040880503144654086,
+    "payment_exact_match": 0.8427672955974843,
+    "allocation_f1": 0.874439461883408,
+    "trap_handling": 1.0,
+    "review_recall_top3": 0.8598130841121495,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.9119496855345912,
+    "llm_call_rate_projected": 0.1320754716981132,
+    "counts": {
+     "auto": 198,
+     "auto_correct": 197,
+     "review": 107,
+     "unmatched": 13,
+     "traps": 16
+    },
+    "llm_calls": 42,
+    "llm_failures": 0,
+    "latency_p50_p95": [
+     0.48,
+     0.68
+    ],
+    "cost_usd": 0.0,
+    "prompt_tokens": 18247,
+    "completion_tokens": 4507,
+    "models": {
+     "openai/gpt-oss-20b": 42
+    },
+    "llm_call_rate": 0.1320754716981132
+   },
+   "rules_only_metrics": {
+    "payments": 318,
+    "auto_precision": 0.994413407821229,
+    "wrong_confident_rate": 0.0031446540880503146,
+    "auto_coverage": 0.5628930817610063,
+    "review_share": 0.39622641509433965,
+    "unmatched_share": 0.040880503144654086,
+    "payment_exact_match": 0.8427672955974843,
+    "allocation_f1": 0.8773903262092239,
+    "trap_handling": 1.0,
+    "review_recall_top3": 0.8809523809523809,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.9716981132075472,
+    "llm_call_rate_projected": 0.1320754716981132,
+    "counts": {
+     "auto": 179,
+     "auto_correct": 178,
+     "review": 126,
+     "unmatched": 13,
+     "traps": 16
+    }
+   },
+   "llm_outputs": [
+    {
+     "payment_id": "P0014",
+     "status": "review",
+     "reason": "2 open invoices have exactly this amount. Pick one. Model: No narration detail to differentiate the invoices",
+     "llm": {
+      "jobs": [
+       "tie_break"
+      ],
+      "ok": true,
+      "ranking": [
+       0,
+       1
+      ],
+      "distinguishable": false
+     }
+    },
+    {
+     "payment_id": "P0015",
+     "status": "review",
+     "reason": "2 open invoices have exactly this amount. Pick one. Model: Older invoice is paid first",
+     "llm": {
+      "jobs": [
+       "tie_break"
+      ],
+      "ok": true,
+      "ranking": [
+       0,
+       1
+      ],
+      "distinguishable": true
+     }
+    },
+    {
+     "payment_id": "P0022",
+     "status": "review",
+     "reason": "2 open invoices have exactly this amount. Pick one. Model: No narration detail distinguishes the invoices, but the older invoice is usually paid first.",
+     "llm": {
+      "jobs": [
+       "tie_break"
+      ],
+      "ok": true,
+      "ranking": [
+       0,
+       1
+      ],
+      "distinguishable": false
+     }
+    },
+    {
+     "payment_id": "P0026",
+     "status": "review",
+     "reason": "2 open invoices have exactly this amount. Pick one. Model: Older invoice is paid first",
+     "llm": {
+      "jobs": [
+       "tie_break"
+      ],
+      "ok": true,
+      "ranking": [
+       0,
+       1
+      ],
+      "distinguishable": true
+     }
+    },
+    {
+     "payment_id": "P0032",
+     "status": "review",
+     "reason": "2 invoice combinations add up to 73,396.00. Best guess: Khan Garments, INV-1039, INV-1050. Model: No narration detail to separate invoices, but older invoices are paid first, favoring option 1",
+     "llm": {
+      "jobs": [
+       "tie_break"
+      ],
+      "ok": true,
+      "ranking": [
+       1,
+       0
+      ],
+      "distinguishable": false
+     }
+    },
+    {
+     "payment_id": "P0042",
+     "status": "review",
+     "reason": "2 open invoices have exactly this amount. Pick one. Model: Older invoice (INV-1010) is paid first",
+     "llm": {
+      "jobs": [
+       "tie_break"
+      ],
+      "ok": true,
+      "ranking": [
+       0,
+       1
+      ],
+      "distinguishable": true
+     }
+    },
+    {
+     "payment_id": "P0050",
+     "status": "auto",
+     "reason": "Payer resolved to Agarwal Steel by the model (Payer name matches Agarwal Steel). Code found exactly one invoice set for that customer adding up to the payment.",
+     "llm": {
+      "jobs": [
+       "payer_resolution"
+      ],
+      "ok": true,
+      "customer_id": "C13",
+      "confidence": "high"
+     }
+    },
+    {
+     "payment_id": "P0059",
+     "status": "auto",
+     "reason": "Payer resolved to Bhat Tiles by the model (Narration matches Bhat Tiles invoice amount). Code found exactly one invoice set for that customer adding up to the payment.",
+     "llm": {
+      "jobs": [
+       "payer_resolution"
+      ],
+      "ok": true,
+      "customer_id": "C28",
+      "confidence": "high"
+     }
+    },
+    {
+     "payment_id": "P0060",
+     "status": "review",
+     "reason": "2 open invoices have exactly this amount. Pick one. Model: Older invoice is paid first",
+     "llm": {
+      "jobs": [
+       "tie_break"
+      ],
+      "ok": true,
+      "ranking": [
+       0,
+       1
+      ],
+      "distinguishable": true
+     }
+    },
+    {
+     "payment_id": "P0066",
+     "status": "auto",
+     "reason": "Payer resolved to Sharma Traders by the model (Narration matches Sharma Traders invoice amount). Code found exactly one invoice set for that customer adding up to the payment.",
+     "llm": {
+      "jobs": [
+       "payer_resolution"
+      ],
+      "ok": true,
+      "customer_id": "C01",
+      "confidence": "high"
+     }
+    },
+    {
+     "payment_id": "P0085",
+     "status": "review",
+     "reason": "2 open invoices have exactly this amount. Pick one. Model: Older invoice is paid first",
+     "llm": {
+      "jobs": [
+       "tie_break"
+      ],
+      "ok": true,
+      "ranking": [
+       0,
+       1
+      ],
+      "distinguishable": true
+     }
+    },
+    {
+     "payment_id": "P0086",
+     "status": "auto",
+     "reason": "Payer resolved to Saxena Plastics by the model (Narration matches Saxena Plastics owner name). Code found exactly one invoice set for that customer adding up to the payment.",
+     "llm": {
+      "jobs": [
+       "payer_resolution"
+      ],
+      "ok": true,
+      "customer_id": "C22",
+      "confidence": "high"
+     }
+    },
+    {
+     "payment_id": "P0087",
+     "status": "auto",
+     "reason": "Payer resolved to Saxena Plastics by the model (Narration matches Saxena Plastics name). Code found exactly one invoice set for that customer adding up to the payment.",
+     "llm": {
+      "jobs": [
+       "payer_resolution"
+      ],
+      "ok": true,
+      "customer_id": "C22",
+      "confidence": "high"
+     }
+    },
+    {
+     "payment_id": "P0088",
+     "status": "auto",
+     "reason": "Payer resolved to Patel Traders by the model (Narration matches Patel name and invoice set lists Patel Traders). Code found exactly one invoice set for that customer adding up to the payment.",
+     "llm": {
+      "jobs": [
+       "payer_resolution"
+      ],
+      "ok": true,
+      "customer_id": "C26",
+      "confidence": "high"
+     }
+    },
+    {
+     "payment_id": "P0097",
+     "status": "auto",
+     "reason": "Payer resolved to Agarwal Steel by the model (Narration matches Agarwal Steel). Code found exactly one invoice set for that customer adding up to the payment.",
+     "llm": {
+      "jobs": [
+       "payer_resolution"
+      ],
+      "ok": true,
+      "customer_id": "C13",
+      "confidence": "high"
+     }
+    },
+    {
+     "payment_id": "P0113",
+     "status": "review",
+     "reason": "2 invoice combinations add up to 86,120.00. Best guess: Rao Builders, INV-1016, INV-1131, INV-1193, INV-1228. Model: Option 0 includes older invoices first, matching typical payment behavior.",
+     "llm": {
+      "jobs": [
+       "tie_break"
+      ],
+      "ok": true,
+      "ranking": [
+       0,
+       1
+      ],
+      "distinguishable": true
+     }
+    },
+    {
+     "payment_id": "P0114",
+     "status": "review",
+     "reason": "2 open invoices have exactly this amount. Pick one. Model: No narration detail to differentiate, older invoice is usually paid first",
+     "llm": {
+      "jobs": [
+       "tie_break"
+      ],
+      "ok": true,
+      "ranking": [
+       0,
+       1
+      ],
+      "distinguishable": false
+     }
+    },
+    {
+     "payment_id": "P0122",
+     "status": "auto",
+     "reason": "Payer resolved to Patel Traders by the model (Nilesh Patel matches Patel Traders owner). Code found exactly one invoice set for that customer adding up to the payment.",
+     "llm": {
+      "jobs": [
+       "payer_resolution"
+      ],
+      "ok": true,
+      "customer_id": "C26",
+      "confidence": "high"
+     }
+    },
+    {
+     "payment_id": "P0124",
+     "status": "review",
+     "reason": "2 open invoices have exactly this amount. Pick one. Model: No narration detail distinguishes the invoices, but older invoice is usually paid first.",
+     "llm": {
+      "jobs": [
+       "tie_break"
+      ],
+      "ok": true,
+      "ranking": [
+       0,
+       1
+      ],
+      "distinguishable": false
+     }
+    },
+    {
+     "payment_id": "P0125",
+     "status": "auto",
+     "reason": "Payer resolved to Iyer Pharma by the model (Narration matches Iyer Pharma\u2019s name). Code found exactly one invoice set for that customer adding up to the payment.",
+     "llm": {
+      "jobs": [
+       "payer_resolution"
+      ],
+      "ok": true,
+      "customer_id": "C09",
+      "confidence": "high"
+     }
+    },
+    {
+     "payment_id": "P0127",
+     "status": "auto",
+     "reason": "Payer resolved to Gupta Stores by the model (Narration contains 'ANIL GUPTA' matching Gupta Stores and invoices sum to the amount). Code found exactly one invoice set for that customer adding up to the payment.",
+     "llm": {
+      "jobs": [
+       "payer_resolution"
+      ],
+      "ok": true,
+      "customer_id": "C02",
+      "confidence": "high"
+     }
+    },
+    {
+     "payment_id": "P0160",
+     "status": "auto",
+     "reason": "Payer resolved to Kulkarni Dairy by the model (Narration matches Kulkarni Dairy). Code found exactly one invoice set for that customer adding up to the payment.",
+     "llm": {
+      "jobs": [
+       "payer_resolution"
+      ],
+      "ok": true,
+      "customer_id": "C23",
+      "confidence": "high"
+     }
+    },
+    {
+     "payment_id": "P0179",
+     "status": "auto",
+     "reason": "Payer resolved to Yadav Transport by the model (Narration matches Yadav Transport). Code found exactly one invoice set for that customer adding up to the payment.",
+     "llm": {
+      "jobs": [
+       "payer_resolution"
+      ],
+      "ok": true,
+      "customer_id": "C30",
+      "confidence": "high"
+     }
+    },
+    {
+     "payment_id": "P0181",
+     "status": "review",
+     "reason": "2 open invoices have exactly this amount. Pick one. Model: Older invoice (INV-1189) is paid first",
+     "llm": {
+      "jobs": [
+       "tie_break"
+      ],
+      "ok": true,
+      "ranking": [
+       0,
+       1
+      ],
+      "distinguishable": true
+     }
+    },
+    {
+     "payment_id": "P0183",
+     "status": "review",
+     "reason": "Payer 'GURPREET SINGH' matches no customer, but 5 invoice set(s) of other customers add up to 63,366.00. Model: Narration matches Singh Auto Parts",
+     "llm": {
+      "jobs": [
+       "payer_resolution"
+      ],
+      "ok": true,
+      "customer_id": "C06",
+      "confidence": "high"
+     }
+    },
+    {
+     "payment_id": "P0193",
+     "status": "review",
+     "reason": "3 open invoices have exactly this amount. Pick one. Model: No date in narration to differentiate",
+     "llm": {
+      "jobs": [
+       "tie_break"
+      ],
+      "ok": true,
+      "ranking": [
+       0,
+       1,
+       2
+      ],
+      "distinguishable": false
+     }
+    },
+    {
+     "payment_id": "P0206",
+     "status": "review",
+     "reason": "2 open invoices have exactly this amount. Pick one. Model: No date in narration, so older invoice is assumed first",
+     "llm": {
+      "jobs": [
+       "tie_break"
+      ],
+      "ok": true,
+      "ranking": [
+       0,
+       1
+      ],
+      "distinguishable": false
+     }
+    },
+    {
+     "payment_id": "P0208",
+     "status": "review",
+     "reason": "2 open invoices have exactly this amount. Pick one. Model: No date in narration to differentiate",
+     "llm": {
+      "jobs": [
+       "tie_break"
+      ],
+      "ok": true,
+      "ranking": [
+       0,
+       1
+      ],
+      "distinguishable": false
+     }
+    },
+    {
+     "payment_id": "P0210",
+     "status": "review",
+     "reason": "2 open invoices have exactly this amount. Pick one. Model: Older invoice (INV-1237) is paid first",
+     "llm": {
+      "jobs": [
+       "tie_break"
+      ],
+      "ok": true,
+      "ranking": [
+       0,
+       1
+      ],
+      "distinguishable": true
+     }
+    },
+    {
+     "payment_id": "P0213",
+     "status": "auto",
+     "reason": "Payer resolved to Saxena Plastics by the model (Narration matches Saxena Plastics). Code found exactly one invoice set for that customer adding up to the payment.",
+     "llm": {
+      "jobs": [
+       "payer_resolution"
+      ],
+      "ok": true,
+      "customer_id": "C22",
+      "confidence": "high"
+     }
+    },
+    {
+     "payment_id": "P0214",
+     "status": "review",
+     "reason": "2 invoice combinations add up to 85,442.00. Best guess: Bhat Tiles, INV-1357, INV-1392, INV-1394. Model: Older invoices are paid first, matching option 0.",
+     "llm": {
+      "jobs": [
+       "tie_break"
+      ],
+      "ok": true,
+      "ranking": [
+       0,
+       1
+      ],
+      "distinguishable": true
+     }
+    },
+    {
+     "payment_id": "P0220",
+     "status": "auto",
+     "reason": "Payer resolved to Sharma Traders by the model (Narration matches Sharma Traders\u2019 name). Code found exactly one invoice set for that customer adding up to the payment.",
+     "llm": {
+      "jobs": [
+       "payer_resolution"
+      ],
+      "ok": true,
+      "customer_id": "C01",
+      "confidence": "high"
+     }
+    },
+    {
+     "payment_id": "P0228",
+     "status": "review",
+     "reason": "3 open invoices have exactly this amount. Pick one. Model: No distinguishing info in narration",
+     "llm": {
+      "jobs": [
+       "tie_break"
+      ],
+      "ok": true,
+      "ranking": [
+       0,
+       1,
+       2
+      ],
+      "distinguishable": false
+     }
+    },
+    {
+     "payment_id": "P0231",
+     "status": "review",
+     "reason": "2 open invoices have exactly this amount. Pick one. Model: No narration detail to differentiate, older invoice is more likely",
+     "llm": {
+      "jobs": [
+       "tie_break"
+      ],
+      "ok": true,
+      "ranking": [
+       0,
+       1
+      ],
+      "distinguishable": false
+     }
+    },
+    {
+     "payment_id": "P0239",
+     "status": "auto",
+     "reason": "Payer resolved to Iyer Pharma by the model (Narration matches Iyer Pharma). Code found exactly one invoice set for that customer adding up to the payment.",
+     "llm": {
+      "jobs": [
+       "payer_resolution"
+      ],
+      "ok": true,
+      "customer_id": "C09",
+      "confidence": "high"
+     }
+    },
+    {
+     "payment_id": "P0247",
+     "status": "review",
+     "reason": "3 invoice combinations add up to 348,110.00. Best guess: Bhat Tiles, INV-1254, INV-1347, INV-1357, INV-1359, INV-1392. Model: No narration detail to differentiate, older invoices first favors option 2",
+     "llm": {
+      "jobs": [
+       "tie_break"
+      ],
+      "ok": true,
+      "ranking": [
+       2,
+       1,
+       0
+      ],
+      "distinguishable": false
+     }
+    },
+    {
+     "payment_id": "P0264",
+     "status": "review",
+     "reason": "2 open invoices have exactly this amount. Pick one. Model: Older invoice is paid first",
+     "llm": {
+      "jobs": [
+       "tie_break"
+      ],
+      "ok": true,
+      "ranking": [
+       0,
+       1
+      ],
+      "distinguishable": true
+     }
+    },
+    {
+     "payment_id": "P0273",
+     "status": "auto",
+     "reason": "Payer resolved to Patel Traders by the model (Owner name matches Patel Traders). Code found exactly one invoice set for that customer adding up to the payment.",
+     "llm": {
+      "jobs": [
+       "payer_resolution"
+      ],
+      "ok": true,
+      "customer_id": "C26",
+      "confidence": "high"
+     }
+    },
+    {
+     "payment_id": "P0287",
+     "status": "auto",
+     "reason": "Payer resolved to Iyer Pharma by the model (Narration matches Iyer Pharma). Code found exactly one invoice set for that customer adding up to the payment.",
+     "llm": {
+      "jobs": [
+       "payer_resolution"
+      ],
+      "ok": true,
+      "customer_id": "C09",
+      "confidence": "high"
+     }
+    },
+    {
+     "payment_id": "P0288",
+     "status": "review",
+     "reason": "2 open invoices have exactly this amount. Pick one. Model: No narration detail to differentiate, older invoice is usually paid first",
+     "llm": {
+      "jobs": [
+       "tie_break"
+      ],
+      "ok": true,
+      "ranking": [
+       0,
+       1
+      ],
+      "distinguishable": false
+     }
+    },
+    {
+     "payment_id": "P0300",
+     "status": "auto",
+     "reason": "Payer resolved to Kapoor Furnishings by the model (Narration matches Kapoor Furnishings invoice). Code found exactly one invoice set for that customer adding up to the payment.",
+     "llm": {
+      "jobs": [
+       "payer_resolution"
+      ],
+      "ok": true,
+      "customer_id": "C16",
+      "confidence": "high"
+     }
+    },
+    {
+     "payment_id": "P0304",
+     "status": "auto",
+     "reason": "Payer resolved to Sharma Electricals by the model (Narration matches Sharma Electricals invoice). Code found exactly one invoice set for that customer adding up to the payment.",
+     "llm": {
+      "jobs": [
+       "payer_resolution"
+      ],
+      "ok": true,
+      "customer_id": "C04",
+      "confidence": "high"
+     }
+    }
+   ]
+  }
+ ],
+ "b1": []
+}

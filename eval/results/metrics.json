@@ -1,0 +1,1357 @@
+{
+ "meta": {
+  "created": "2026-12-01T13:10:32+00:00",
+  "split": "all",
+  "git": null,
+  "systems": [
+   "B0",
+   "Final (stages 0 to 3)"
+  ]
+ },
+ "runs": [
+  {
+   "system": "B0",
+   "tier": 1,
+   "seed": 1,
+   "split": "dev",
+   "metrics": {
+    "payments": 106,
+    "auto_precision": 1.0,
+    "wrong_confident_rate": 0.0,
+    "auto_coverage": 0.8584905660377359,
+    "review_share": 0.0,
+    "unmatched_share": 0.14150943396226415,
+    "payment_exact_match": 0.9339622641509434,
+    "allocation_f1": 0.9004329004329005,
+    "trap_handling": null,
+    "review_recall_top3": null,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.9339622641509434,
+    "llm_call_rate_projected": 0.0,
+    "counts": {
+     "auto": 91,
+     "auto_correct": 91,
+     "review": 0,
+     "unmatched": 15,
+     "traps": 0
+    }
+   }
+  },
+  {
+   "system": "Final (stages 0 to 3)",
+   "tier": 1,
+   "seed": 1,
+   "split": "dev",
+   "metrics": {
+    "payments": 106,
+    "auto_precision": 1.0,
+    "wrong_confident_rate": 0.0,
+    "auto_coverage": 0.9245283018867925,
+    "review_share": 0.0,
+    "unmatched_share": 0.07547169811320754,
+    "payment_exact_match": 1.0,
+    "allocation_f1": 1.0,
+    "trap_handling": null,
+    "review_recall_top3": null,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 1.0,
+    "llm_call_rate_projected": 0.0,
+    "counts": {
+     "auto": 98,
+     "auto_correct": 98,
+     "review": 0,
+     "unmatched": 8,
+     "traps": 0
+    }
+   }
+  },
+  {
+   "system": "B0",
+   "tier": 1,
+   "seed": 2,
+   "split": "dev",
+   "metrics": {
+    "payments": 109,
+    "auto_precision": 1.0,
+    "wrong_confident_rate": 0.0,
+    "auto_coverage": 0.926605504587156,
+    "review_share": 0.0,
+    "unmatched_share": 0.07339449541284404,
+    "payment_exact_match": 0.9724770642201835,
+    "allocation_f1": 0.951219512195122,
+    "trap_handling": null,
+    "review_recall_top3": null,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.9724770642201835,
+    "llm_call_rate_projected": 0.0,
+    "counts": {
+     "auto": 101,
+     "auto_correct": 101,
+     "review": 0,
+     "unmatched": 8,
+     "traps": 0
+    }
+   }
+  },
+  {
+   "system": "Final (stages 0 to 3)",
+   "tier": 1,
+   "seed": 2,
+   "split": "dev",
+   "metrics": {
+    "payments": 109,
+    "auto_precision": 1.0,
+    "wrong_confident_rate": 0.0,
+    "auto_coverage": 0.9541284403669725,
+    "review_share": 0.0,
+    "unmatched_share": 0.045871559633027525,
+    "payment_exact_match": 1.0,
+    "allocation_f1": 1.0,
+    "trap_handling": null,
+    "review_recall_top3": null,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 1.0,
+    "llm_call_rate_projected": 0.0,
+    "counts": {
+     "auto": 104,
+     "auto_correct": 104,
+     "review": 0,
+     "unmatched": 5,
+     "traps": 0
+    }
+   }
+  },
+  {
+   "system": "B0",
+   "tier": 1,
+   "seed": 3,
+   "split": "dev",
+   "metrics": {
+    "payments": 110,
+    "auto_precision": 1.0,
+    "wrong_confident_rate": 0.0,
+    "auto_coverage": 0.9090909090909091,
+    "review_share": 0.0,
+    "unmatched_share": 0.09090909090909091,
+    "payment_exact_match": 0.9636363636363636,
+    "allocation_f1": 0.946058091286307,
+    "trap_handling": null,
+    "review_recall_top3": null,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.9636363636363636,
+    "llm_call_rate_projected": 0.0,
+    "counts": {
+     "auto": 100,
+     "auto_correct": 100,
+     "review": 0,
+     "unmatched": 10,
+     "traps": 0
+    }
+   }
+  },
+  {
+   "system": "Final (stages 0 to 3)",
+   "tier": 1,
+   "seed": 3,
+   "split": "dev",
+   "metrics": {
+    "payments": 110,
+    "auto_precision": 1.0,
+    "wrong_confident_rate": 0.0,
+    "auto_coverage": 0.9454545454545454,
+    "review_share": 0.0,
+    "unmatched_share": 0.05454545454545454,
+    "payment_exact_match": 1.0,
+    "allocation_f1": 1.0,
+    "trap_handling": null,
+    "review_recall_top3": null,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 1.0,
+    "llm_call_rate_projected": 0.0,
+    "counts": {
+     "auto": 104,
+     "auto_correct": 104,
+     "review": 0,
+     "unmatched": 6,
+     "traps": 0
+    }
+   }
+  },
+  {
+   "system": "B0",
+   "tier": 1,
+   "seed": 4,
+   "split": "test",
+   "metrics": {
+    "payments": 109,
+    "auto_precision": 1.0,
+    "wrong_confident_rate": 0.0,
+    "auto_coverage": 0.8623853211009175,
+    "review_share": 0.0,
+    "unmatched_share": 0.13761467889908258,
+    "payment_exact_match": 0.9357798165137615,
+    "allocation_f1": 0.9004329004329005,
+    "trap_handling": null,
+    "review_recall_top3": null,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.9357798165137615,
+    "llm_call_rate_projected": 0.0,
+    "counts": {
+     "auto": 94,
+     "auto_correct": 94,
+     "review": 0,
+     "unmatched": 15,
+     "traps": 0
+    }
+   }
+  },
+  {
+   "system": "Final (stages 0 to 3)",
+   "tier": 1,
+   "seed": 4,
+   "split": "test",
+   "metrics": {
+    "payments": 109,
+    "auto_precision": 1.0,
+    "wrong_confident_rate": 0.0,
+    "auto_coverage": 0.908256880733945,
+    "review_share": 0.01834862385321101,
+    "unmatched_share": 0.07339449541284404,
+    "payment_exact_match": 1.0,
+    "allocation_f1": 1.0,
+    "trap_handling": null,
+    "review_recall_top3": 1.0,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.981651376146789,
+    "llm_call_rate_projected": 0.01834862385321101,
+    "counts": {
+     "auto": 99,
+     "auto_correct": 99,
+     "review": 2,
+     "unmatched": 8,
+     "traps": 0
+    }
+   }
+  },
+  {
+   "system": "B0",
+   "tier": 1,
+   "seed": 5,
+   "split": "test",
+   "metrics": {
+    "payments": 106,
+    "auto_precision": 1.0,
+    "wrong_confident_rate": 0.0,
+    "auto_coverage": 0.8867924528301887,
+    "review_share": 0.0,
+    "unmatched_share": 0.11320754716981132,
+    "payment_exact_match": 0.9528301886792453,
+    "allocation_f1": 0.9098712446351932,
+    "trap_handling": null,
+    "review_recall_top3": null,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.9528301886792453,
+    "llm_call_rate_projected": 0.0,
+    "counts": {
+     "auto": 94,
+     "auto_correct": 94,
+     "review": 0,
+     "unmatched": 12,
+     "traps": 0
+    }
+   }
+  },
+  {
+   "system": "Final (stages 0 to 3)",
+   "tier": 1,
+   "seed": 5,
+   "split": "test",
+   "metrics": {
+    "payments": 106,
+    "auto_precision": 1.0,
+    "wrong_confident_rate": 0.0,
+    "auto_coverage": 0.9339622641509434,
+    "review_share": 0.0,
+    "unmatched_share": 0.0660377358490566,
+    "payment_exact_match": 1.0,
+    "allocation_f1": 1.0,
+    "trap_handling": null,
+    "review_recall_top3": null,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 1.0,
+    "llm_call_rate_projected": 0.0,
+    "counts": {
+     "auto": 99,
+     "auto_correct": 99,
+     "review": 0,
+     "unmatched": 7,
+     "traps": 0
+    }
+   }
+  },
+  {
+   "system": "B0",
+   "tier": 1,
+   "seed": 6,
+   "split": "test",
+   "metrics": {
+    "payments": 106,
+    "auto_precision": 1.0,
+    "wrong_confident_rate": 0.0,
+    "auto_coverage": 0.9339622641509434,
+    "review_share": 0.0,
+    "unmatched_share": 0.0660377358490566,
+    "payment_exact_match": 0.9716981132075472,
+    "allocation_f1": 0.9504132231404958,
+    "trap_handling": null,
+    "review_recall_top3": null,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.9716981132075472,
+    "llm_call_rate_projected": 0.0,
+    "counts": {
+     "auto": 99,
+     "auto_correct": 99,
+     "review": 0,
+     "unmatched": 7,
+     "traps": 0
+    }
+   }
+  },
+  {
+   "system": "Final (stages 0 to 3)",
+   "tier": 1,
+   "seed": 6,
+   "split": "test",
+   "metrics": {
+    "payments": 106,
+    "auto_precision": 1.0,
+    "wrong_confident_rate": 0.0,
+    "auto_coverage": 0.9622641509433962,
+    "review_share": 0.0,
+    "unmatched_share": 0.03773584905660377,
+    "payment_exact_match": 1.0,
+    "allocation_f1": 1.0,
+    "trap_handling": null,
+    "review_recall_top3": null,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 1.0,
+    "llm_call_rate_projected": 0.0,
+    "counts": {
+     "auto": 102,
+     "auto_correct": 102,
+     "review": 0,
+     "unmatched": 4,
+     "traps": 0
+    }
+   }
+  },
+  {
+   "system": "B0",
+   "tier": 1,
+   "seed": 7,
+   "split": "test",
+   "metrics": {
+    "payments": 111,
+    "auto_precision": 1.0,
+    "wrong_confident_rate": 0.0,
+    "auto_coverage": 0.918918918918919,
+    "review_share": 0.0,
+    "unmatched_share": 0.08108108108108109,
+    "payment_exact_match": 0.963963963963964,
+    "allocation_f1": 0.9554655870445344,
+    "trap_handling": null,
+    "review_recall_top3": null,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.963963963963964,
+    "llm_call_rate_projected": 0.0,
+    "counts": {
+     "auto": 102,
+     "auto_correct": 102,
+     "review": 0,
+     "unmatched": 9,
+     "traps": 0
+    }
+   }
+  },
+  {
+   "system": "Final (stages 0 to 3)",
+   "tier": 1,
+   "seed": 7,
+   "split": "test",
+   "metrics": {
+    "payments": 111,
+    "auto_precision": 1.0,
+    "wrong_confident_rate": 0.0,
+    "auto_coverage": 0.954954954954955,
+    "review_share": 0.0,
+    "unmatched_share": 0.04504504504504504,
+    "payment_exact_match": 1.0,
+    "allocation_f1": 1.0,
+    "trap_handling": null,
+    "review_recall_top3": null,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 1.0,
+    "llm_call_rate_projected": 0.0,
+    "counts": {
+     "auto": 106,
+     "auto_correct": 106,
+     "review": 0,
+     "unmatched": 5,
+     "traps": 0
+    }
+   }
+  },
+  {
+   "system": "B0",
+   "tier": 1,
+   "seed": 8,
+   "split": "test",
+   "metrics": {
+    "payments": 113,
+    "auto_precision": 1.0,
+    "wrong_confident_rate": 0.0,
+    "auto_coverage": 0.8761061946902655,
+    "review_share": 0.0,
+    "unmatched_share": 0.12389380530973451,
+    "payment_exact_match": 0.9469026548672567,
+    "allocation_f1": 0.9282700421940928,
+    "trap_handling": null,
+    "review_recall_top3": null,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.9469026548672567,
+    "llm_call_rate_projected": 0.0,
+    "counts": {
+     "auto": 99,
+     "auto_correct": 99,
+     "review": 0,
+     "unmatched": 14,
+     "traps": 0
+    }
+   }
+  },
+  {
+   "system": "Final (stages 0 to 3)",
+   "tier": 1,
+   "seed": 8,
+   "split": "test",
+   "metrics": {
+    "payments": 113,
+    "auto_precision": 1.0,
+    "wrong_confident_rate": 0.0,
+    "auto_coverage": 0.8938053097345132,
+    "review_share": 0.035398230088495575,
+    "unmatched_share": 0.07079646017699115,
+    "payment_exact_match": 0.9911504424778761,
+    "allocation_f1": 0.9921259842519685,
+    "trap_handling": null,
+    "review_recall_top3": 1.0,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.9646017699115044,
+    "llm_call_rate_projected": 0.035398230088495575,
+    "counts": {
+     "auto": 101,
+     "auto_correct": 101,
+     "review": 4,
+     "unmatched": 8,
+     "traps": 0
+    }
+   }
+  },
+  {
+   "system": "B0",
+   "tier": 2,
+   "seed": 1,
+   "split": "dev",
+   "metrics": {
+    "payments": 175,
+    "auto_precision": 1.0,
+    "wrong_confident_rate": 0.0,
+    "auto_coverage": 0.6114285714285714,
+    "review_share": 0.0,
+    "unmatched_share": 0.38857142857142857,
+    "payment_exact_match": 0.7028571428571428,
+    "allocation_f1": 0.5911602209944751,
+    "trap_handling": null,
+    "review_recall_top3": null,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.7028571428571428,
+    "llm_call_rate_projected": 0.0,
+    "counts": {
+     "auto": 107,
+     "auto_correct": 107,
+     "review": 0,
+     "unmatched": 68,
+     "traps": 0
+    }
+   }
+  },
+  {
+   "system": "Final (stages 0 to 3)",
+   "tier": 2,
+   "seed": 1,
+   "split": "dev",
+   "metrics": {
+    "payments": 175,
+    "auto_precision": 1.0,
+    "wrong_confident_rate": 0.0,
+    "auto_coverage": 0.8285714285714286,
+    "review_share": 0.08,
+    "unmatched_share": 0.09142857142857143,
+    "payment_exact_match": 0.9771428571428571,
+    "allocation_f1": 0.9803921568627451,
+    "trap_handling": null,
+    "review_recall_top3": 1.0,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.9485714285714286,
+    "llm_call_rate_projected": 0.05142857142857143,
+    "counts": {
+     "auto": 145,
+     "auto_correct": 145,
+     "review": 14,
+     "unmatched": 16,
+     "traps": 0
+    }
+   }
+  },
+  {
+   "system": "B0",
+   "tier": 2,
+   "seed": 2,
+   "split": "dev",
+   "metrics": {
+    "payments": 168,
+    "auto_precision": 1.0,
+    "wrong_confident_rate": 0.0,
+    "auto_coverage": 0.6488095238095238,
+    "review_share": 0.0,
+    "unmatched_share": 0.35119047619047616,
+    "payment_exact_match": 0.7142857142857143,
+    "allocation_f1": 0.5972602739726027,
+    "trap_handling": null,
+    "review_recall_top3": null,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.7142857142857143,
+    "llm_call_rate_projected": 0.0,
+    "counts": {
+     "auto": 109,
+     "auto_correct": 109,
+     "review": 0,
+     "unmatched": 59,
+     "traps": 0
+    }
+   }
+  },
+  {
+   "system": "Final (stages 0 to 3)",
+   "tier": 2,
+   "seed": 2,
+   "split": "dev",
+   "metrics": {
+    "payments": 168,
+    "auto_precision": 1.0,
+    "wrong_confident_rate": 0.0,
+    "auto_coverage": 0.9047619047619048,
+    "review_share": 0.02976190476190476,
+    "unmatched_share": 0.06547619047619048,
+    "payment_exact_match": 0.9821428571428571,
+    "allocation_f1": 0.98828125,
+    "trap_handling": null,
+    "review_recall_top3": 1.0,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.9761904761904762,
+    "llm_call_rate_projected": 0.023809523809523808,
+    "counts": {
+     "auto": 152,
+     "auto_correct": 152,
+     "review": 5,
+     "unmatched": 11,
+     "traps": 0
+    }
+   }
+  },
+  {
+   "system": "B0",
+   "tier": 2,
+   "seed": 3,
+   "split": "dev",
+   "metrics": {
+    "payments": 164,
+    "auto_precision": 1.0,
+    "wrong_confident_rate": 0.0,
+    "auto_coverage": 0.6524390243902439,
+    "review_share": 0.0,
+    "unmatched_share": 0.3475609756097561,
+    "payment_exact_match": 0.7195121951219512,
+    "allocation_f1": 0.5911602209944751,
+    "trap_handling": null,
+    "review_recall_top3": null,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.7195121951219512,
+    "llm_call_rate_projected": 0.0,
+    "counts": {
+     "auto": 107,
+     "auto_correct": 107,
+     "review": 0,
+     "unmatched": 57,
+     "traps": 0
+    }
+   }
+  },
+  {
+   "system": "Final (stages 0 to 3)",
+   "tier": 2,
+   "seed": 3,
+   "split": "dev",
+   "metrics": {
+    "payments": 164,
+    "auto_precision": 1.0,
+    "wrong_confident_rate": 0.0,
+    "auto_coverage": 0.8780487804878049,
+    "review_share": 0.054878048780487805,
+    "unmatched_share": 0.06707317073170732,
+    "payment_exact_match": 0.9939024390243902,
+    "allocation_f1": 0.9921259842519685,
+    "trap_handling": null,
+    "review_recall_top3": 1.0,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.9817073170731707,
+    "llm_call_rate_projected": 0.018292682926829267,
+    "counts": {
+     "auto": 144,
+     "auto_correct": 144,
+     "review": 9,
+     "unmatched": 11,
+     "traps": 0
+    }
+   }
+  },
+  {
+   "system": "B0",
+   "tier": 2,
+   "seed": 4,
+   "split": "test",
+   "metrics": {
+    "payments": 168,
+    "auto_precision": 1.0,
+    "wrong_confident_rate": 0.0,
+    "auto_coverage": 0.6547619047619048,
+    "review_share": 0.0,
+    "unmatched_share": 0.34523809523809523,
+    "payment_exact_match": 0.7023809523809523,
+    "allocation_f1": 0.5978260869565217,
+    "trap_handling": null,
+    "review_recall_top3": null,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.7023809523809523,
+    "llm_call_rate_projected": 0.0,
+    "counts": {
+     "auto": 110,
+     "auto_correct": 110,
+     "review": 0,
+     "unmatched": 58,
+     "traps": 0
+    }
+   }
+  },
+  {
+   "system": "Final (stages 0 to 3)",
+   "tier": 2,
+   "seed": 4,
+   "split": "test",
+   "metrics": {
+    "payments": 168,
+    "auto_precision": 1.0,
+    "wrong_confident_rate": 0.0,
+    "auto_coverage": 0.8988095238095238,
+    "review_share": 0.05357142857142857,
+    "unmatched_share": 0.047619047619047616,
+    "payment_exact_match": 0.9940476190476191,
+    "allocation_f1": 0.9961240310077519,
+    "trap_handling": null,
+    "review_recall_top3": 1.0,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.9761904761904762,
+    "llm_call_rate_projected": 0.023809523809523808,
+    "counts": {
+     "auto": 151,
+     "auto_correct": 151,
+     "review": 9,
+     "unmatched": 8,
+     "traps": 0
+    }
+   }
+  },
+  {
+   "system": "B0",
+   "tier": 2,
+   "seed": 5,
+   "split": "test",
+   "metrics": {
+    "payments": 148,
+    "auto_precision": 0.9888888888888889,
+    "wrong_confident_rate": 0.006756756756756757,
+    "auto_coverage": 0.6081081081081081,
+    "review_share": 0.0,
+    "unmatched_share": 0.3918918918918919,
+    "payment_exact_match": 0.6621621621621622,
+    "allocation_f1": 0.5159420289855071,
+    "trap_handling": null,
+    "review_recall_top3": null,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.668918918918919,
+    "llm_call_rate_projected": 0.0,
+    "counts": {
+     "auto": 90,
+     "auto_correct": 89,
+     "review": 0,
+     "unmatched": 58,
+     "traps": 0
+    }
+   }
+  },
+  {
+   "system": "Final (stages 0 to 3)",
+   "tier": 2,
+   "seed": 5,
+   "split": "test",
+   "metrics": {
+    "payments": 148,
+    "auto_precision": 0.9847328244274809,
+    "wrong_confident_rate": 0.013513513513513514,
+    "auto_coverage": 0.8851351351351351,
+    "review_share": 0.05405405405405406,
+    "unmatched_share": 0.060810810810810814,
+    "payment_exact_match": 0.9864864864864865,
+    "allocation_f1": 0.984313725490196,
+    "trap_handling": null,
+    "review_recall_top3": 1.0,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.9932432432432432,
+    "llm_call_rate_projected": 0.006756756756756757,
+    "counts": {
+     "auto": 131,
+     "auto_correct": 129,
+     "review": 8,
+     "unmatched": 9,
+     "traps": 0
+    }
+   }
+  },
+  {
+   "system": "B0",
+   "tier": 2,
+   "seed": 6,
+   "split": "test",
+   "metrics": {
+    "payments": 161,
+    "auto_precision": 1.0,
+    "wrong_confident_rate": 0.0,
+    "auto_coverage": 0.6335403726708074,
+    "review_share": 0.0,
+    "unmatched_share": 0.36645962732919257,
+    "payment_exact_match": 0.6770186335403726,
+    "allocation_f1": 0.5714285714285715,
+    "trap_handling": null,
+    "review_recall_top3": null,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.6770186335403726,
+    "llm_call_rate_projected": 0.0,
+    "counts": {
+     "auto": 102,
+     "auto_correct": 102,
+     "review": 0,
+     "unmatched": 59,
+     "traps": 0
+    }
+   }
+  },
+  {
+   "system": "Final (stages 0 to 3)",
+   "tier": 2,
+   "seed": 6,
+   "split": "test",
+   "metrics": {
+    "payments": 161,
+    "auto_precision": 1.0,
+    "wrong_confident_rate": 0.0,
+    "auto_coverage": 0.906832298136646,
+    "review_share": 0.049689440993788817,
+    "unmatched_share": 0.043478260869565216,
+    "payment_exact_match": 0.9875776397515528,
+    "allocation_f1": 0.9882352941176471,
+    "trap_handling": null,
+    "review_recall_top3": 0.875,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.9751552795031055,
+    "llm_call_rate_projected": 0.024844720496894408,
+    "counts": {
+     "auto": 146,
+     "auto_correct": 146,
+     "review": 8,
+     "unmatched": 7,
+     "traps": 0
+    }
+   }
+  },
+  {
+   "system": "B0",
+   "tier": 2,
+   "seed": 7,
+   "split": "test",
+   "metrics": {
+    "payments": 169,
+    "auto_precision": 0.9913793103448276,
+    "wrong_confident_rate": 0.005917159763313609,
+    "auto_coverage": 0.6863905325443787,
+    "review_share": 0.0,
+    "unmatched_share": 0.3136094674556213,
+    "payment_exact_match": 0.7396449704142012,
+    "allocation_f1": 0.6199460916442049,
+    "trap_handling": null,
+    "review_recall_top3": null,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.7455621301775148,
+    "llm_call_rate_projected": 0.0,
+    "counts": {
+     "auto": 116,
+     "auto_correct": 115,
+     "review": 0,
+     "unmatched": 53,
+     "traps": 0
+    }
+   }
+  },
+  {
+   "system": "Final (stages 0 to 3)",
+   "tier": 2,
+   "seed": 7,
+   "split": "test",
+   "metrics": {
+    "payments": 169,
+    "auto_precision": 0.9867549668874173,
+    "wrong_confident_rate": 0.011834319526627219,
+    "auto_coverage": 0.893491124260355,
+    "review_share": 0.047337278106508875,
+    "unmatched_share": 0.05917159763313609,
+    "payment_exact_match": 0.9763313609467456,
+    "allocation_f1": 0.9764705882352941,
+    "trap_handling": null,
+    "review_recall_top3": 1.0,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.9644970414201184,
+    "llm_call_rate_projected": 0.03550295857988166,
+    "counts": {
+     "auto": 151,
+     "auto_correct": 149,
+     "review": 8,
+     "unmatched": 10,
+     "traps": 0
+    }
+   }
+  },
+  {
+   "system": "B0",
+   "tier": 2,
+   "seed": 8,
+   "split": "test",
+   "metrics": {
+    "payments": 161,
+    "auto_precision": 1.0,
+    "wrong_confident_rate": 0.0,
+    "auto_coverage": 0.6583850931677019,
+    "review_share": 0.0,
+    "unmatched_share": 0.3416149068322981,
+    "payment_exact_match": 0.7080745341614907,
+    "allocation_f1": 0.5872576177285318,
+    "trap_handling": null,
+    "review_recall_top3": null,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.7080745341614907,
+    "llm_call_rate_projected": 0.0,
+    "counts": {
+     "auto": 106,
+     "auto_correct": 106,
+     "review": 0,
+     "unmatched": 55,
+     "traps": 0
+    }
+   }
+  },
+  {
+   "system": "Final (stages 0 to 3)",
+   "tier": 2,
+   "seed": 8,
+   "split": "test",
+   "metrics": {
+    "payments": 161,
+    "auto_precision": 1.0,
+    "wrong_confident_rate": 0.0,
+    "auto_coverage": 0.937888198757764,
+    "review_share": 0.012422360248447204,
+    "unmatched_share": 0.049689440993788817,
+    "payment_exact_match": 1.0,
+    "allocation_f1": 1.0,
+    "trap_handling": null,
+    "review_recall_top3": 1.0,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.9937888198757764,
+    "llm_call_rate_projected": 0.006211180124223602,
+    "counts": {
+     "auto": 151,
+     "auto_correct": 151,
+     "review": 2,
+     "unmatched": 8,
+     "traps": 0
+    }
+   }
+  },
+  {
+   "system": "B0",
+   "tier": 3,
+   "seed": 1,
+   "split": "dev",
+   "metrics": {
+    "payments": 307,
+    "auto_precision": 1.0,
+    "wrong_confident_rate": 0.0,
+    "auto_coverage": 0.38436482084690554,
+    "review_share": 0.0,
+    "unmatched_share": 0.6156351791530945,
+    "payment_exact_match": 0.4527687296416938,
+    "allocation_f1": 0.42446043165467623,
+    "trap_handling": 0.0,
+    "review_recall_top3": null,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.43322475570032576,
+    "llm_call_rate_projected": 0.0,
+    "counts": {
+     "auto": 118,
+     "auto_correct": 118,
+     "review": 0,
+     "unmatched": 189,
+     "traps": 15
+    }
+   }
+  },
+  {
+   "system": "Final (stages 0 to 3)",
+   "tier": 3,
+   "seed": 1,
+   "split": "dev",
+   "metrics": {
+    "payments": 307,
+    "auto_precision": 0.9820359281437125,
+    "wrong_confident_rate": 0.009771986970684038,
+    "auto_coverage": 0.5439739413680782,
+    "review_share": 0.40390879478827363,
+    "unmatched_share": 0.05211726384364821,
+    "payment_exact_match": 0.8110749185667753,
+    "allocation_f1": 0.8526077097505669,
+    "trap_handling": 1.0,
+    "review_recall_top3": 0.8306451612903226,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.9511400651465798,
+    "llm_call_rate_projected": 0.15309446254071662,
+    "counts": {
+     "auto": 167,
+     "auto_correct": 164,
+     "review": 124,
+     "unmatched": 16,
+     "traps": 15
+    }
+   }
+  },
+  {
+   "system": "B0",
+   "tier": 3,
+   "seed": 2,
+   "split": "dev",
+   "metrics": {
+    "payments": 341,
+    "auto_precision": 0.9933774834437086,
+    "wrong_confident_rate": 0.002932551319648094,
+    "auto_coverage": 0.44281524926686217,
+    "review_share": 0.0,
+    "unmatched_share": 0.5571847507331378,
+    "payment_exact_match": 0.5102639296187683,
+    "allocation_f1": 0.5059021922428331,
+    "trap_handling": 0.0,
+    "review_recall_top3": null,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.4897360703812317,
+    "llm_call_rate_projected": 0.0,
+    "counts": {
+     "auto": 151,
+     "auto_correct": 150,
+     "review": 0,
+     "unmatched": 190,
+     "traps": 16
+    }
+   }
+  },
+  {
+   "system": "Final (stages 0 to 3)",
+   "tier": 3,
+   "seed": 2,
+   "split": "dev",
+   "metrics": {
+    "payments": 341,
+    "auto_precision": 0.9948186528497409,
+    "wrong_confident_rate": 0.002932551319648094,
+    "auto_coverage": 0.5659824046920822,
+    "review_share": 0.3841642228739003,
+    "unmatched_share": 0.04985337243401759,
+    "payment_exact_match": 0.8093841642228738,
+    "allocation_f1": 0.8435072142064374,
+    "trap_handling": 1.0,
+    "review_recall_top3": 0.8244274809160306,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.967741935483871,
+    "llm_call_rate_projected": 0.14076246334310852,
+    "counts": {
+     "auto": 193,
+     "auto_correct": 192,
+     "review": 131,
+     "unmatched": 17,
+     "traps": 16
+    }
+   }
+  },
+  {
+   "system": "B0",
+   "tier": 3,
+   "seed": 3,
+   "split": "dev",
+   "metrics": {
+    "payments": 323,
+    "auto_precision": 1.0,
+    "wrong_confident_rate": 0.0,
+    "auto_coverage": 0.38699690402476783,
+    "review_share": 0.0,
+    "unmatched_share": 0.6130030959752322,
+    "payment_exact_match": 0.48297213622291024,
+    "allocation_f1": 0.4496402877697842,
+    "trap_handling": 0.0,
+    "review_recall_top3": null,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.44891640866873067,
+    "llm_call_rate_projected": 0.0,
+    "counts": {
+     "auto": 125,
+     "auto_correct": 125,
+     "review": 0,
+     "unmatched": 198,
+     "traps": 12
+    }
+   }
+  },
+  {
+   "system": "Final (stages 0 to 3)",
+   "tier": 3,
+   "seed": 3,
+   "split": "dev",
+   "metrics": {
+    "payments": 323,
+    "auto_precision": 0.9941176470588236,
+    "wrong_confident_rate": 0.0030959752321981426,
+    "auto_coverage": 0.5263157894736842,
+    "review_share": 0.4117647058823529,
+    "unmatched_share": 0.06191950464396285,
+    "payment_exact_match": 0.848297213622291,
+    "allocation_f1": 0.8815489749430524,
+    "trap_handling": 1.0,
+    "review_recall_top3": 0.9172932330827067,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.9628482972136223,
+    "llm_call_rate_projected": 0.19814241486068113,
+    "counts": {
+     "auto": 170,
+     "auto_correct": 169,
+     "review": 133,
+     "unmatched": 20,
+     "traps": 12
+    }
+   }
+  },
+  {
+   "system": "B0",
+   "tier": 3,
+   "seed": 4,
+   "split": "test",
+   "metrics": {
+    "payments": 327,
+    "auto_precision": 0.9761904761904762,
+    "wrong_confident_rate": 0.009174311926605505,
+    "auto_coverage": 0.3853211009174312,
+    "review_share": 0.0,
+    "unmatched_share": 0.6146788990825688,
+    "payment_exact_match": 0.4617737003058104,
+    "allocation_f1": 0.43309859154929575,
+    "trap_handling": 0.0,
+    "review_recall_top3": null,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.4434250764525994,
+    "llm_call_rate_projected": 0.0,
+    "counts": {
+     "auto": 126,
+     "auto_correct": 123,
+     "review": 0,
+     "unmatched": 201,
+     "traps": 20
+    }
+   }
+  },
+  {
+   "system": "Final (stages 0 to 3)",
+   "tier": 3,
+   "seed": 4,
+   "split": "test",
+   "metrics": {
+    "payments": 327,
+    "auto_precision": 0.9717514124293786,
+    "wrong_confident_rate": 0.01529051987767584,
+    "auto_coverage": 0.5412844036697247,
+    "review_share": 0.39143730886850153,
+    "unmatched_share": 0.0672782874617737,
+    "payment_exact_match": 0.7951070336391437,
+    "allocation_f1": 0.8462401795735128,
+    "trap_handling": 1.0,
+    "review_recall_top3": 0.84375,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.9602446483180428,
+    "llm_call_rate_projected": 0.16819571865443425,
+    "counts": {
+     "auto": 177,
+     "auto_correct": 172,
+     "review": 128,
+     "unmatched": 22,
+     "traps": 20
+    }
+   }
+  },
+  {
+   "system": "B0",
+   "tier": 3,
+   "seed": 5,
+   "split": "test",
+   "metrics": {
+    "payments": 336,
+    "auto_precision": 0.9703703703703703,
+    "wrong_confident_rate": 0.011904761904761904,
+    "auto_coverage": 0.4017857142857143,
+    "review_share": 0.0,
+    "unmatched_share": 0.5982142857142857,
+    "payment_exact_match": 0.45535714285714285,
+    "allocation_f1": 0.4548611111111111,
+    "trap_handling": 0.0,
+    "review_recall_top3": null,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.43452380952380953,
+    "llm_call_rate_projected": 0.0,
+    "counts": {
+     "auto": 135,
+     "auto_correct": 131,
+     "review": 0,
+     "unmatched": 201,
+     "traps": 13
+    }
+   }
+  },
+  {
+   "system": "Final (stages 0 to 3)",
+   "tier": 3,
+   "seed": 5,
+   "split": "test",
+   "metrics": {
+    "payments": 336,
+    "auto_precision": 0.9772727272727273,
+    "wrong_confident_rate": 0.011904761904761904,
+    "auto_coverage": 0.5238095238095238,
+    "review_share": 0.43154761904761907,
+    "unmatched_share": 0.044642857142857144,
+    "payment_exact_match": 0.7976190476190477,
+    "allocation_f1": 0.8497757847533631,
+    "trap_handling": 1.0,
+    "review_recall_top3": 0.8482758620689655,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.9672619047619048,
+    "llm_call_rate_projected": 0.13095238095238096,
+    "counts": {
+     "auto": 176,
+     "auto_correct": 172,
+     "review": 145,
+     "unmatched": 15,
+     "traps": 13
+    }
+   }
+  },
+  {
+   "system": "B0",
+   "tier": 3,
+   "seed": 6,
+   "split": "test",
+   "metrics": {
+    "payments": 318,
+    "auto_precision": 0.9848484848484849,
+    "wrong_confident_rate": 0.006289308176100629,
+    "auto_coverage": 0.41509433962264153,
+    "review_share": 0.0,
+    "unmatched_share": 0.5849056603773585,
+    "payment_exact_match": 0.46855345911949686,
+    "allocation_f1": 0.4553415061295972,
+    "trap_handling": 0.0,
+    "review_recall_top3": null,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.44654088050314467,
+    "llm_call_rate_projected": 0.0,
+    "counts": {
+     "auto": 132,
+     "auto_correct": 130,
+     "review": 0,
+     "unmatched": 186,
+     "traps": 16
+    }
+   }
+  },
+  {
+   "system": "Final (stages 0 to 3)",
+   "tier": 3,
+   "seed": 6,
+   "split": "test",
+   "metrics": {
+    "payments": 318,
+    "auto_precision": 0.994413407821229,
+    "wrong_confident_rate": 0.0031446540880503146,
+    "auto_coverage": 0.5628930817610063,
+    "review_share": 0.39622641509433965,
+    "unmatched_share": 0.040880503144654086,
+    "payment_exact_match": 0.8427672955974843,
+    "allocation_f1": 0.8773903262092239,
+    "trap_handling": 1.0,
+    "review_recall_top3": 0.8809523809523809,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.9716981132075472,
+    "llm_call_rate_projected": 0.1320754716981132,
+    "counts": {
+     "auto": 179,
+     "auto_correct": 178,
+     "review": 126,
+     "unmatched": 13,
+     "traps": 16
+    }
+   }
+  },
+  {
+   "system": "B0",
+   "tier": 3,
+   "seed": 7,
+   "split": "test",
+   "metrics": {
+    "payments": 333,
+    "auto_precision": 0.9850746268656716,
+    "wrong_confident_rate": 0.006006006006006006,
+    "auto_coverage": 0.4024024024024024,
+    "review_share": 0.0,
+    "unmatched_share": 0.5975975975975976,
+    "payment_exact_match": 0.47147147147147145,
+    "allocation_f1": 0.4607329842931937,
+    "trap_handling": 0.0,
+    "review_recall_top3": null,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.45645645645645644,
+    "llm_call_rate_projected": 0.0,
+    "counts": {
+     "auto": 134,
+     "auto_correct": 132,
+     "review": 0,
+     "unmatched": 199,
+     "traps": 18
+    }
+   }
+  },
+  {
+   "system": "Final (stages 0 to 3)",
+   "tier": 3,
+   "seed": 7,
+   "split": "test",
+   "metrics": {
+    "payments": 333,
+    "auto_precision": 0.9835164835164835,
+    "wrong_confident_rate": 0.009009009009009009,
+    "auto_coverage": 0.5465465465465466,
+    "review_share": 0.3933933933933934,
+    "unmatched_share": 0.06006006006006006,
+    "payment_exact_match": 0.8348348348348348,
+    "allocation_f1": 0.8638920134983127,
+    "trap_handling": 1.0,
+    "review_recall_top3": 0.8244274809160306,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.963963963963964,
+    "llm_call_rate_projected": 0.15015015015015015,
+    "counts": {
+     "auto": 182,
+     "auto_correct": 179,
+     "review": 131,
+     "unmatched": 20,
+     "traps": 18
+    }
+   }
+  },
+  {
+   "system": "B0",
+   "tier": 3,
+   "seed": 8,
+   "split": "test",
+   "metrics": {
+    "payments": 325,
+    "auto_precision": 0.9761904761904762,
+    "wrong_confident_rate": 0.009230769230769232,
+    "auto_coverage": 0.38769230769230767,
+    "review_share": 0.0,
+    "unmatched_share": 0.6123076923076923,
+    "payment_exact_match": 0.4523076923076923,
+    "allocation_f1": 0.4338624338624338,
+    "trap_handling": 0.0,
+    "review_recall_top3": null,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.4276923076923077,
+    "llm_call_rate_projected": 0.0,
+    "counts": {
+     "auto": 126,
+     "auto_correct": 123,
+     "review": 0,
+     "unmatched": 199,
+     "traps": 18
+    }
+   }
+  },
+  {
+   "system": "Final (stages 0 to 3)",
+   "tier": 3,
+   "seed": 8,
+   "split": "test",
+   "metrics": {
+    "payments": 325,
+    "auto_precision": 0.9636363636363636,
+    "wrong_confident_rate": 0.018461538461538463,
+    "auto_coverage": 0.5076923076923077,
+    "review_share": 0.4430769230769231,
+    "unmatched_share": 0.04923076923076923,
+    "payment_exact_match": 0.7692307692307693,
+    "allocation_f1": 0.8139013452914798,
+    "trap_handling": 1.0,
+    "review_recall_top3": 0.8680555555555556,
+    "non_invoice_unmatched": 1.0,
+    "status_accuracy": 0.9507692307692308,
+    "llm_call_rate_projected": 0.16615384615384615,
+    "counts": {
+     "auto": 165,
+     "auto_correct": 159,
+     "review": 144,
+     "unmatched": 16,
+     "traps": 18
+    }
+   }
+  }
+ ]
+}
