@@ -1,13 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-
-const SITE = "https://payment-matcher-six.vercel.app";
+import { AUTHOR, SITE_URL as SITE } from "./site";
 const DESCRIPTION =
   "Find out which invoice each bank payment is for. Upload your invoice list and bank statement: it matches the payments it can prove, including TDS short pays and lump sums, and lists the rest for you to check.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: { default: "Payment Matcher", template: "%s · Payment Matcher" },
+  title: { default: "Payment Matcher", template: "%s | Payment Matcher" },
   description: DESCRIPTION,
   applicationName: "Payment Matcher",
   alternates: { canonical: "/" },
@@ -31,15 +30,29 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  colorScheme: "light dark",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f6f3" },
-    { media: "(prefers-color-scheme: dark)", color: "#101112" },
-  ],
+  colorScheme: "light",
+  themeColor: "#f6f6f3",
+};
+
+// Structured data so search and AI tools can tell what this is and who made it.
+const sameAs = [AUTHOR.github, AUTHOR.linkedin].filter(Boolean);
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "Payment Matcher",
+  url: SITE + "/",
+  description: DESCRIPTION,
+  applicationCategory: "FinanceApplication",
+  operatingSystem: "Any (runs in the browser)",
+  inLanguage: "en-IN",
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
+  author: { "@type": "Person", name: AUTHOR.name, url: AUTHOR.github, sameAs, ...(AUTHOR.email ? { email: AUTHOR.email } : {}) },
 };
 
 // Applies a saved light/dark choice before first paint, so there is no flash of the wrong theme.
-const THEME_SCRIPT = `try{var t=localStorage.getItem("pm-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
+// Light is the default whatever the system setting; only a saved "dark" switches.
+const THEME_SCRIPT = `try{if(localStorage.getItem("pm-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -47,8 +60,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <link rel="preload" href="/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/ibm-plex-serif-500-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
-      <body>{children}</body>
+      <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c") }} />
+        {children}
+      </body>
     </html>
   );
 }

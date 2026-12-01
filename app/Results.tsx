@@ -277,8 +277,8 @@ export default function Results({ data, answers, label, setAliases, newLearned, 
           {[1, 2, 3, 4].map((n) => <i key={n} className={n < step ? "done" : n === step ? "now" : ""} />)}
         </span>
         <span>
-          Step {step} of 4 · <b>{step === 3 ? "Check" : "Download"}</b>
-          {reviewLeft > 0 && <> · <span className="step-n">{reviewLeft} left</span></>}
+          Step {step} of 4: <b>{step === 3 ? "Check" : "Download"}</b>
+          {reviewLeft > 0 && <>, <span className="step-n">{reviewLeft} left</span></>}
         </span>
       </nav>
 
@@ -547,10 +547,10 @@ function Detail({ r, d, invoices, answer, onDecide }: {
       <div className="bankline">
         <h3>The bank line</h3>
         <dl>
-          <dt>Payment</dt><dd>{r.payment_id}{r.channel && r.channel !== "OTHER" ? ` · ${r.channel}` : ""}</dd>
+          <dt>Payment</dt><dd>{r.payment_id}{r.channel && r.channel !== "OTHER" ? ` via ${r.channel}` : ""}</dd>
           <dt>Date</dt><dd>{humanDate(r.date)}</dd>
           <dt>Amount</dt><dd className="amt">{inr(r.amount)}</dd>
-          <dt>Payer read as</dt><dd>{r.payer || "(none)"}{r.payer_confident === false && <span className="muted"> · not sure</span>}</dd>
+          <dt>Payer read as</dt><dd>{r.payer || "(none)"}{r.payer_confident === false && <span className="muted"> (not sure)</span>}</dd>
           {r.refs && r.refs.length > 0 && (<><dt>References</dt><dd>{r.refs.join(", ")}</dd></>)}
           <dt>Found by</dt><dd>{r.stage == null ? "nothing fitted" : STAGE_TEXT[r.stage] ?? `stage ${r.stage}`}</dd>
           <dt>How sure</dt><dd><Meter value={r.confidence} status={r.status} /></dd>
@@ -577,7 +577,7 @@ function Detail({ r, d, invoices, answer, onDecide }: {
               return (
                 <li key={i} className={chosen ? "chosen" : ""}>
                   <div className="sugg-head">
-                    <span><b>{KIND_TEXT[s.kind] ?? s.kind}</b>{s.reason && <span className="muted"> · {s.reason}</span>}</span>
+                    <span><b>{KIND_TEXT[s.kind] ?? s.kind}</b>{s.reason && <span className="muted sugg-why">{s.reason}</span>}</span>
                     {r.status !== "auto" && (
                       <button className={chosen ? "primary" : ""} aria-pressed={chosen}
                         onClick={() => onDecide(chosen ? null : { kind: "accept", index: i })}>

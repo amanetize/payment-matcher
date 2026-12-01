@@ -7,21 +7,14 @@ import { useEffect, useRef, useState } from "react";
 import Results from "./Results";
 import ThemeToggle from "./ThemeToggle";
 import SiteHeader from "./SiteHeader";
+import SiteFooter from "./SiteFooter";
 import type { AnswerKey, LearnedAlias, MatchResponse, Status } from "./types";
 import { STATUS_TEXT, aliasKey, loadAliases, saveAliases, scrollBehavior } from "./types";
 
 const SAMPLES = [
-  { id: "tier1", name: "Clean", size: "150 invoices · 10 customers", detail: "One payment per invoice, usually with the invoice number in the bank reference." },
-  { id: "tier2", name: "Typical", size: "300 invoices · 20 customers", detail: "References missing, several invoices paid at once, payer names misspelled." },
-  { id: "tier3", name: "Hard", size: "500 invoices · 30 customers", detail: "TDS and short pays, part payments, advances, and invoices with the same amount." },
-];
-
-// Four real rows from the Hard sample, shown in the hero so a first-time visitor sees the output before running anything.
-const PREVIEW: { payer: string; narration: string; amount: string; status: Status; to: string; why: string }[] = [
-  { payer: "Menon Logistics", narration: "NEFT-SBINN2628…-INV 1025", amount: "21,122.00", status: "auto", to: "INV-1025", why: "Invoice number is in the bank reference and the amount is exact" },
-  { payer: "Sinha Glass Works", narration: "IMPS/P2A/…/SINHAGLASSWORKS/SETTLEMENT", amount: "51,830.00", status: "auto", to: "INV-1024 + INV-1028", why: "One transfer that pays two invoices to the rupee" },
-  { payer: "Kulkarni Dairy", narration: "NEFT-PUNBN6581…-KULKARNIDAIRY-DUES", amount: "40,770.00", status: "review", to: "INV-1009, probably", why: "Looks like the invoice less 1% TDS, but that rate isn't confirmed" },
-  { payer: "IRCTC refund", narration: "REFUND/IRCTC/7565491459", amount: "13,283.63", status: "unmatched", to: "None", why: "A refund, not a customer paying an invoice" },
+  { id: "tier1", name: "Clean", invoices: 150, customers: 10, detail: "One payment per invoice, usually with the invoice number in the bank reference." },
+  { id: "tier2", name: "Typical", invoices: 300, customers: 20, detail: "References missing, several invoices paid at once, payer names misspelled." },
+  { id: "tier3", name: "Hard", invoices: 500, customers: 30, detail: "TDS and short pays, part payments, advances, and invoices with the same amount." },
 ];
 
 const INVOICE_COLS = ["invoice_id", "customer_id", "customer_name", "invoice_date", "amount"];
@@ -203,38 +196,24 @@ export default function Home() {
                 <h1>Which invoice is this payment for?</h1>
                 <p className="lede">
                   Customers pay three invoices in one transfer, deduct TDS, pay part now and part later, and type
-                  anything into the bank reference. Give this tool your invoice list and bank statement. It matches the
-                  payments it can prove and lists the rest for you to check.
+                  anything into the bank reference. Give this tool your invoice list and bank statement, and it works out
+                  which payment settled which invoice, or tells you when it can&apos;t be sure.
                 </p>
                 <div className="cta">
                   <button className="primary big" onClick={() => { setSource("sample"); pickerRef.current?.scrollIntoView({ behavior: scrollBehavior(), block: "start" }); }}>
                     Try it with sample data <Arrow />
                   </button>
-                  <button className="ghost big" onClick={openUpload}>Use my own files</button>
+                  <button className="linkish" onClick={openUpload}>or use your own files</button>
                 </div>
-                <p className="fineprint">Demo with synthetic data. Not connected to any bank. Uploaded files are not stored.</p>
+                <p className="fineprint">A demo with synthetic sample data. Not connected to any bank.</p>
               </div>
 
-              <figure className="preview" aria-label="Example: four bank payments and what the matcher did with each">
-                <figcaption>
-                  <span>Four payments from the Hard sample</span>
-                </figcaption>
-                <ul>
-                  {PREVIEW.map((p) => (
-                    <li key={p.payer} className={`pv ${p.status}`}>
-                      <div className="pv-top">
-                        <span className="pv-payer">{p.payer}</span>
-                        <span className="pv-amt">₹{p.amount}</span>
-                      </div>
-                      <code className="pv-narr">{p.narration}</code>
-                      <div className="pv-bottom">
-                        <span className={`badge ${p.status}`}>{STATUS_TEXT[p.status]}</span>
-                        <span className="pv-to">{p.to}</span>
-                      </div>
-                      <span className="pv-why">{p.why}</span>
-                    </li>
-                  ))}
-                </ul>
+              <figure className="shot">
+                {/* Screenshots of the real results screen after matching the Hard sample, one per theme. Retake them if that screen changes. */}
+                <img className="shot-light" src="/shots/results-light.webp" width={1200} height={928} fetchPriority="high"
+                  alt="The results screen after matching the Hard sample: 177 of 327 payments matched, 128 waiting in a Needs your check list, each with a suggested invoice and the reason." />
+                <img className="shot-dark" src="/shots/results-dark.webp" width={1200} height={928} loading="lazy" alt="" />
+                <figcaption>The results screen after matching the Hard sample. Real output, not a mock-up.</figcaption>
               </figure>
             </section>
 
@@ -242,36 +221,30 @@ export default function Home() {
               <h2 id="how-title">How it works</h2>
               <ol className="steps">
                 <li>
-                  <b>Add two files</b>
-                  <span>Your open invoices and a bank statement export, both as CSV. Or use one of the samples below.</span>
+                  <p><b>Add two CSV files:</b> your open invoices and a bank statement export. No files handy? Pick a sample below.</p>
                 </li>
                 <li>
-                  <b>It reads every credit</b>
-                  <span>It finds the payer and any invoice number in the bank reference, then looks for invoices that add up to the amount, including short pays after TDS or bank charges.</span>
+                  <p>
+                    <b>The code matches what it can prove.</b> It reads the payer and any invoice number in each bank
+                    reference, then looks for invoices that add up to the amount, allowing for TDS and bank charges. Each
+                    payment ends up in one of three groups:
+                  </p>
+                  <dl className="outcomes">
+                    <dt className="auto">{STATUS_TEXT.auto}</dt>
+                    <dd>One clear payer, and the amounts agree to the rupee. Applied for you.</dd>
+                    <dt className="review">{STATUS_TEXT.review}</dt>
+                    <dd>Two answers fit, the payment is short or partial, or the payer is unclear.</dd>
+                    <dt className="unmatched">{STATUS_TEXT.unmatched}</dt>
+                    <dd>Refunds, interest, and credits that no invoice fits.</dd>
+                  </dl>
                 </li>
                 <li>
-                  <b>You check the unsure ones</b>
-                  <span>Payments it can&apos;t prove wait for you, each with up to three suggestions and the reason. Nothing unsure is applied.</span>
+                  <p><b>You decide the unsure ones.</b> Each comes with up to three suggested invoices and the reason for each. Nothing unsure is applied without you.</p>
                 </li>
                 <li>
-                  <b>Download the result</b>
-                  <span>A matches file for your books, and the invoices that are still unpaid, ready to chase.</span>
+                  <p><b>Download</b> a matches file for your books and the list of invoices still unpaid.</p>
                 </li>
               </ol>
-              <dl className="outcomes">
-                <div>
-                  <dt><span className="badge auto">{STATUS_TEXT.auto}</span></dt>
-                  <dd>The payer is clear and the amount adds up exactly to one invoice or a set of invoices. Applied for you.</dd>
-                </div>
-                <div>
-                  <dt><span className="badge review">{STATUS_TEXT.review}</span></dt>
-                  <dd>More than one answer fits, the payment is short or partial, or the payer is unclear. You decide.</dd>
-                </div>
-                <div>
-                  <dt><span className="badge unmatched">{STATUS_TEXT.unmatched}</span></dt>
-                  <dd>Refunds, interest and other credits that are not invoice payments, or payments no invoice fits.</dd>
-                </div>
-              </dl>
             </section>
           </>
         )}
@@ -280,7 +253,7 @@ export default function Home() {
           <div className="runbar">
             <span>
               <span className="muted">Data:</span> <b>{(busy ? attempt : run)?.label}</b>
-              {data && run && !busy && <span className="muted"> · {data.results.length} payments · {Object.keys(data.invoices).length} invoices</span>}
+              {data && run && !busy && <span className="muted">, {data.results.length} payments against {Object.keys(data.invoices).length} invoices</span>}
             </span>
             <button disabled={busy} onClick={changeData}>Change data</button>
           </div>
@@ -304,7 +277,7 @@ export default function Home() {
                         <input type="radio" name="sample" value={s.id} checked={sample === s.id} onChange={() => setSample(s.id)} />
                         <span className="sample-main">
                           <b>{s.name}</b>
-                          <span className="muted">{s.size}{m ? ` · ${m.auto + m.review + m.unmatched} payments` : ""}</span>
+                          <span className="muted">{s.invoices} invoices from {s.customers} customers{m ? `, ${m.auto + m.review + m.unmatched} payments` : ""}</span>
                           <span className="sample-detail">{s.detail}</span>
                         </span>
                         <span className="sample-mix" aria-hidden="true">
@@ -411,12 +384,7 @@ export default function Home() {
             setAliases={setAliases} newLearned={newLearned} onRerun={() => runMatch(run)} />
         )}
       </main>
-      <footer className="site-footer">
-        <div className="wrap-in">
-          Code does all the matching and checks every amount. The AI step, when on, only picks between options the
-          code already found. <a href="/eval">How accurate is it?</a>
-        </div>
-      </footer>
+      <SiteFooter current="home" />
     </>
   );
 }

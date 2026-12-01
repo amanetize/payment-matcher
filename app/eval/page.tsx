@@ -5,6 +5,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SiteHeader from "../SiteHeader";
+import SiteFooter from "../SiteFooter";
 import "./eval.css";
 
 export const metadata: Metadata = {
@@ -139,7 +140,7 @@ export default function EvalPage() {
           <div className="eval-tiers">
             {TIERS.map((t) => (
               <div key={t.name} className="eval-tier">
-                <h3>{t.name} <span className="muted">· {t.n.toLocaleString("en-IN")} payments</span></h3>
+                <h3>{t.name} <span className="muted">({t.n.toLocaleString("en-IN")} payments)</span></h3>
                 <p className="hint">{t.detail}</p>
                 <div className="eval-scroll" tabIndex={0}>
                   <table className="eval-table">
@@ -271,9 +272,7 @@ export default function EvalPage() {
           </dl>
         </section>
       </main>
-      <footer className="site-footer">
-        <div className="wrap-in">Numbers come from the repository&apos;s evaluation scripts. <Link href="/">Back to the matcher</Link></div>
-      </footer>
+      <SiteFooter current="eval" />
     </>
   );
 }

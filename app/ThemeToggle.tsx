@@ -2,18 +2,11 @@
 
 import { useEffect, useState } from "react";
 
-// Light/dark switch. With no saved choice the page follows the system setting.
+// Light/dark switch. Light is the default; a saved choice wins.
 export default function ThemeToggle() {
   const [dark, setDark] = useState<boolean | null>(null);
   useEffect(() => {
-    const read = () => {
-      const t = document.documentElement.dataset.theme;
-      setDark(t ? t === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches);
-    };
-    read();
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    mq.addEventListener("change", read);
-    return () => mq.removeEventListener("change", read);
+    setDark(document.documentElement.dataset.theme === "dark");
   }, []);
   const flip = () => {
     const next = dark ? "light" : "dark";
