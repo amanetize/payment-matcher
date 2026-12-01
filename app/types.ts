@@ -26,8 +26,27 @@ export type Result = {
   allocations: Allocation[];
   suggestions: Suggestion[];
   reason: string;
-  llm?: { ok: boolean; error?: string };
+  llm?: LlmNote;
+  alias?: { payer: string; customer_id: string; customer_name: string }; // set when a learned payer name was used
 };
+
+// What stage 4 did with one payment. code_suggestions are the code's options in the code's own order.
+export type LlmNote = {
+  ok: boolean;
+  error?: string;
+  job?: "payer_resolution" | "tie_break";
+  verdict?: "auto" | "picked" | "reranked" | "kept" | "unsure";
+  reason?: string;
+  confidence?: string;
+  customer_id?: string | null;
+  customer_name?: string | null;
+  ranking?: number[];
+  code_suggestions?: Suggestion[];
+  code_reason?: string;
+};
+
+// A payer name the reviewer confirmed by accepting a suggestion. Kept in this browser only.
+export type LearnedAlias = { payer: string; customer_id: string; customer_name: string; learned_at: string; from_payment: string };
 
 // Invoice amount here is the CSV text in rupees, e.g. "12000.00".
 export type InvoiceInfo = Record<string, { customer: string; date: string; amount: string }>;
@@ -36,7 +55,8 @@ export type MatchResponse = {
   summary: Record<Status, number>;
   results: Result[];
   invoices: InvoiceInfo;
-  llm: { requested: boolean; used: boolean; note: string; model?: string; calls?: number; failures?: number; skipped?: number };
+  llm: { requested: boolean; used: boolean; note: string; model?: string; calls?: number; failures?: number; skipped?: number; cap?: number };
+  learned?: { sent: number; ignored: number; used: number };
   seconds: number;
 };
 
@@ -83,4 +103,24 @@ export function downloadCsv(name: string, rows: (string | number)[][]) {
 // Smooth scrolling only when the visitor has not asked for reduced motion.
 export function scrollBehavior(): ScrollBehavior {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+}
+
+// Same key the engine uses (engine/pipeline.py alias_key): upper case, letters and digits only.
+export function aliasKey(payer: string): string {
+  return payer.toUpperCase().replace(/[^A-Z0-9]+/g, " ").trim();
+}
+
+const ALIAS_STORE = "pm-aliases";
+
+export function loadAliases(): LearnedAlias[] {
+  try {
+    const v = JSON.parse(localStorage.getItem(ALIAS_STORE) || "[]");
+    return Array.isArray(v) ? v.filter((a) => a && typeof a.payer === "string" && typeof a.customer_id === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveAliases(list: LearnedAlias[]) {
+  try { localStorage.setItem(ALIAS_STORE, JSON.stringify(list)); } catch {}
 }

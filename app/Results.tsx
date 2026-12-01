@@ -4,8 +4,8 @@
 // invoices view (what each invoice has received). Decisions live only in this browser tab; export writes them.
 
 import { Fragment, useMemo, useState } from "react";
-import type { Allocation, AnswerKey, Decision, InvoiceInfo, MatchResponse, Result, Status } from "./types";
-import { downloadCsv, rupees, rupeesShort, sameAllocations, toPaise } from "./types";
+import type { Allocation, AnswerKey, Decision, InvoiceInfo, LearnedAlias, LlmNote, MatchResponse, Result, Status, Suggestion } from "./types";
+import { aliasKey, downloadCsv, rupees, rupeesShort, sameAllocations, toPaise } from "./types";
 
 const STATUS_TEXT: Record<Status, string> = { auto: "Auto", review: "Review", unmatched: "Unmatched" };
 const KIND_TEXT: Record<string, string> = {
@@ -26,11 +26,22 @@ const STAGE_TEXT: Record<number, string> = {
   1: "invoice reference in narration",
   2: "payer and amount",
   3: "combinations and short pays",
-  4: "model tie-break",
+  4: "AI step (model)",
+};
+const JOB_TEXT: Record<string, string> = {
+  payer_resolution: "Who sent this payment?",
+  tie_break: "Which of the code's options is most likely?",
+};
+const VERDICT_TEXT: Record<string, string> = {
+  auto: "Named the payer. Code then found exactly one invoice set for that customer, so it was applied.",
+  picked: "Named the payer. Options for that customer are moved to the top, still for you to confirm.",
+  reranked: "Re-ordered the code's options. Still for you to confirm.",
+  kept: "Agreed with the code's first option. Still for you to confirm.",
+  unsure: "Could not tell. The code's order is kept.",
 };
 const PAGE = 60;
 
-type Filter = Status | "all" | "decided";
+type Filter = Status | "all" | "decided" | "ai" | "learned";
 type Sort = "date" | "amount" | "confidence";
 type InvFilter = "all" | "open" | "part" | "paid";
 
@@ -55,7 +66,18 @@ function Meter({ value, status }: { value: number; status: Status }) {
   );
 }
 
-export default function Results({ data, answers, label }: { data: MatchResponse; answers: AnswerKey | null; label: string }) {
+// The customer an accepted option points at, with a name, so it can be remembered as a payer alias.
+function customerOf(s: Suggestion | undefined, invoices: InvoiceInfo): { id: string; name: string } | null {
+  if (!s?.customer_id || !s.allocations.length) return null;
+  const name = invoices[s.allocations[0].invoice_id]?.customer;
+  return name ? { id: s.customer_id, name } : null;
+}
+
+export default function Results({ data, answers, label, setAliases, newLearned, onRerun }: {
+  data: MatchResponse; answers: AnswerKey | null; label: string;
+  setAliases: (f: (prev: LearnedAlias[]) => LearnedAlias[]) => void;
+  newLearned: number; onRerun: () => void;
+}) {
   const [view, setView] = useState<"payments" | "invoices">("payments");
   const [filter, setFilter] = useState<Filter>("all");
   const [sort, setSort] = useState<Sort>("date");
@@ -64,15 +86,36 @@ export default function Results({ data, answers, label }: { data: MatchResponse;
   const [open, setOpen] = useState<string | null>(null);
   const [decisions, setDecisions] = useState<Record<string, Decision>>({});
   const [invFilter, setInvFilter] = useState<InvFilter>("open");
+  const [learnNote, setLearnNote] = useState("");
   const { results, invoices, summary, llm } = data;
+  const byId = useMemo(() => new Map(results.map((r) => [r.payment_id, r])), [results]);
 
-  const decide = (id: string, d: Decision | null) =>
+  const setDecision = (id: string, d: Decision | null) =>
     setDecisions((prev) => {
       const next = { ...prev };
       if (d) next[id] = d;
       else delete next[id];
       return next;
     });
+
+  // One reviewer decision. Accepting an option for a payment whose payer the code could not place teaches
+  // the matcher that payer name. Undo, reject or a different choice forgets what this payment taught.
+  // Bulk accepts do not teach: only choices a person looked at should change future runs.
+  const decide = (id: string, d: Decision | null) => {
+    setDecision(id, d);
+    const r = byId.get(id);
+    if (!r) return;
+    const cust = d?.kind === "accept" ? customerOf(r.suggestions[d.index], invoices) : null;
+    const teach = cust && r.status === "review" && r.payer && r.payer_confident === false && !r.alias;
+    setAliases((prev) => {
+      const rest = prev.filter((a) => a.from_payment !== `${label}:${id}`);
+      if (!teach || !cust) return rest;
+      const key = aliasKey(r.payer);
+      return [...rest.filter((a) => aliasKey(a.payer) !== key),
+        { payer: r.payer, customer_id: cust.id, customer_name: cust.name, learned_at: new Date().toISOString(), from_payment: `${label}:${id}` }];
+    });
+    setLearnNote(teach && cust ? `Learned: payer "${r.payer}" pays for ${cust.name}. Run again to apply it.` : "");
+  };
 
   // ---- Totals for the headline strip -------------------------------------------------------------
   const totals = useMemo(() => {
@@ -125,14 +168,20 @@ export default function Results({ data, answers, label }: { data: MatchResponse;
   }, [results, answers]);
 
   // ---- Payments list: filter, search, sort ---------------------------------------------------------
+  const aiCount = results.filter((r) => r.llm?.ok).length;
+  const learnedCount = results.filter((r) => r.alias).length;
   const counts: Record<Filter, number> = {
     all: results.length, auto: summary.auto, review: summary.review, unmatched: summary.unmatched,
-    decided: Object.keys(decisions).length,
+    decided: Object.keys(decisions).length, ai: aiCount, learned: learnedCount,
   };
+  const aiAuto = results.filter((r) => r.llm?.verdict === "auto").length;
   const q = query.trim().toLowerCase();
   const shown = useMemo(() => {
     const list = results.filter((r) => {
-      if (filter === "decided" ? !decisions[r.payment_id] : filter !== "all" && r.status !== filter) return false;
+      if (filter === "decided" ? !decisions[r.payment_id]
+        : filter === "ai" ? !r.llm?.ok
+        : filter === "learned" ? !r.alias
+        : filter !== "all" && r.status !== filter) return false;
       if (!q) return true;
       const hay = [r.payment_id, r.narration, r.payer, rupees(r.amount), String(r.amount / 100),
         ...r.allocations.map((a) => a.invoice_id), ...r.suggestions.flatMap((s) => s.allocations.map((a) => a.invoice_id)),
@@ -251,11 +300,36 @@ export default function Results({ data, answers, label }: { data: MatchResponse;
       </div>
 
       {llm.requested && (
-        <p className="note">
-          {llm.used
-            ? `Model ${llm.model}: ${llm.calls} call(s) answered${llm.failures ? `, ${llm.failures} failed` : ""}.${llm.skipped ? ` ${llm.skipped} payment(s) left to code only because of the per-run cap.` : ""}`
-            : llm.note}
-        </p>
+        <div className="note ai-note">
+          <span>
+            {llm.used ? (
+              <>
+                <b>AI step on</b> ({llm.model}). {llm.calls} call{llm.calls === 1 ? "" : "s"} answered
+                {llm.failures ? `, ${llm.failures} failed` : ""}: {aiAuto} payment{aiAuto === 1 ? "" : "s"} moved to auto after code
+                re-checked the amounts, {aiCount - aiAuto} re-ordered for review.
+                {llm.skipped ? ` ${llm.skipped} more needed it but stayed code-only (cap of ${llm.cap ?? "a few"} calls per run).` : ""}
+              </>
+            ) : llm.note}
+          </span>
+          {aiCount > 0 && (
+            <button className="mini" onClick={() => { setView("payments"); setFilter("ai"); setLimit(PAGE); }}>Show the {aiCount} AI decisions</button>
+          )}
+        </div>
+      )}
+
+      {(learnedCount > 0 || newLearned > 0 || learnNote) && (
+        <div className="note learn-note">
+          <span aria-live="polite">
+            {learnNote || (learnedCount > 0
+              ? `${learnedCount} payment${learnedCount === 1 ? "" : "s"} placed using payer names you confirmed before. Amounts were still checked to the paisa.`
+              : "")}
+            {newLearned > 0 && !learnNote && ` You taught ${newLearned} new payer name${newLearned === 1 ? "" : "s"} since this run.`}
+          </span>
+          <span className="learn-btns">
+            {learnedCount > 0 && <button className="mini" onClick={() => { setView("payments"); setFilter("learned"); setLimit(PAGE); }}>Show them</button>}
+            {newLearned > 0 && <button className="mini primary" onClick={onRerun}>Run again with {newLearned} new name{newLearned === 1 ? "" : "s"}</button>}
+          </span>
+        </div>
       )}
 
       <div className="viewswitch" role="group" aria-label="View">
@@ -271,9 +345,10 @@ export default function Results({ data, answers, label }: { data: MatchResponse;
         <>
           <div className="toolbar">
             <div className="tabs" role="group" aria-label="Filter by status">
-              {(["all", "review", "auto", "unmatched", "decided"] as Filter[]).map((f) => (
+              {(["all", "review", "auto", "unmatched", "decided", "ai", "learned"] as Filter[])
+                .filter((f) => (f !== "ai" && f !== "learned") || counts[f] > 0 || filter === f).map((f) => (
                 <button key={f} className={filter === f ? "on" : ""} aria-pressed={filter === f} onClick={() => { setFilter(f); setLimit(PAGE); }}>
-                  {f === "all" ? "All" : f === "decided" ? "Decided by you" : STATUS_TEXT[f as Status]}
+                  {f === "all" ? "All" : f === "decided" ? "Decided by you" : f === "ai" ? "AI decisions" : f === "learned" ? "Learned payers" : STATUS_TEXT[f as Status]}
                   <span className="count">{counts[f]}</span>
                 </button>
               ))}
@@ -298,7 +373,7 @@ export default function Results({ data, answers, label }: { data: MatchResponse;
             <div className="bulk">
               <span>
                 {openReviewShown.length} open review item{openReviewShown.length > 1 ? "s" : ""} in this list. Check a few, then
-                accept the top suggestion for the rest in one go. You can undo any of them.
+                accept the top suggestion for the rest in one go. You can undo any of them. Bulk accepts do not teach payer names.
               </span>
               <button onClick={acceptTopForShown}>Accept top suggestion for {openReviewShown.length}</button>
             </div>
@@ -355,6 +430,8 @@ export default function Results({ data, answers, label }: { data: MatchResponse;
                           <span className={`badge ${r.status}`}>{STATUS_TEXT[r.status]}</span>
                           {d && <span className={`badge decided ${d.kind}`}>{d.kind === "accept" ? "Accepted" : "Rejected"}</span>}
                           {wrongAuto && <span className="badge wrong" title="Does not match the sample's answer key">Key differs</span>}
+                          {r.llm?.ok && <span className="badge ai" title="The AI step was consulted on this payment">AI</span>}
+                          {r.alias && <span className="badge learned" title={`Payer name learned from your review: ${r.alias.customer_name}`}>Learned</span>}
                           <Meter value={r.confidence} status={r.status} />
                         </td>
                         <td data-label="Matched to">
@@ -433,12 +510,10 @@ function Detail({ r, d, invoices, answer, onDecide }: {
   r: Result; d: Decision | undefined; invoices: InvoiceInfo;
   answer: AnswerKey[string] | undefined; onDecide: (d: Decision | null) => void;
 }) {
-  const llmNote = r.llm
-    ? r.llm.ok
-      ? "The model was consulted on this one."
-      : r.llm.error === "LLM call cap reached"
-        ? "Model skipped (per-run cap reached), so this is the code result."
-        : "The model call failed, so this is the code result."
+  const llmNote = r.llm && !r.llm.ok
+    ? r.llm.error === "LLM call cap reached"
+      ? "The AI step was skipped here (per-run cap reached), so this is the code result."
+      : "The AI call failed, so this is the code result."
     : null;
   return (
     <div className="detail-body">
@@ -456,9 +531,16 @@ function Detail({ r, d, invoices, answer, onDecide }: {
         <code className="narr-full">{r.narration}</code>
         <p className="reason">{r.reason}</p>
         {llmNote && <p className="muted small">{llmNote}</p>}
+        {r.alias && (
+          <p className="learned-line small">
+            <b>Learned payer.</b> You confirmed before that &ldquo;{r.alias.payer}&rdquo; pays for {r.alias.customer_name}. That only
+            settled who paid; the invoice amounts were still matched by code.
+          </p>
+        )}
       </div>
 
       <div className="options">
+        {r.llm?.ok && <AiDecision llm={r.llm} invoices={invoices} />}
         <h3>{r.status === "auto" ? "Applied match" : r.suggestions.length ? "Suggestions, best first" : "Suggestions"}</h3>
         {r.suggestions.length > 0 ? (
           <ol className="sugg">
@@ -616,5 +698,47 @@ function InvoicesView({ ledger, filter, setFilter, onPayment }: {
         </div>
       )}
     </>
+  );
+}
+
+// Stage 4 side by side: what the code offered, in its own order, and what the model did with it.
+function AiDecision({ llm, invoices }: { llm: LlmNote; invoices: InvoiceInfo }) {
+  const code = llm.code_suggestions ?? [];
+  const first = llm.job === "tie_break" ? llm.ranking?.[0] : undefined;
+  const picksCustomer = (s: Suggestion) => llm.job === "payer_resolution" && llm.customer_id && s.customer_id === llm.customer_id;
+  return (
+    <section className="ai-box" aria-label="AI decision">
+      <div className="ai-head">
+        <span className="badge ai">AI</span>
+        <b>{JOB_TEXT[llm.job ?? ""] ?? "AI check"}</b>
+        {llm.confidence && <span className="muted small">confidence: {llm.confidence}</span>}
+      </div>
+      {llm.job === "payer_resolution" && (
+        <p className="ai-answer">Answer: <b>{llm.customer_name ?? "could not tell"}</b></p>
+      )}
+      {llm.reason && <blockquote className="ai-reason">{llm.reason}</blockquote>}
+      <p className="small ai-verdict">{VERDICT_TEXT[llm.verdict ?? "unsure"]}</p>
+      {code.length > 0 && (
+        <>
+          <h4 className="ai-sub">The code&apos;s options, in the code&apos;s order</h4>
+          <ol className="ai-code">
+            {code.map((s, i) => {
+              const mark = i === first || picksCustomer(s);
+              const cust = s.allocations[0] ? invoices[s.allocations[0].invoice_id]?.customer : undefined;
+              return (
+                <li key={i} className={mark ? "mark" : ""}>
+                  <span>
+                    {KIND_TEXT[s.kind] ?? s.kind}
+                    {cust ? `, ${cust}` : ""}: {s.allocations.map((a) => a.invoice_id).join(" + ") || "no invoice"}
+                  </span>
+                  {mark && <span className="ai-pick">{llm.job === "tie_break" ? "AI's first choice" : "AI's customer"}</span>}
+                </li>
+              );
+            })}
+          </ol>
+        </>
+      )}
+      <p className="muted small">The model only chooses among these. Code checks every amount before anything is applied.</p>
+    </section>
   );
 }

@@ -50,7 +50,9 @@ def refine(res: dict, invoices: list[Invoice], customers: list[Customer], client
     on = date.fromisoformat(res["date"])
     narration = mask(res["narration"])
     out = dict(res)
-    out["llm"] = {"jobs": list(res["needs_llm"]), "ok": False}
+    # What the reviewer sees: the code's own options in the code's order, and what the model made of them.
+    out["llm"] = {"jobs": list(res["needs_llm"]), "ok": False, "code_suggestions": res["suggestions"],
+                  "code_reason": res["reason"]}
 
     try:
         if "payer_resolution" in res["needs_llm"]:
@@ -68,7 +70,10 @@ def refine(res: dict, invoices: list[Invoice], customers: list[Customer], client
             ans = client.chat_json(SYSTEM, user)
             cid = ans.get("customer_id")
             conf = str(ans.get("confidence", "low")).lower()
-            out["llm"].update(ok=True, customer_id=cid, confidence=conf)
+            reason = str(ans.get("reason", ""))[:300]
+            out["llm"].update(ok=True, job="payer_resolution", customer_id=cid if cid in cust_by_id else None,
+                              customer_name=cust_by_id[cid].name if cid in cust_by_id else None,
+                              confidence=conf, reason=reason, verdict="unsure")
             if cid in cust_by_id:
                 pool = open_invoices(invoices, on, cid)
                 sols = subset_solutions(amount, pool)
@@ -76,11 +81,12 @@ def refine(res: dict, invoices: list[Invoice], customers: list[Customer], client
                 ranked += [s for s in res["suggestions"] if s.get("customer_id") != cid]
                 out["suggestions"] = ranked[:3]
                 out["customer_id"] = cid
-                reason = str(ans.get("reason", ""))[:300]
+                out["llm"]["verdict"] = "picked"
                 if conf == "high" and len(sols) == 1:
                     sol = sols[0]
                     assert sum(i.balance for i in sol) == amount  # guardrail, checked in code
                     allocs = [{"invoice_id": i.invoice_id, "amount": i.balance} for i in sol]
+                    out["llm"]["verdict"] = "auto"
                     out.update(status="auto", stage=4, allocations=allocs, confidence=0.8,
                                suggestions=[{"kind": "llm_payer", "customer_id": cid, "allocations": allocs,
                                              "reason": reason}] + out["suggestions"][:2],
@@ -104,8 +110,10 @@ def refine(res: dict, invoices: list[Invoice], customers: list[Customer], client
             order = [i for i in ans.get("ranking", []) if isinstance(i, int) and 0 <= i < len(res["suggestions"])]
             order = list(dict.fromkeys(order)) + [i for i in range(len(res["suggestions"])) if i not in order]
             out["suggestions"] = [res["suggestions"][i] for i in order][:3]
-            out["llm"].update(ok=True, ranking=order, distinguishable=bool(ans.get("distinguishable")))
             reason = str(ans.get("reason", ""))[:300]
+            dist = bool(ans.get("distinguishable"))
+            out["llm"].update(ok=True, job="tie_break", ranking=order, distinguishable=dist, reason=reason,
+                              verdict="reranked" if dist and order[0] != 0 else "kept" if dist else "unsure")
             if reason:
                 out["reason"] = f"{res['reason']} Model: {reason}"
             return out  # tie-breaks never auto-confirm

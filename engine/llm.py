@@ -1,11 +1,13 @@
 """Minimal OpenRouter client (OpenAI-compatible chat completions). Standard library only.
 
 Configure with environment variables:
-  LLM_PROVIDER         "openrouter" (default) or "groq"; both speak the OpenAI chat API
+  LLM_PROVIDER         "openrouter" (default), "groq" or "cerebras"; all speak the OpenAI chat API
   OPENROUTER_API_KEY   key for OpenRouter
   OPENROUTER_MODEL     default "openrouter/free" (OpenRouter's free-model router)
   GROQ_API_KEY         key for Groq
   GROQ_MODEL           default "openai/gpt-oss-120b"
+  CEREBRAS_API_KEY     key for Cerebras
+  CEREBRAS_MODEL       default "gpt-oss-120b" (same model as the Groq default)
   LLM_MAX_CALLS        hard cap on calls per process (default 2000), a cost and abuse guard
 
 Privacy: callers must pass text through mask() first. Only narrations (masked) and
@@ -29,6 +31,8 @@ PROVIDERS = {
                    "model": "openrouter/free", "interval": 3.2},
     "groq": {"url": "https://api.groq.com/openai/v1/chat/completions", "key": "GROQ_API_KEY",
              "model_env": "GROQ_MODEL", "model": "openai/gpt-oss-120b", "interval": 2.1},
+    "cerebras": {"url": "https://api.cerebras.ai/v1/chat/completions", "key": "CEREBRAS_API_KEY",
+                 "model_env": "CEREBRAS_MODEL", "model": "gpt-oss-120b", "interval": 2.1},
 }
 
 
@@ -92,7 +96,8 @@ class Client:
         elif "gpt-oss" in self.model:
             body["reasoning_effort"] = "low"  # keep reasoning from eating the max_tokens budget
         data = json.dumps(body).encode()
-        for attempt in range(5):
+        attempts = int(os.environ.get("LLM_MAX_ATTEMPTS", "5"))
+        for attempt in range(attempts):
             wait = self.min_interval_s - (time.time() - self._last)
             if wait > 0:
                 time.sleep(wait)
@@ -105,18 +110,18 @@ class Client:
                 with urllib.request.urlopen(req, timeout=60) as resp:
                     out = json.loads(resp.read())
             except urllib.error.HTTPError as e:
-                if e.code in (429, 502, 503, 504) and attempt < 4:
+                if e.code in (429, 502, 503, 504) and attempt < attempts - 1:
                     ra = e.headers.get("retry-after") if e.headers else None
                     try:
                         delay = float(ra) + 1 if ra else 5 * 2 ** attempt
                     except ValueError:
                         delay = 5 * 2 ** attempt
-                    time.sleep(min(60, delay))
+                    time.sleep(min(float(os.environ.get("LLM_MAX_WAIT_S", "60")), delay))
                     continue
                 self.usage.failures += 1
                 raise LLMUnavailable(f"HTTP {e.code}: {e.read()[:200]!r}") from e
             except (urllib.error.URLError, TimeoutError) as e:
-                if attempt < 4:
+                if attempt < attempts - 1:
                     time.sleep(5 * 2 ** attempt)
                     continue
                 self.usage.failures += 1

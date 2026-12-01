@@ -5,9 +5,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import Results from "./Results";
+import ThemeToggle from "./ThemeToggle";
 import Tour from "./Tour";
-import type { AnswerKey, MatchResponse, Status } from "./types";
-import { scrollBehavior } from "./types";
+import type { AnswerKey, LearnedAlias, MatchResponse, Status } from "./types";
+import { aliasKey, loadAliases, saveAliases, scrollBehavior } from "./types";
 
 const SAMPLES = [
   { id: "tier1", name: "Clean", size: "150 invoices · 10 customers", detail: "Mostly one payment per invoice, with references in the narration." },
@@ -46,38 +47,6 @@ function Check() {
   );
 }
 
-// Light/dark switch. With no saved choice the page follows the system setting.
-function ThemeToggle() {
-  const [dark, setDark] = useState<boolean | null>(null);
-  useEffect(() => {
-    const read = () => {
-      const t = document.documentElement.dataset.theme;
-      setDark(t ? t === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches);
-    };
-    read();
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    mq.addEventListener("change", read);
-    return () => mq.removeEventListener("change", read);
-  }, []);
-  const flip = () => {
-    const next = dark ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    try { localStorage.setItem("pm-theme", next); } catch {}
-    setDark(!dark);
-  };
-  return (
-    <button className="icon-btn" onClick={flip} aria-pressed={dark ?? false} aria-label="Dark theme" title={dark ? "Switch to light theme" : "Switch to dark theme"}>
-      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        {dark ? (
-          <><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5" /></>
-        ) : (
-          <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />
-        )}
-      </svg>
-    </button>
-  );
-}
-
 function Arrow() {
   return (
     <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
@@ -87,7 +56,7 @@ function Arrow() {
 }
 
 export default function Home() {
-  const [llmAvailable, setLlmAvailable] = useState(false);
+  const [llmAvailable, setLlmAvailable] = useState<boolean | null>(null);
   const [useLlm, setUseLlm] = useState(false);
   const [busy, setBusy] = useState(false);
   const [elapsed, setElapsed] = useState(0);
@@ -102,8 +71,20 @@ export default function Home() {
   const [mix, setMix] = useState<Record<string, Mix>>({});
   const [tourOpen, setTourOpen] = useState(false);
   const [announce, setAnnounce] = useState(""); // read out by screen readers via the status region
+  const [aliases, setAliasesState] = useState<LearnedAlias[]>([]);
+  const [sentKeys, setSentKeys] = useState<string[]>([]); // payer names the on-screen run already used
   const resultsRef = useRef<HTMLDivElement>(null);
   const pickerRef = useRef<HTMLElement>(null);
+
+  // Payer names learned from earlier reviews live in this browser only.
+  useEffect(() => setAliasesState(loadAliases()), []);
+  const setAliases = (f: (prev: LearnedAlias[]) => LearnedAlias[]) =>
+    setAliasesState((prev) => {
+      const next = f(prev);
+      saveAliases(next);
+      return next;
+    });
+  const newLearned = aliases.filter((a) => !sentKeys.includes(aliasKey(a.payer))).length;
 
   // Ask the API once whether a model key is configured, so the toggle only shows when it can work.
   useEffect(() => {
@@ -157,12 +138,16 @@ export default function Home() {
       const res = await fetch("/api/match", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ invoices_csv: r.invoices, bank_csv: r.bank, use_llm: useLlm }),
+        body: JSON.stringify({
+          invoices_csv: r.invoices, bank_csv: r.bank, use_llm: useLlm,
+          aliases: aliases.map(({ payer, customer_id, customer_name }) => ({ payer, customer_id, customer_name })),
+        }),
       });
       const body = await res.json().catch(() => ({ error: `The server returned an error (${res.status}).` }));
       if (!res.ok) throw new Error(body.error || `The server returned an error (${res.status}).`);
       setData(body);
       setRun(r);
+      setSentKeys(aliases.map((a) => aliasKey(a.payer)));
       const s = (body as MatchResponse).summary;
       setAnnounce(`Results ready: ${s.auto} auto-matched, ${s.review} need review, ${s.unmatched} unmatched.`);
       requestAnimationFrame(() => {
@@ -226,6 +211,7 @@ export default function Home() {
           </span>
           <span className="topbar-right">
             <span className="topbar-note">Synthetic data · not connected to any bank</span>
+            <a className="toplink" href="/eval">Evaluation</a>
             <button className="tour-open" onClick={() => setTourOpen(true)}>Take the tour</button>
             <ThemeToggle />
           </span>
@@ -355,15 +341,31 @@ export default function Home() {
             </div>
           </details>
 
-          {llmAvailable && (
-            <label className="llm">
-              <input type="checkbox" checked={useLlm} disabled={busy} onChange={(e) => setUseLlm(e.target.checked)} />
-              <span>
-                <b>Ask the model about unclear payers and ties.</b>{" "}
-                <span className="muted">Limited calls per run. Code still checks every amount.</span>
-              </span>
-            </label>
-          )}
+          <div className="extras">
+            {llmAvailable === null ? null : llmAvailable ? (
+              <label className="llm">
+                <input type="checkbox" checked={useLlm} disabled={busy} onChange={(e) => setUseLlm(e.target.checked)} />
+                <span>
+                  <b>Use the AI step for unclear payers and ties.</b>{" "}
+                  <span className="muted">
+                    Each AI decision is shown with its reasoning next to the code&apos;s options. Up to 16 calls per run, so
+                    a run takes up to a minute. Code still checks every amount.
+                  </span>
+                </span>
+              </label>
+            ) : (
+              <p className="llm off">
+                <span>
+                  <b>AI step: off on this deployment.</b>{" "}
+                  <span className="muted">
+                    No model key is set, so only the code stages run. <a href="/eval">See how the AI step scored</a> on held-out data.
+                  </span>
+                </span>
+              </p>
+            )}
+            <LearnedPanel aliases={aliases} onRemove={(k) => setAliases((p) => p.filter((a) => aliasKey(a.payer) !== k))}
+              onClear={() => setAliases(() => [])} />
+          </div>
 
           {error && (
             <div className="error" role="alert">
@@ -392,7 +394,8 @@ export default function Home() {
         )}
 
         {!busy && data && run && (
-          <Results key={run.label + data.seconds} data={data} answers={run.key} label={run.label} />
+          <Results key={run.label + data.seconds} data={data} answers={run.key} label={run.label}
+            setAliases={setAliases} newLearned={newLearned} onRerun={() => runMatch(run)} />
         )}
 
         <Tour open={tourOpen} onClose={() => setTourOpen(false)} onRunSample={() => runSample("tier3")} />
@@ -403,5 +406,43 @@ export default function Home() {
         code already found. Not connected to any bank or accounting system.
       </footer>
     </>
+  );
+}
+
+// Payer names the reviewer has taught by accepting suggestions. Each one can be removed.
+function LearnedPanel({ aliases, onRemove, onClear }: {
+  aliases: LearnedAlias[]; onRemove: (key: string) => void; onClear: () => void;
+}) {
+  return (
+    <details className="learned">
+      <summary>
+        <span>Learned payer names <span className="count">{aliases.length}</span></span>
+        <span className="muted">
+          {aliases.length ? "Used on every run in this browser" : "None yet. Accept a suggestion for an unclear payer to teach one."}
+        </span>
+      </summary>
+      <div className="learned-body">
+        <p className="hint">
+          When you accept a suggestion for a payment whose payer the code could not place, the matcher remembers that
+          payer name for that customer. Next run, that payer is treated as known, but invoices are still matched only
+          when the amounts add up exactly. Stored in this browser only.
+        </p>
+        {aliases.length > 0 && (
+          <>
+            <ul className="alias-list">
+              {aliases.map((a) => (
+                <li key={aliasKey(a.payer)}>
+                  <code>{a.payer}</code>
+                  <span aria-hidden="true" className="muted">→</span>
+                  <span>{a.customer_name} <span className="muted">({a.customer_id})</span></span>
+                  <button className="mini" onClick={() => onRemove(aliasKey(a.payer))} aria-label={`Forget ${a.payer}`}>Forget</button>
+                </li>
+              ))}
+            </ul>
+            <button className="mini danger" onClick={onClear}>Forget all {aliases.length}</button>
+          </>
+        )}
+      </div>
+    </details>
   );
 }

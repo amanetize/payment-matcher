@@ -7,6 +7,7 @@ Modes:
 
 from __future__ import annotations
 
+import re
 from datetime import date
 
 from . import config
@@ -42,12 +43,27 @@ def load_invoices(rows: list[dict]) -> tuple[list[Invoice], list[Customer]]:
     return invs, sorted(custs.values(), key=lambda c: c.customer_id)
 
 
-def match_payment(pay: dict, invoices: list[Invoice], customers: list[Customer], mode: str) -> dict:
+def alias_key(payer: str) -> str:
+    """How a payer string is stored as a learned alias: upper case, letters and digits only."""
+    return re.sub(r"[^A-Z0-9]+", " ", (payer or "").upper()).strip()
+
+
+def match_payment(pay: dict, invoices: list[Invoice], customers: list[Customer], mode: str,
+                  aliases: dict[str, str] | None = None) -> dict:
     amount = to_paise(pay["amount"])
     on: date = to_date(pay["date"])
     narr = parse_narration(pay["narration"])
     ranked = rank_customers(narr.payer, customers)
     confident = payer_confident(ranked)
+    # A payer name the reviewer confirmed before. It only settles WHO paid: every later stage still
+    # needs the amounts to add up exactly before anything is applied automatically.
+    learned = None
+    if aliases and not confident:
+        cid = aliases.get(alias_key(narr.payer))
+        learned = next((c for _, c in ranked if c.customer_id == cid), None)
+        if learned is not None:
+            ranked = [(1.0, learned)] + [(s, c) for s, c in ranked if c is not learned]
+            confident = True
     top_score, top_cust = ranked[0] if ranked else (0.0, None)
     res = {
         "payment_id": pay["payment_id"], "date": on.isoformat(), "amount": amount, "narration": narr.raw,
@@ -57,8 +73,13 @@ def match_payment(pay: dict, invoices: list[Invoice], customers: list[Customer],
         "status": UNMATCHED, "stage": None, "confidence": 0.0, "allocations": [], "suggestions": [],
         "reason": "", "needs_llm": [],
     }
+    if learned is not None:
+        res["alias"] = {"payer": narr.payer, "customer_id": learned.customer_id, "customer_name": learned.name}
 
     def finish(status, stage, suggestions, reason, confidence):
+        if learned is not None and stage != 0:
+            reason = f"Learned from your review: '{narr.payer}' pays for {learned.name}. {reason}"
+            confidence = min(confidence, 0.9)  # a learned name is a person's word, not a name match
         res.update(status=status, stage=stage, reason=reason, confidence=round(confidence, 3),
                    suggestions=suggestions[:MAX_SUGGESTIONS])
         res["allocations"] = suggestions[0]["allocations"] if status == AUTO and suggestions else []
@@ -169,7 +190,8 @@ def match_payment(pay: dict, invoices: list[Invoice], customers: list[Customer],
     return finish(UNMATCHED, None, [], "No customer and invoice combination fits this amount.", 0.0)
 
 
-def match(invoice_rows: list[dict], bank_rows: list[dict], mode: str = "final", llm=None) -> list[dict]:
+def match(invoice_rows: list[dict], bank_rows: list[dict], mode: str = "final", llm=None,
+          aliases: dict[str, str] | None = None) -> list[dict]:
     """Match a bank statement against invoices. Rows are dicts as read by csv.DictReader.
 
     Invoices need: invoice_id, customer_id, customer_name, invoice_date, amount.
@@ -177,6 +199,7 @@ def match(invoice_rows: list[dict], bank_rows: list[dict], mode: str = "final", 
     Payments are processed by date. Auto matches reduce invoice balances; review items do not.
     Amounts in the output are integer paise.
     Pass llm=engine.llm.Client() to run stage 4 on the payments that need it (mode "final" only).
+    aliases maps alias_key(payer) to a customer_id the reviewer confirmed earlier (mode "final" only).
     """
     if mode not in ("b0", "final"):
         raise ValueError("mode must be 'b0' or 'final'")
@@ -184,7 +207,7 @@ def match(invoice_rows: list[dict], bank_rows: list[dict], mode: str = "final", 
     by_id = {i.invoice_id: i for i in invoices}
     results = []
     for pay in sorted(bank_rows, key=lambda r: (to_date(r["date"]), r["payment_id"])):
-        r = match_payment(pay, invoices, customers, mode)
+        r = match_payment(pay, invoices, customers, mode, aliases if mode == "final" else None)
         if llm is not None and mode == "final" and r["needs_llm"]:
             from .stage4 import refine  # stage 4, only when a client is passed
             r = refine(r, invoices, customers, llm)
@@ -202,4 +225,4 @@ def summarize(results: list[dict]) -> dict:
     return out
 
 
-__all__ = ["match", "summarize", "paise_to_str"]
+__all__ = ["match", "summarize", "paise_to_str", "alias_key"]

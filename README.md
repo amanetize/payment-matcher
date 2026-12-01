@@ -28,6 +28,10 @@ Rules that shape it:
 - **Code decides amounts.** The model picks among options the code built. Any set that does not sum to the payment is rejected.
 - **Precision over coverage in the auto tier.** A wrong confident match is the costly error, so ties, hypotheses and weak payer matches go to review.
 - **The model is rare.** About 15% of payments on the hardest tier need it. Narrations are masked (account numbers, UPI handles) before sending.
+- **Every AI decision is visible.** Turn on the AI step and each payment it touched gets an AI badge; its detail shows the question, the model's answer and reasoning, and the code's options in the code's own order.
+- **It learns payer names from the reviewer.** Accepting a suggestion for a payer the code could not place stores that payer name for that customer (browser only, listed under "Learned payer names", removable). Next run the payer counts as known, but invoices are still matched only when amounts add up exactly. Bulk accepts do not teach.
+
+The `/eval` page shows the held-out numbers, the AI-step comparison, the learning-loop test and the main failure cases.
 
 ## Results (held-out seeds 4 to 8)
 
@@ -63,7 +67,7 @@ Typical tier (807 payments): auto coverage 64.8% → 90.4%, payments fully right
 - **Standard library Python only** (difflib for names, no pandas). The engine runs unchanged in the eval and in a Vercel function.
 - **Batch run, no confirmed state.** Auto matches reduce invoice balances; review items do not until a person accepts them.
 - **TDS rates (0.1, 1, 2, 10%) match s.393 of the Income-tax Act 2025.** Known gap: real TDS is on the pre-GST amount (2% on an 18% GST invoice is about 1.7% of the total). The engine and the synthetic data both apply it to the full invoice, so this is not modelled yet.
-- **Public link, capped model.** Model stage is off by default; 12 calls and 45 s per request, 5 runs per IP per hour, plus a provider spend limit.
+- **Public link, capped model.** Model stage is off by default; 16 calls and 45 s per request, 5 runs per IP per hour, plus a provider spend limit.
 - **Synthetic data, designed by me.** Narrations follow common UPI, NEFT and IMPS formats but are not copied from real statements.
 
 ## What's next
@@ -76,7 +80,8 @@ Typical tier (807 payments): auto coverage 64.8% → 90.4%, payments fully right
 ## Layout
 
 - `app/page.tsx` pick a sample or upload two CSVs, then call `/api/match`.
-- `app/Results.tsx` summary strip, filter tabs, results table, accept and reject, CSV export.
+- `app/Results.tsx` summary strip, filter tabs, results table, accept and reject, AI decision panel, payer learning, CSV export.
+- `app/eval/page.tsx` the evaluation page (static figures from `matcher/eval/results/`).
 - `app/types.ts` shapes of the API's JSON, plus small helpers. `app/globals.css` all styling. `app/layout.tsx` wraps every page.
 - `api/match.py` Python function at `/api/match`. Reads the two CSVs, runs the engine, returns JSON.
 - `api/hello.py` the first deploy check, kept for reference.
@@ -92,5 +97,6 @@ Typical tier (807 payments): auto coverage 64.8% → 90.4%, payments fully right
 `npm run dev` runs only Next.js, so `/api/match` will 404.
 
 To enable the model stage, set `GROQ_API_KEY` in Vercel (Settings, Environment Variables) and redeploy.
+Model defaults to `openai/gpt-oss-20b` (the evaluated one); override with `GROQ_MODEL`.
 Without it the app runs the code stages only. Limits: `LLM_CALLS_PER_REQUEST`, `LLM_TIME_BUDGET_S`, `LLM_RUNS_PER_IP_PER_HOUR`.
 Also set a spend limit in the Groq console.

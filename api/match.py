@@ -1,12 +1,17 @@
 """Runs the matcher engine. Served at /api/match.
 
 GET  /api/match  ->  {"llm_available": bool, "llm_model": str | null}
-POST /api/match  with JSON {"invoices_csv": str, "bank_csv": str, "use_llm": bool}
+POST /api/match  with JSON {"invoices_csv": str, "bank_csv": str, "use_llm": bool,
+                            "aliases": [{"payer": str, "customer_id": str, "customer_name": str}]}
                  ->  {"summary": {...}, "results": [...], "llm": {...}}
 
 Deterministic stages 0 to 3 always run (free, fast). The model stage (stage 4) runs only when
 use_llm is true AND the GROQ_API_KEY environment variable is set in Vercel. It is capped per
 request and per IP, so a public link cannot run up a bill. Uploaded file contents are never logged.
+
+aliases are payer names the reviewer confirmed in an earlier run (kept in their browser). One is used only
+when its customer_id AND customer_name both match a customer in this invoice file, and it only settles who
+paid: amounts must still add up exactly before anything is applied automatically.
 """
 
 import csv
@@ -20,11 +25,18 @@ from http.server import BaseHTTPRequestHandler
 # Vercel runs this file from the project root, but make the engine import work from anywhere.
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from engine import match, summarize  # noqa: E402
+from engine import alias_key, match, summarize  # noqa: E402
+
+# Inside a 60-second function, fail fast on rate limits rather than sleeping through them.
+os.environ.setdefault("LLM_MAX_ATTEMPTS", "2")
+os.environ.setdefault("LLM_MAX_WAIT_S", "4")
 
 MAX_BODY_BYTES = 2_000_000
 MAX_ROWS = 3000
-LLM_CALLS_PER_REQUEST = int(os.environ.get("LLM_CALLS_PER_REQUEST", "12"))
+MAX_ALIASES = 500
+# gpt-oss-20b is the model the held-out evaluation used (see /eval). Override with GROQ_MODEL.
+GROQ_MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-20b")
+LLM_CALLS_PER_REQUEST = int(os.environ.get("LLM_CALLS_PER_REQUEST", "16"))
 LLM_RUNS_PER_IP_PER_HOUR = int(os.environ.get("LLM_RUNS_PER_IP_PER_HOUR", "5"))
 
 INVOICE_COLS = {"invoice_id", "customer_id", "customer_name", "invoice_date", "amount"}
@@ -78,7 +90,7 @@ def llm_client():
             self.attempts += 1
             return super().chat_json(system, user, max_tokens)
 
-    c = CappedClient(provider="groq", max_calls=LLM_CALLS_PER_REQUEST)
+    c = CappedClient(provider="groq", model=GROQ_MODEL, max_calls=LLM_CALLS_PER_REQUEST)
     c.started = time.time()
     return c
 
@@ -93,9 +105,31 @@ def allow_llm_run(ip: str) -> bool:
     return True
 
 
+def norm_name(s: str) -> str:
+    return " ".join(str(s or "").upper().split())
+
+
+def usable_aliases(raw, invoices: list[dict]) -> tuple[dict[str, str], int]:
+    """Keep aliases whose customer exists in this file under the same name. Returns (map, ignored)."""
+    if not isinstance(raw, list):
+        return {}, 0
+    names = {r["customer_id"]: norm_name(r["customer_name"]) for r in invoices}
+    out, ignored = {}, 0
+    for a in raw[:MAX_ALIASES]:
+        if not isinstance(a, dict):
+            continue
+        key, cid = alias_key(str(a.get("payer", ""))), str(a.get("customer_id", ""))
+        if key and names.get(cid) and names[cid] == norm_name(a.get("customer_name", "")):
+            out[key] = cid
+        else:
+            ignored += 1
+    return out, ignored
+
+
 def run(body: dict, ip: str) -> dict:
     invoices = parse_csv(body.get("invoices_csv", ""), INVOICE_COLS, "invoices")
     bank = parse_csv(body.get("bank_csv", ""), BANK_COLS, "bank statement")
+    aliases, aliases_ignored = usable_aliases(body.get("aliases"), invoices)
 
     llm_info = {"requested": bool(body.get("use_llm")), "used": False, "note": ""}
     client = None
@@ -109,7 +143,7 @@ def run(body: dict, ip: str) -> dict:
 
     t0 = time.time()
     try:
-        results = match(invoices, bank, mode="final", llm=client)
+        results = match(invoices, bank, mode="final", llm=client, aliases=aliases)
     except (ValueError, KeyError) as e:
         raise BadInput(f"Could not read a row: {e}") from e
 
@@ -121,8 +155,9 @@ def run(body: dict, ip: str) -> dict:
     # Small lookup so the page can show customer names and invoice details next to each match.
     invoice_info = {r["invoice_id"]: {"customer": r["customer_name"], "date": r["invoice_date"], "amount": r["amount"]}
                     for r in invoices}
+    learned = {"sent": len(aliases), "ignored": aliases_ignored, "used": sum(1 for r in results if r.get("alias"))}
     return {"summary": summarize(results), "results": results, "invoices": invoice_info, "llm": llm_info,
-            "seconds": round(time.time() - t0, 2)}
+            "learned": learned, "seconds": round(time.time() - t0, 2)}
 
 
 class handler(BaseHTTPRequestHandler):

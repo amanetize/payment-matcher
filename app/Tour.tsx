@@ -12,6 +12,7 @@ export type TourStep = {
   title: string;
   body: string;
   next?: string; // label of the Next button
+  wait?: number; // how long to wait for the target to appear, in ms
 };
 
 export const TOUR_STEPS: TourStep[] = [
@@ -23,13 +24,14 @@ export const TOUR_STEPS: TourStep[] = [
   },
   {
     target: ".kpis",
+    wait: 70000, // a run with the AI step on can take up to a minute
     title: "Read the headline first",
     body: "Auto matches are already applied. Review items need a person. Unmatched credits are not invoice payments. Click a tile to filter the list to it.",
   },
   {
     target: "tr.row.review",
     title: "Decide the unclear ones",
-    body: "Click any row to see the bank line next to up to three suggestions, with the gap on each invoice. Accept one, or reject them all. Nothing in review is applied until you say so.",
+    body: "Click any row to see the bank line next to up to three suggestions, with the gap on each invoice. Accept one, or reject them all. Nothing in review is applied until you say so. Accepting one for an unclear payer also teaches the matcher that name for next time.",
   },
   {
     target: ".viewswitch",
@@ -81,7 +83,7 @@ export default function Tour({ open, onClose, onRunSample }: {
     let cancelled = false;
     (async () => {
       setWaiting(true);
-      const el = await waitFor(step.target);
+      const el = await waitFor(step.target, step.wait);
       if (cancelled) return;
       setWaiting(false);
       if (el) {

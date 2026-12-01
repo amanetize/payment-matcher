@@ -21,6 +21,8 @@ On the hardest tier (1,639 held-out payments):
 
 A single-LLM-prompt baseline could not run: each prompt must carry the whole open-invoice book (8 to 10K tokens), over the provider's limit, and it grows with the ledger. Stage 4 sends only code-built candidates, about 550 tokens a call.
 
+**What a reviewer can see live.** Each AI decision is shown with the model's reasoning next to the code's options. Accepting a suggestion for an unclear payer teaches the matcher that payer name; the next run auto-matches more, still only when amounts add up exactly (held-out test: Hard-tier coverage 51.8% to 53.5%, wrong autos 12 to 10). All numbers, failure cases and method are on https://payment-matcher-six.vercel.app/eval.
+
 **Limits.** Synthetic data I designed; real statements will differ. TDS rates match s.393 of the Income-tax Act 2025, but TDS on the pre-GST amount (2% on an 18% GST invoice is about 1.7% of the total) is not modelled yet. No bank or accounting connection, no login.
 
 **With a real customer.** Run it in shadow mode on a redacted ledger, measure auto precision on their data, and only then let it auto-confirm.
