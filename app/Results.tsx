@@ -5,9 +5,8 @@
 
 import { Fragment, useMemo, useState } from "react";
 import type { Allocation, AnswerKey, Decision, InvoiceInfo, LearnedAlias, LlmNote, MatchResponse, Result, Status, Suggestion } from "./types";
-import { aliasKey, downloadCsv, rupees, rupeesShort, sameAllocations, toPaise } from "./types";
+import { STATUS_TEXT, aliasKey, downloadCsv, rupees, rupeesShort, sameAllocations, toPaise } from "./types";
 
-const STATUS_TEXT: Record<Status, string> = { auto: "Auto", review: "Review", unmatched: "Unmatched" };
 const KIND_TEXT: Record<string, string> = {
   reference: "Invoice named in narration",
   exact_amount: "Same amount",
@@ -22,11 +21,11 @@ const KIND_TEXT: Record<string, string> = {
   llm_payer: "Payer picked by model",
 };
 const STAGE_TEXT: Record<number, string> = {
-  0: "screening (non-invoice credits)",
-  1: "invoice reference in narration",
-  2: "payer and amount",
-  3: "combinations and short pays",
-  4: "AI step (model)",
+  0: "screening for refunds, interest and other non-payments",
+  1: "invoice number in the bank reference",
+  2: "payer name and exact amount",
+  3: "invoice combinations and short pays",
+  4: "the AI step",
 };
 const JOB_TEXT: Record<string, string> = {
   payer_resolution: "Who sent this payment?",
@@ -79,7 +78,7 @@ export default function Results({ data, answers, label, setAliases, newLearned, 
   newLearned: number; onRerun: () => void;
 }) {
   const [view, setView] = useState<"payments" | "invoices">("payments");
-  const [filter, setFilter] = useState<Filter>("all");
+  const [filter, setFilter] = useState<Filter>(data.summary.review > 0 ? "review" : "all");
   const [sort, setSort] = useState<Sort>("date");
   const [query, setQuery] = useState("");
   const [limit, setLimit] = useState(PAGE);
@@ -227,76 +226,38 @@ export default function Results({ data, answers, label, setAliases, newLearned, 
     downloadCsv("invoices.csv", rows);
   }
 
-  const pct = (n: number) => (totals.all ? (100 * n) / totals.all : 0);
-  const autoKept = totals.amt.auto - totals.rejected;
-  const unappliedOpen = totals.all - totals.applied;
+
+  const step = reviewLeft > 0 ? 3 : 4;
+  const FILTER_HELP: Partial<Record<Filter, string>> = {
+    review: "Open a payment to see the suggestions and why. Accept the right one, or reject them all. Nothing here is applied until you decide.",
+    auto: "Applied without a person: the payer is clear and the amounts add up exactly. Open one to check it, or reject it.",
+    unmatched: "Refunds, interest and other credits with no invoice behind them, or payments no invoice fits. Nothing is applied.",
+    decided: "Your accepts and rejects in this tab. They are kept only until you close it, so download before you leave.",
+    ai: "Payments where the AI step was asked. Each shows the model's answer and reasoning next to the code's options.",
+    learned: "Payments placed using a payer name you confirmed on an earlier run. Amounts were still checked by code.",
+  };
 
   return (
-    <section className="card results" aria-labelledby="results-title">
+    <section className="results" aria-labelledby="results-title">
+      <ol className="stepper" aria-label="Progress">
+        <li className="done"><span className="st-l">Choose data</span></li>
+        <li className="done"><span className="st-l">Match</span></li>
+        <li className={step === 3 ? "now" : "done"} aria-current={step === 3 ? "step" : undefined}>
+          <span className="st-l">Check</span> {reviewLeft > 0 ? <span className="step-n">{reviewLeft} left</span> : null}
+        </li>
+        <li className={step === 4 ? "now" : ""} aria-current={step === 4 ? "step" : undefined}><span className="st-l">Download</span></li>
+      </ol>
+
       <div className="results-head">
-        <div>
-          <h2 id="results-title" tabIndex={-1}>Results</h2>
-          <p className="muted small">
-            {label} · {results.length} payments · {Object.keys(invoices).length} invoices · matched in {data.seconds}s
-          </p>
-        </div>
-        <div className="export">
-          <button onClick={exportMatches}>Export matches CSV</button>
-          <button onClick={exportInvoices}>Export invoices CSV</button>
-        </div>
-      </div>
-
-      {/* Headline numbers. The three status tiles double as filters. */}
-      <div className="kpis" role="group" aria-label="Summary. Status tiles filter the payments list.">
-        {(["auto", "review", "unmatched"] as Status[]).map((s) => (
-          <button
-            key={s}
-            className={`kpi ${s} ${view === "payments" && filter === s ? "on" : ""}`}
-            aria-pressed={view === "payments" && filter === s}
-            onClick={() => { setView("payments"); setFilter(filter === s ? "all" : s); setLimit(PAGE); }}
-          >
-            <span className="kpi-label"><i className={`dot ${s}`} />{s === "auto" ? "Auto-matched" : s === "review" ? "Needs review" : "Unmatched"}</span>
-            <b>{summary[s]}</b>
-            <span className="kpi-sub">
-              {rupeesShort(totals.amt[s])} · {Math.round((100 * summary[s]) / Math.max(1, results.length))}% of payments
-            </span>
-            {s === "review" && summary.review > 0 && (
-              <span className="progress" title={`${totals.decidedReview} of ${summary.review} decided`}>
-                <span style={{ width: `${(100 * totals.decidedReview) / summary.review}%` }} />
-              </span>
-            )}
-            {s === "review" && summary.review > 0 && (
-              <span className="kpi-sub">{reviewLeft ? `${reviewLeft} left to decide` : "All decided"}</span>
-            )}
-          </button>
-        ))}
-        <div className="kpi neutral">
-          <span className="kpi-label">Invoices settled</span>
-          <b>{ledger.counts.paid}<small> / {ledger.counts.all}</small></b>
-          <span className="kpi-sub">{ledger.counts.part} partly covered · {rupeesShort(ledger.outstanding)} outstanding</span>
-        </div>
-        {keyCheck && (
-          <div className="kpi neutral keycheck">
-            <span className="kpi-label">Answer key check</span>
-            <b>{keyCheck.right}<small> / {keyCheck.total}</small></b>
-            <span className="kpi-sub">auto matches agree with the sample&apos;s known answers</span>
-          </div>
-        )}
-      </div>
-
-      {/* Where the money went: one bar for all credits received. */}
-      <div className="cashbar" role="group" aria-label="Cash received, by outcome">
-        <div className="bar" aria-hidden="true">
-          <span className="seg auto" style={{ width: `${pct(autoKept)}%` }} />
-          <span className="seg accepted" style={{ width: `${pct(totals.accepted)}%` }} />
-          <span className="seg rest" style={{ width: `${pct(unappliedOpen)}%` }} />
-        </div>
-        <div className="legend">
-          <span><i className="dot auto" />Applied automatically {rupeesShort(autoKept)}</span>
-          <span><i className="dot accepted" />Applied by you {rupeesShort(totals.accepted)}</span>
-          <span><i className="dot rest" />Not applied yet {rupeesShort(unappliedOpen)}</span>
-          <span className="muted">of {rupeesShort(totals.all)} received</span>
-        </div>
+        <h1 id="results-title" tabIndex={-1}>
+          {summary.auto} of {results.length} payments matched.{" "}
+          {summary.review > 0 ? <span className="hl">{summary.review} need your check.</span> : "Nothing needs your check."}
+        </h1>
+        <p className="muted">
+          {summary.unmatched} had no invoice to match. {ledger.counts.paid} of {ledger.counts.all} invoices are now paid in full,{" "}
+          {rupeesShort(ledger.outstanding)} is still due. Took {data.seconds}s.
+          {keyCheck && <> Against the sample&apos;s answer key, <b>{keyCheck.right} of {keyCheck.total}</b> automatic matches are correct.</>}
+        </p>
       </div>
 
       {llm.requested && (
@@ -304,15 +265,15 @@ export default function Results({ data, answers, label, setAliases, newLearned, 
           <span>
             {llm.used ? (
               <>
-                <b>AI step on</b> ({llm.model}). {llm.calls} call{llm.calls === 1 ? "" : "s"} answered
-                {llm.failures ? `, ${llm.failures} failed` : ""}: {aiAuto} payment{aiAuto === 1 ? "" : "s"} moved to auto after code
-                re-checked the amounts, {aiCount - aiAuto} re-ordered for review.
-                {llm.skipped ? ` ${llm.skipped} more needed it but stayed code-only (cap of ${llm.cap ?? "a few"} calls per run).` : ""}
+                <b>AI step on</b> ({llm.model}). {llm.calls} question{llm.calls === 1 ? "" : "s"} answered
+                {llm.failures ? `, ${llm.failures} failed` : ""}: {aiAuto} payment{aiAuto === 1 ? "" : "s"} matched after code
+                re-checked the amounts, {aiCount - aiAuto} re-ordered for your check.
+                {llm.skipped ? ` ${llm.skipped} more could have used it but stayed code-only (limit of ${llm.cap ?? "a few"} per run).` : ""}
               </>
             ) : llm.note}
           </span>
           {aiCount > 0 && (
-            <button className="mini" onClick={() => { setView("payments"); setFilter("ai"); setLimit(PAGE); }}>Show the {aiCount} AI decisions</button>
+            <button className="mini" onClick={() => { setView("payments"); setFilter("ai"); setLimit(PAGE); }}>Show the {aiCount} AI answers</button>
           )}
         </div>
       )}
@@ -341,14 +302,16 @@ export default function Results({ data, answers, label, setAliases, newLearned, 
         </button>
       </div>
 
+      <h2 className="sr-only">{view === "payments" ? "Bank payments" : "Invoices"}</h2>
       {view === "payments" ? (
         <>
           <div className="toolbar">
-            <div className="tabs" role="group" aria-label="Filter by status">
-              {(["all", "review", "auto", "unmatched", "decided", "ai", "learned"] as Filter[])
-                .filter((f) => (f !== "ai" && f !== "learned") || counts[f] > 0 || filter === f).map((f) => (
-                <button key={f} className={filter === f ? "on" : ""} aria-pressed={filter === f} onClick={() => { setFilter(f); setLimit(PAGE); }}>
-                  {f === "all" ? "All" : f === "decided" ? "Decided by you" : f === "ai" ? "AI decisions" : f === "learned" ? "Learned payers" : STATUS_TEXT[f as Status]}
+            <div className="tabs" role="group" aria-label="Show payments">
+              {(["review", "auto", "unmatched", "all", "decided", "ai", "learned"] as Filter[])
+                .filter((f) => (f !== "ai" && f !== "learned" && f !== "decided") || counts[f] > 0 || filter === f).map((f) => (
+                <button key={f} className={`${filter === f ? "on" : ""} f-${f}`} aria-pressed={filter === f} onClick={() => { setFilter(f); setLimit(PAGE); }}>
+                  {f !== "all" && f !== "decided" && f !== "ai" && f !== "learned" && <i className={`dot ${f}`} aria-hidden="true" />}
+                  {f === "all" ? "All" : f === "decided" ? "Decided by you" : f === "ai" ? "AI answers" : f === "learned" ? "Learned payers" : STATUS_TEXT[f as Status]}
                   <span className="count">{counts[f]}</span>
                 </button>
               ))}
@@ -356,32 +319,33 @@ export default function Results({ data, answers, label, setAliases, newLearned, 
             <div className="tools">
               <input
                 type="search"
-                placeholder="Search payer, invoice, amount"
+                placeholder="Search payer, invoice or amount"
                 value={query}
                 onChange={(e) => { setQuery(e.target.value); setLimit(PAGE); }}
                 aria-label="Search payments"
               />
               <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} aria-label="Sort payments">
-                <option value="date">Sort: date</option>
-                <option value="amount">Sort: largest amount</option>
-                <option value="confidence">Sort: least confident first</option>
+                <option value="date">Oldest first</option>
+                <option value="amount">Largest first</option>
+                <option value="confidence">Least sure first</option>
               </select>
             </div>
           </div>
+          {FILTER_HELP[filter] && <p className="filter-help">{FILTER_HELP[filter]}</p>}
 
           {openReviewShown.length > 0 && (filter === "review" || filter === "all") && (
             <div className="bulk">
               <span>
-                {openReviewShown.length} open review item{openReviewShown.length > 1 ? "s" : ""} in this list. Check a few, then
-                accept the top suggestion for the rest in one go. You can undo any of them. Bulk accepts do not teach payer names.
+                Checked a few and the first suggestions look right? Accept the first suggestion for all{" "}
+                {openReviewShown.length} open payment{openReviewShown.length > 1 ? "s" : ""} in this list. You can undo each one.
               </span>
-              <button onClick={acceptTopForShown}>Accept top suggestion for {openReviewShown.length}</button>
+              <button onClick={acceptTopForShown}>Accept {openReviewShown.length} first suggestions</button>
             </div>
           )}
           {counts.decided > 0 && (
             <div className="bulk subtle">
-              <span>{counts.decided} decision{counts.decided > 1 ? "s" : ""} made in this tab. They are not saved anywhere until you export.</span>
-              <button onClick={() => setDecisions({})}>Clear all decisions</button>
+              <span>You have decided {counts.decided} payment{counts.decided > 1 ? "s" : ""}. Decisions are kept in this tab only until you download.</span>
+              <button onClick={() => setDecisions({})}>Undo all</button>
             </div>
           )}
 
@@ -391,10 +355,10 @@ export default function Results({ data, answers, label, setAliases, newLearned, 
               <thead>
                 <tr>
                   <th scope="col">Date</th>
-                  <th scope="col">Bank narration</th>
+                  <th scope="col">Payment</th>
                   <th scope="col" className="num">Amount</th>
-                  <th scope="col">Status</th>
-                  <th scope="col">Matched to</th>
+                  <th scope="col">Result</th>
+                  <th scope="col">Invoice</th>
                   <th scope="col">Why</th>
                 </tr>
               </thead>
@@ -421,20 +385,19 @@ export default function Results({ data, answers, label, setAliases, newLearned, 
                           </button>
                           {r.date}
                         </td>
-                        <td className="narr" data-label="Narration">
+                        <td className="narr" data-label="Payment">
                           <span className="payer">{r.payer || "Unknown payer"}</span>
                           <code>{r.narration}</code>
                         </td>
                         <td className="num amt" data-label="Amount">₹{rupees(r.amount)}</td>
-                        <td data-label="Status">
+                        <td data-label="Result">
                           <span className={`badge ${r.status}`}>{STATUS_TEXT[r.status]}</span>
-                          {d && <span className={`badge decided ${d.kind}`}>{d.kind === "accept" ? "Accepted" : "Rejected"}</span>}
-                          {wrongAuto && <span className="badge wrong" title="Does not match the sample's answer key">Key differs</span>}
+                          {d && <span className={`badge decided ${d.kind}`}>{d.kind === "accept" ? "You accepted" : "You rejected"}</span>}
+                          {wrongAuto && <span className="badge wrong" title="The sample's answer key says otherwise">Answer key differs</span>}
                           {r.llm?.ok && <span className="badge ai" title="The AI step was consulted on this payment">AI</span>}
                           {r.alias && <span className="badge learned" title={`Payer name learned from your review: ${r.alias.customer_name}`}>Learned</span>}
-                          <Meter value={r.confidence} status={r.status} />
                         </td>
-                        <td data-label="Matched to">
+                        <td data-label="Invoice">
                           {fin.length ? (
                             <InvoiceChips allocs={fin} invoices={invoices} total={r.amount} />
                           ) : r.status === "review" && !d && r.suggestions.length ? (
@@ -445,11 +408,11 @@ export default function Results({ data, answers, label, setAliases, newLearned, 
                                 onClick={(e) => { e.stopPropagation(); decide(r.payment_id, { kind: "accept", index: 0 }); }}
                                 title={r.suggestions[0].allocations.map((a) => a.invoice_id).join(", ") || "Hold as advance"}
                               >
-                                Accept top
+                                Accept first
                               </button>
                             </span>
                           ) : (
-                            <span className="muted">Nothing applied</span>
+                            <span className="muted">None</span>
                           )}
                         </td>
                         <td className="why" data-label="Why">{r.reason}</td>
@@ -488,6 +451,20 @@ export default function Results({ data, answers, label, setAliases, newLearned, 
         <InvoicesView ledger={ledger} filter={invFilter} setFilter={setInvFilter}
           onPayment={(id) => { setView("payments"); setFilter("all"); setQuery(id); setOpen(id); }} />
       )}
+
+      <div className="download">
+        <div>
+          <h2>Download</h2>
+          <p className="muted">
+            Matches, including your decisions, for your accounting system. Unpaid invoices, to chase.
+            {reviewLeft > 0 ? ` ${reviewLeft} payment${reviewLeft === 1 ? "" : "s"} still need${reviewLeft === 1 ? "s" : ""} your check and will show as open.` : ""}
+          </p>
+        </div>
+        <div className="export">
+          <button className="primary" onClick={exportMatches}>Matches CSV</button>
+          <button onClick={exportInvoices}>Invoices CSV</button>
+        </div>
+      </div>
     </section>
   );
 }
@@ -518,15 +495,15 @@ function Detail({ r, d, invoices, answer, onDecide }: {
   return (
     <div className="detail-body">
       <div className="bankline">
-        <h3>Bank credit</h3>
+        <h3>The bank line</h3>
         <dl>
           <dt>Payment</dt><dd>{r.payment_id}{r.channel && r.channel !== "OTHER" ? ` · ${r.channel}` : ""}</dd>
           <dt>Date</dt><dd>{r.date}</dd>
           <dt>Amount</dt><dd className="amt">₹{rupees(r.amount)}</dd>
           <dt>Payer read as</dt><dd>{r.payer || "(none)"}{r.payer_confident === false && <span className="muted"> · not sure</span>}</dd>
           {r.refs && r.refs.length > 0 && (<><dt>References</dt><dd>{r.refs.join(", ")}</dd></>)}
-          <dt>Decided by</dt><dd>{r.stage == null ? "no stage fitted" : `stage ${r.stage}, ${STAGE_TEXT[r.stage] ?? ""}`}</dd>
-          <dt>Confidence</dt><dd><Meter value={r.confidence} status={r.status} /></dd>
+          <dt>Found by</dt><dd>{r.stage == null ? "nothing fitted" : STAGE_TEXT[r.stage] ?? `stage ${r.stage}`}</dd>
+          <dt>How sure</dt><dd><Meter value={r.confidence} status={r.status} /></dd>
         </dl>
         <code className="narr-full">{r.narration}</code>
         <p className="reason">{r.reason}</p>
@@ -541,7 +518,7 @@ function Detail({ r, d, invoices, answer, onDecide }: {
 
       <div className="options">
         {r.llm?.ok && <AiDecision llm={r.llm} invoices={invoices} />}
-        <h3>{r.status === "auto" ? "Applied match" : r.suggestions.length ? "Suggestions, best first" : "Suggestions"}</h3>
+        <h3>{r.status === "auto" ? "What was applied" : r.suggestions.length ? "Suggestions, most likely first" : "Suggestions"}</h3>
         {r.suggestions.length > 0 ? (
           <ol className="sugg">
             {r.suggestions.map((s, i) => {
@@ -554,7 +531,7 @@ function Detail({ r, d, invoices, answer, onDecide }: {
                     {r.status !== "auto" && (
                       <button className={chosen ? "primary" : ""} aria-pressed={chosen}
                         onClick={() => onDecide(chosen ? null : { kind: "accept", index: i })}>
-                        {chosen ? "Accepted ✓" : "Accept"}
+                        {chosen ? "Accepted" : "Accept"}
                       </button>
                     )}
                   </div>
@@ -672,7 +649,7 @@ function InvoicesView({ ledger, filter, setFilter, onPayment }: {
                   <td className="num" data-label="Amount">₹{rupees(x.amount)}</td>
                   <td className="num" data-label="Received">{x.applied ? `₹${rupees(x.applied)}` : <span className="muted">none</span>}</td>
                   <td className="num" data-label="Outstanding">{x.amount > x.applied ? `₹${rupees(x.amount - x.applied)}` : <span className="muted">none</span>}</td>
-                  <td data-label="Status"><span className={`badge inv-${st}`}>{STATE_TEXT[st]}</span></td>
+                  <td data-label="Result"><span className={`badge inv-${st}`}>{STATE_TEXT[st]}</span></td>
                   <td data-label="Paid by">
                     {x.payments.length ? x.payments.map((p) => (
                       <button key={p} className="linkish" onClick={() => onPayment(p)} title={`Show payment ${p}`}>{p}</button>

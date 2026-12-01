@@ -124,3 +124,6 @@ export function loadAliases(): LearnedAlias[] {
 export function saveAliases(list: LearnedAlias[]) {
   try { localStorage.setItem(ALIAS_STORE, JSON.stringify(list)); } catch {}
 }
+
+// Plain-language names for the three engine statuses, used everywhere a status is shown.
+export const STATUS_TEXT: Record<Status, string> = { auto: "Matched", review: "Needs your check", unmatched: "No invoice" };

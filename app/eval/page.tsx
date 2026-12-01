@@ -4,10 +4,10 @@
 
 import type { Metadata } from "next";
 import Link from "next/link";
-import ThemeToggle from "../ThemeToggle";
+import SiteHeader from "../SiteHeader";
 
 export const metadata: Metadata = {
-  title: "Evaluation",
+  title: "Accuracy",
   description: "Held-out results for the payment matcher: rules vs the full pipeline, the AI step, learning from corrections, and where it still fails.",
   alternates: { canonical: "/eval" },
 };
@@ -106,27 +106,11 @@ export default function EvalPage() {
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
-      <header className="topbar">
-        <div className="topbar-in">
-          <Link className="brand" href="/">
-            <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
-              <rect x="1" y="3" width="9" height="16" rx="2" fill="none" stroke="currentColor" strokeWidth="1.6" />
-              <rect x="12" y="3" width="9" height="16" rx="2" fill="none" stroke="currentColor" strokeWidth="1.6" />
-              <path d="M4 8h3M4 11h3M15 8h3M15 11h3M8.5 14.5h5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-            </svg>
-            Payment Matcher
-          </Link>
-          <span className="topbar-right">
-            <Link className="toplink" href="/">Run the matcher</Link>
-            <ThemeToggle />
-          </span>
-        </div>
-      </header>
+      <SiteHeader current="eval" />
 
       <main className="wrap eval" id="main" tabIndex={-1}>
         <section className="eval-hero">
-          <p className="eyebrow">Evaluation</p>
-          <h1>How often it is right, and what it does when it is not sure.</h1>
+          <h1>How often is it right, and what does it do when it isn&apos;t sure?</h1>
           <p className="lede">
             Scored on held-out data the matcher was never tuned on: 5 seeds per difficulty tier, about 3,000 payments
             in all. The number that matters most is <b>auto precision</b>, because an auto match is applied without a
@@ -287,8 +271,8 @@ export default function EvalPage() {
           </dl>
         </section>
       </main>
-      <footer className="site-footer wrap">
-        Numbers from the repository&apos;s evaluation scripts. <Link href="/">Back to the matcher</Link>.
+      <footer className="site-footer">
+        <div className="wrap-in">Numbers come from the repository&apos;s evaluation scripts. <Link href="/">Back to the matcher</Link></div>
       </footer>
     </>
   );

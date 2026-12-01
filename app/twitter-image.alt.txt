@@ -1,1 +1,1 @@
-Payment Matcher: match every bank credit to the invoice it pays
+Payment Matcher: which invoice is this payment for?

@@ -3,7 +3,7 @@ import "./globals.css";
 
 const SITE = "https://payment-matcher-six.vercel.app";
 const DESCRIPTION =
-  "Match bank credits to the invoices they pay. Confident matches apply automatically; short pays, part payments and unclear payers go to a review queue with reasons.";
+  "Find out which invoice each bank payment is for. Upload your invoice list and bank statement: it matches the payments it can prove, including TDS short pays and lump sums, and lists the rest for you to check.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     type: "website",
     url: "/",
     siteName: "Payment Matcher",
-    title: "Payment Matcher: match every bank credit to the invoice it pays",
+    title: "Payment Matcher: which invoice is this payment for?",
     description: DESCRIPTION,
     locale: "en_IN",
   },
@@ -33,8 +33,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   colorScheme: "light dark",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4f2ee" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f1112" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f6f3" },
+    { media: "(prefers-color-scheme: dark)", color: "#101112" },
   ],
 };
 

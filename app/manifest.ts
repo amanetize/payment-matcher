@@ -7,11 +7,13 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Match bank credits to the invoices they pay.",
     start_url: "/",
     display: "standalone",
-    background_color: "#f4f2ee",
-    theme_color: "#1f5e4b",
+    background_color: "#f6f6f3",
+    theme_color: "#17604a",
     icons: [
       { src: "/icon.svg", type: "image/svg+xml", sizes: "any" },
-      { src: "/apple-icon.png", type: "image/png", sizes: "180x180" },
+      { src: "/icon-192.png", type: "image/png", sizes: "192x192" },
+      { src: "/icon-512.png", type: "image/png", sizes: "512x512" },
+      { src: "/icon-maskable-512.png", type: "image/png", sizes: "512x512", purpose: "maskable" },
     ],
   };
 }
