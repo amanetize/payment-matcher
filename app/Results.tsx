@@ -3,9 +3,11 @@
 // Results: headline numbers, a payments view (one row per bank credit, with the review queue) and an
 // invoices view (what each invoice has received). Decisions live only in this browser tab; export writes them.
 
+import "./results.css";
 import { Fragment, useMemo, useState } from "react";
+import type { ReactNode } from "react";
 import type { Allocation, AnswerKey, Decision, InvoiceInfo, LearnedAlias, LlmNote, MatchResponse, Result, Status, Suggestion } from "./types";
-import { STATUS_TEXT, aliasKey, downloadCsv, rupees, rupeesShort, sameAllocations, toPaise } from "./types";
+import { STATUS_TEXT, aliasKey, downloadCsv, humanDate, inr, inrWhole, rupees, sameAllocations, toPaise } from "./types";
 
 const KIND_TEXT: Record<string, string> = {
   reference: "Invoice named in narration",
@@ -70,6 +72,34 @@ function customerOf(s: Suggestion | undefined, invoices: InvoiceInfo): { id: str
   if (!s?.customer_id || !s.allocations.length) return null;
   const name = invoices[s.allocations[0].invoice_id]?.customer;
   return name ? { id: s.customer_id, name } : null;
+}
+
+// Bank references are long runs like "NEFT-IYER PHARMA/INV1014". Allow line breaks only after
+// separators so a name is never split mid-word.
+function breakable(text: string): ReactNode[] {
+  return text.split(/([-/_ ])/).map((part, i) => (
+    <Fragment key={i}>{part}{i % 2 === 1 ? <wbr /> : null}</Fragment>
+  ));
+}
+
+// The customer a row points at, for its main line: the applied invoices' customer, a learned payer,
+// or the customer of the most likely suggestion. Null when no customer is known, so the raw payer shows.
+function customerName(r: Result, fin: Allocation[], invoices: InvoiceInfo): string | null {
+  if (fin.length) {
+    const name = invoices[fin[0].invoice_id]?.customer;
+    if (name) return name;
+  }
+  if (r.alias?.customer_name) return r.alias.customer_name;
+  // A suggestion's customer stands in only when the payer name itself points at that customer;
+  // otherwise the row would present a guess (e.g. another customer's invoices that add up) as the payer.
+  const top = r.suggestions[0];
+  if (top?.customer_id && r.payer_confident !== false && r.customer_id === top.customer_id)
+    return customerOf(top, invoices)?.name ?? null;
+  return null;
+}
+
+function invoiceIds(s: Suggestion): string {
+  return s.allocations.map((a) => a.invoice_id).join(" + ");
 }
 
 export default function Results({ data, answers, label, setAliases, newLearned, onRerun }: {
@@ -192,13 +222,16 @@ export default function Results({ data, answers, label, setAliases, newLearned, 
     return list;
   }, [results, filter, decisions, q, sort, invoices]);
 
-  const openReviewShown = shown.filter((r) => r.status === "review" && !decisions[r.payment_id] && r.suggestions.length);
+  // Bulk accept only covers payments where code found exactly one option, never a choice between several.
+  const singleOpenShown = shown.filter((r) => r.status === "review" && !decisions[r.payment_id] && r.suggestions.length === 1);
   const reviewLeft = summary.review - totals.decidedReview;
+  const showResult = filter !== "auto" && filter !== "review" && filter !== "unmatched";
+  const cols = showResult ? 6 : 5;
 
-  function acceptTopForShown() {
+  function acceptSingleForShown() {
     setDecisions((prev) => {
       const next = { ...prev };
-      for (const r of openReviewShown) next[r.payment_id] = { kind: "accept", index: 0 };
+      for (const r of singleOpenShown) next[r.payment_id] = { kind: "accept", index: 0 };
       return next;
     });
   }
@@ -239,14 +272,15 @@ export default function Results({ data, answers, label, setAliases, newLearned, 
 
   return (
     <section className="results" aria-labelledby="results-title">
-      <ol className="stepper" aria-label="Progress">
-        <li className="done"><span className="st-l">Choose data</span></li>
-        <li className="done"><span className="st-l">Match</span></li>
-        <li className={step === 3 ? "now" : "done"} aria-current={step === 3 ? "step" : undefined}>
-          <span className="st-l">Check</span> {reviewLeft > 0 ? <span className="step-n">{reviewLeft} left</span> : null}
-        </li>
-        <li className={step === 4 ? "now" : ""} aria-current={step === 4 ? "step" : undefined}><span className="st-l">Download</span></li>
-      </ol>
+      <nav className="stepline" aria-label="Progress">
+        <span className="stepline-bar" aria-hidden="true">
+          {[1, 2, 3, 4].map((n) => <i key={n} className={n < step ? "done" : n === step ? "now" : ""} />)}
+        </span>
+        <span>
+          Step {step} of 4 · <b>{step === 3 ? "Check" : "Download"}</b>
+          {reviewLeft > 0 && <> · <span className="step-n">{reviewLeft} left</span></>}
+        </span>
+      </nav>
 
       <div className="results-head">
         <h1 id="results-title" tabIndex={-1}>
@@ -255,7 +289,7 @@ export default function Results({ data, answers, label, setAliases, newLearned, 
         </h1>
         <p className="muted">
           {summary.unmatched} had no invoice to match. {ledger.counts.paid} of {ledger.counts.all} invoices are now paid in full,{" "}
-          {rupeesShort(ledger.outstanding)} is still due. Took {data.seconds}s.
+          {inrWhole(ledger.outstanding)} is still due. Took {data.seconds}s.
           {keyCheck && <> Against the sample&apos;s answer key, <b>{keyCheck.right} of {keyCheck.total}</b> automatic matches are correct.</>}
         </p>
       </div>
@@ -333,15 +367,6 @@ export default function Results({ data, answers, label, setAliases, newLearned, 
           </div>
           {FILTER_HELP[filter] && <p className="filter-help">{FILTER_HELP[filter]}</p>}
 
-          {openReviewShown.length > 0 && (filter === "review" || filter === "all") && (
-            <div className="bulk">
-              <span>
-                Checked a few and the first suggestions look right? Accept the first suggestion for all{" "}
-                {openReviewShown.length} open payment{openReviewShown.length > 1 ? "s" : ""} in this list. You can undo each one.
-              </span>
-              <button onClick={acceptTopForShown}>Accept {openReviewShown.length} first suggestions</button>
-            </div>
-          )}
           {counts.decided > 0 && (
             <div className="bulk subtle">
               <span>You have decided {counts.decided} payment{counts.decided > 1 ? "s" : ""}. Decisions are kept in this tab only until you download.</span>
@@ -350,14 +375,14 @@ export default function Results({ data, answers, label, setAliases, newLearned, 
           )}
 
           <div className="table-wrap">
-            <table>
+            <table className="pay-table">
               <caption className="sr-only">Bank payments. Use the button at the start of a row to show its details and suggestions.</caption>
               <thead>
                 <tr>
                   <th scope="col">Date</th>
                   <th scope="col">Payment</th>
                   <th scope="col" className="num">Amount</th>
-                  <th scope="col">Result</th>
+                  {showResult && <th scope="col">Result</th>}
                   <th scope="col">Invoice</th>
                   <th scope="col">Why</th>
                 </tr>
@@ -370,10 +395,21 @@ export default function Results({ data, answers, label, setAliases, newLearned, 
                   const wrongAuto = key && r.status === "auto" && !sameAllocations(r.allocations, key.allocations);
                   const fin = finalAllocations(r, d);
                   const toggle = () => setOpen(isOpen ? null : r.payment_id);
+                  const cust = customerName(r, fin, invoices);
+                  const top = r.suggestions[0];
+                  const flags = (
+                    <>
+                      {d && <span className={`badge decided ${d.kind}`}>{d.kind === "accept" ? "You accepted" : "You rejected"}</span>}
+                      {wrongAuto && <span className="badge wrong" title="The sample's answer key says otherwise">Answer key differs</span>}
+                      {r.llm?.ok && <span className="badge ai" title="The AI step was consulted on this payment">AI</span>}
+                      {r.alias && <span className="badge learned" title={`Payer name learned from your review: ${r.alias.customer_name}`}>Learned</span>}
+                    </>
+                  );
+                  const hasFlags = Boolean(d || wrongAuto || r.llm?.ok || r.alias);
                   return (
                     <Fragment key={r.payment_id}>
                       <tr className={`row ${r.status} ${isOpen ? "open" : ""}`} onClick={toggle}>
-                        <td className="nowrap" data-label="Date">
+                        <td className="nowrap pc-date">
                           <button
                             className="rowtoggle"
                             aria-expanded={isOpen}
@@ -383,43 +419,44 @@ export default function Results({ data, answers, label, setAliases, newLearned, 
                           >
                             <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
                           </button>
-                          {r.date}
+                          <time dateTime={r.date}>{humanDate(r.date)}</time>
                         </td>
-                        <td className="narr" data-label="Payment">
-                          <span className="payer">{r.payer || "Unknown payer"}</span>
-                          <code>{r.narration}</code>
+                        <td className="narr">
+                          <span className="payer" title={cust && r.payer ? `Bank payer: ${r.payer}` : undefined}>{cust ?? (r.payer || "Unknown payer")}</span>
+                          <code>{breakable(r.narration)}</code>
                         </td>
-                        <td className="num amt" data-label="Amount">₹{rupees(r.amount)}</td>
-                        <td data-label="Result">
-                          <span className={`badge ${r.status}`}>{STATUS_TEXT[r.status]}</span>
-                          {d && <span className={`badge decided ${d.kind}`}>{d.kind === "accept" ? "You accepted" : "You rejected"}</span>}
-                          {wrongAuto && <span className="badge wrong" title="The sample's answer key says otherwise">Answer key differs</span>}
-                          {r.llm?.ok && <span className="badge ai" title="The AI step was consulted on this payment">AI</span>}
-                          {r.alias && <span className="badge learned" title={`Payer name learned from your review: ${r.alias.customer_name}`}>Learned</span>}
-                        </td>
-                        <td data-label="Invoice">
+                        <td className="num amt pc-amt">{inr(r.amount)}</td>
+                        {showResult && (
+                          <td className="pc-res">
+                            <span className={`badge ${r.status}`}>{STATUS_TEXT[r.status]}</span>
+                            {flags}
+                          </td>
+                        )}
+                        <td className="pc-inv">
                           {fin.length ? (
-                            <InvoiceChips allocs={fin} invoices={invoices} total={r.amount} />
-                          ) : r.status === "review" && !d && r.suggestions.length ? (
+                            <InvoiceChips allocs={fin} invoices={invoices} total={r.amount} showCustomer={!cust} />
+                          ) : r.status === "review" && !d && top ? (
                             <span className="pending">
-                              <span className="muted">{r.suggestions.length} suggestion{r.suggestions.length > 1 ? "s" : ""}</span>
+                              <span className="sugg-ids">{invoiceIds(top) || "Advance, no invoice"}</span>
+                              {r.suggestions.length > 1 && <span className="muted small more-n">+{r.suggestions.length - 1} more</span>}
                               <button
-                                className="mini"
+                                className="quiet-accept"
                                 onClick={(e) => { e.stopPropagation(); decide(r.payment_id, { kind: "accept", index: 0 }); }}
-                                title={r.suggestions[0].allocations.map((a) => a.invoice_id).join(", ") || "Hold as advance"}
+                                aria-label={`Accept ${invoiceIds(top) || "advance"} for payment ${r.payment_id}`}
                               >
-                                Accept first
+                                Accept
                               </button>
                             </span>
                           ) : (
                             <span className="muted">None</span>
                           )}
+                          {!showResult && hasFlags && <span className="row-flags">{flags}</span>}
                         </td>
-                        <td className="why" data-label="Why">{r.reason}</td>
+                        <td className="why pc-why">{r.reason}</td>
                       </tr>
                       {isOpen && (
                         <tr className="detail" id={`detail-${r.payment_id}`}>
-                          <td colSpan={6}>
+                          <td colSpan={cols}>
                             <Detail r={r} d={d} invoices={invoices} answer={key} onDecide={(x) => decide(r.payment_id, x)} />
                           </td>
                         </tr>
@@ -446,6 +483,17 @@ export default function Results({ data, answers, label, setAliases, newLearned, 
               <button onClick={() => setLimit(shown.length)}>Show all</button>
             </div>
           )}
+          {singleOpenShown.length > 0 && (filter === "review" || filter === "all") && (
+            <div className="bulk-foot">
+              <span>
+                {singleOpenShown.length === 1 ? "One payment in this list has" : `${singleOpenShown.length} payments in this list have`} only
+                one possible invoice match. Payments with several options stay for you to choose. You can undo each one.
+              </span>
+              <button className="mini" onClick={acceptSingleForShown}>
+                Accept the {singleOpenShown.length} payment{singleOpenShown.length === 1 ? " that has" : "s that have"} only one suggestion
+              </button>
+            </div>
+          )}
         </>
       ) : (
         <InvoicesView ledger={ledger} filter={invFilter} setFilter={setInvFilter}
@@ -469,16 +517,18 @@ export default function Results({ data, answers, label, setAliases, newLearned, 
   );
 }
 
-function InvoiceChips({ allocs, invoices, total }: { allocs: Allocation[]; invoices: InvoiceInfo; total: number }) {
+function InvoiceChips({ allocs, invoices, total, showCustomer = true }: {
+  allocs: Allocation[]; invoices: InvoiceInfo; total: number; showCustomer?: boolean;
+}) {
   const customer = invoices[allocs[0].invoice_id]?.customer;
   const applied = sum(allocs);
   return (
     <span className="chips">
-      {customer && <span className="cust">{customer}</span>}
+      {showCustomer && customer && <span className="cust">{customer}</span>}
       <span>
         {allocs.map((a) => <span key={a.invoice_id} className="chip">{a.invoice_id}</span>)}
       </span>
-      {applied !== total && <span className="muted small">₹{rupees(applied)} applied, ₹{rupees(total - applied)} left over</span>}
+      {applied !== total && <span className="muted small">{inr(applied)} applied, {inr(total - applied)} left over</span>}
     </span>
   );
 }
@@ -498,14 +548,14 @@ function Detail({ r, d, invoices, answer, onDecide }: {
         <h3>The bank line</h3>
         <dl>
           <dt>Payment</dt><dd>{r.payment_id}{r.channel && r.channel !== "OTHER" ? ` · ${r.channel}` : ""}</dd>
-          <dt>Date</dt><dd>{r.date}</dd>
-          <dt>Amount</dt><dd className="amt">₹{rupees(r.amount)}</dd>
+          <dt>Date</dt><dd>{humanDate(r.date)}</dd>
+          <dt>Amount</dt><dd className="amt">{inr(r.amount)}</dd>
           <dt>Payer read as</dt><dd>{r.payer || "(none)"}{r.payer_confident === false && <span className="muted"> · not sure</span>}</dd>
           {r.refs && r.refs.length > 0 && (<><dt>References</dt><dd>{r.refs.join(", ")}</dd></>)}
           <dt>Found by</dt><dd>{r.stage == null ? "nothing fitted" : STAGE_TEXT[r.stage] ?? `stage ${r.stage}`}</dd>
           <dt>How sure</dt><dd><Meter value={r.confidence} status={r.status} /></dd>
         </dl>
-        <code className="narr-full">{r.narration}</code>
+        <code className="narr-full">{breakable(r.narration)}</code>
         <p className="reason">{r.reason}</p>
         {llmNote && <p className="muted small">{llmNote}</p>}
         {r.alias && (
@@ -547,10 +597,10 @@ function Detail({ r, d, invoices, answer, onDecide }: {
                             <tr key={a.invoice_id}>
                               <td>{a.invoice_id}</td>
                               <td>{inv?.customer ?? ""}</td>
-                              <td className="nowrap">{inv?.date ?? ""}</td>
-                              <td className="num">₹{rupees(full)}</td>
-                              <td className="num">₹{rupees(a.amount)}</td>
-                              <td className={`num ${gap ? "gap" : "muted"}`}>{gap ? `₹${rupees(gap)}` : "none"}</td>
+                              <td className="nowrap">{inv ? humanDate(inv.date) : ""}</td>
+                              <td className="num">{inr(full)}</td>
+                              <td className="num">{inr(a.amount)}</td>
+                              <td className={`num ${gap ? "gap" : "muted"}`}>{gap ? inr(gap) : "none"}</td>
                             </tr>
                           );
                         })}
@@ -560,7 +610,7 @@ function Detail({ r, d, invoices, answer, onDecide }: {
                     <p className="muted small">No invoice. Hold the money as an advance on account.</p>
                   )}
                   {applied !== r.amount && s.allocations.length > 0 && (
-                    <p className="muted small">₹{rupees(r.amount - applied)} of the payment is not applied by this option.</p>
+                    <p className="muted small">{inr(r.amount - applied)} of the payment is not applied by this option.</p>
                   )}
                 </li>
               );
@@ -588,7 +638,7 @@ function Detail({ r, d, invoices, answer, onDecide }: {
           <p className="answer">
             <b>Answer key</b> ({answer.scenario.replace(/_/g, " ")}, expected {answer.expected_status}):{" "}
             {answer.allocations.length
-              ? answer.allocations.map((a) => `${a.invoice_id} ₹${rupees(a.amount)}`).join(", ")
+              ? answer.allocations.map((a) => `${a.invoice_id} ${inr(a.amount)}`).join(", ")
               : "no invoice"}
             {answer.note && `. ${answer.note}`}
           </p>
@@ -645,10 +695,10 @@ function InvoicesView({ ledger, filter, setFilter, onPayment }: {
                 <tr key={x.id} className="inv-row">
                   <td data-label="Invoice"><b>{x.id}</b></td>
                   <td data-label="Customer">{x.customer}</td>
-                  <td className="nowrap" data-label="Dated">{x.date}</td>
-                  <td className="num" data-label="Amount">₹{rupees(x.amount)}</td>
-                  <td className="num" data-label="Received">{x.applied ? `₹${rupees(x.applied)}` : <span className="muted">none</span>}</td>
-                  <td className="num" data-label="Outstanding">{x.amount > x.applied ? `₹${rupees(x.amount - x.applied)}` : <span className="muted">none</span>}</td>
+                  <td className="nowrap" data-label="Dated">{humanDate(x.date)}</td>
+                  <td className="num" data-label="Amount">{inr(x.amount)}</td>
+                  <td className="num" data-label="Received">{x.applied ? inr(x.applied) : <span className="muted">none</span>}</td>
+                  <td className="num" data-label="Outstanding">{x.amount > x.applied ? inr(x.amount - x.applied) : <span className="muted">none</span>}</td>
                   <td data-label="Result"><span className={`badge inv-${st}`}>{STATE_TEXT[st]}</span></td>
                   <td data-label="Paid by">
                     {x.payments.length ? x.payments.map((p) => (

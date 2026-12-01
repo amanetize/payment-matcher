@@ -7,6 +7,7 @@ from itertools import combinations
 
 from . import config
 from .candidates import Invoice
+from .normalize import inr
 
 
 @dataclass
@@ -35,7 +36,7 @@ def deduction_hypotheses(amount: int, pool: list[Invoice]) -> list[Hypothesis]:
                 allocs = [(i.invoice_id, i.balance) for i in combo]
                 allocs[-1] = (allocs[-1][0], allocs[-1][1] - gap)
                 out.append(Hypothesis("bank_charges", allocs,
-                                      f"short by {gap / 100:.2f}, likely bank charges or rounding",
+                                      f"short by {inr(gap)}, probably bank charges or rounding",
                                       closeness=gap / max(total, 1), invoices=list(combo)))
                 continue
             for rate in config.DEDUCTION_RATES:
@@ -45,7 +46,7 @@ def deduction_hypotheses(amount: int, pool: list[Invoice]) -> list[Hypothesis]:
                 if abs(diff) <= config.ROUNDING_TOLERANCE_PAISE * k:
                     allocs[-1] = (allocs[-1][0], allocs[-1][1] + diff)
                     out.append(Hypothesis("deduction", allocs,
-                                          f"matches total minus {rate * 100:g}% deduction (rate unconfirmed)",
+                                          f"the invoice total less a {rate * 100:g}% deduction, but that rate isn't confirmed",
                                           closeness=abs(diff) / max(total, 1) + 0.001 * k, invoices=list(combo)))
     out.sort(key=lambda h: h.closeness)
     return out
@@ -56,7 +57,7 @@ def partial_hypotheses(amount: int, pool: list[Invoice]) -> list[Hypothesis]:
     for i in pool:
         if i.balance > amount:
             out.append(Hypothesis("partial", [(i.invoice_id, amount)],
-                                  f"part payment, {(i.balance - amount) / 100:.2f} would remain on {i.invoice_id}",
+                                  f"part payment, {inr(i.balance - amount)} would still be due on {i.invoice_id}",
                                   closeness=1.0, invoices=[i]))
     # Most recent invoice first. Older open invoices are more often already settled by a payment
     # still waiting in the review queue. Chosen on dev seeds; see docs/decision-log.md.
@@ -73,12 +74,12 @@ def overpayment_hypotheses(amount: int, pool: list[Invoice]) -> list[Hypothesis]
             extra = amount - total
             if extra > 0 and extra % 100_000 == 0:  # round thousands left over
                 out.append(Hypothesis("overpayment", [(i.invoice_id, i.balance) for i in combo],
-                                      f"covers {', '.join(i.invoice_id for i in combo)} with {extra / 100:.2f} extra",
+                                      f"pays {', '.join(i.invoice_id for i in combo)} with {inr(extra)} extra",
                                       closeness=extra / amount + 0.01 * k, invoices=list(combo)))
     out.sort(key=lambda h: h.closeness)
     total_open = sum(i.balance for i in pool)
     if amount > total_open or amount % 1_000_000 == 0:
-        out.append(Hypothesis("advance", [], "possible advance payment, no invoice fits", closeness=2.0))
+        out.append(Hypothesis("advance", [], "possibly an advance, no invoice fits", closeness=2.0))
     return out
 
 

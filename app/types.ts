@@ -20,6 +20,7 @@ export type Result = {
   channel?: string;
   refs?: string[];
   payer_confident?: boolean;
+  customer_id?: string | null; // the customer the payer name points at, when the name score clears the bar
   status: Status;
   stage: number | null;
   confidence: number;
@@ -127,3 +128,23 @@ export function saveAliases(list: LearnedAlias[]) {
 
 // Plain-language names for the three engine statuses, used everywhere a status is shown.
 export const STATUS_TEXT: Record<Status, string> = { auto: "Matched", review: "Needs your check", unmatched: "No invoice" };
+
+// The one money formatter for UI text: ₹ with Indian digit grouping, e.g. ₹1,24,500.00.
+export function inr(paise: number): string {
+  return `₹${rupees(paise)}`;
+}
+
+// Whole rupees for amounts inside sentences, e.g. "₹67,74,766 is still due". Tables keep paise.
+export function inrWhole(paise: number): string {
+  return `₹${Math.round(paise / 100).toLocaleString("en-IN")}`;
+}
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+// "2026-06-05" -> "05 Jun 2026" for display. Exports and search keep the ISO text.
+export function humanDate(iso: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso ?? "");
+  if (!m) return iso;
+  const month = MONTHS[Number(m[2]) - 1];
+  return month ? `${m[3]} ${month} ${m[1]}` : iso;
+}

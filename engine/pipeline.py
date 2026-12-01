@@ -14,7 +14,7 @@ from . import config
 from .candidates import (Customer, Invoice, exact_amount_candidates, invoices_by_ref, open_invoices,
                          payer_confident, rank_customers, solution_rank_key, subset_solutions)
 from .hypotheses import all_hypotheses
-from .normalize import paise_to_str, parse_narration, to_date, to_paise
+from .normalize import inr, paise_to_str, parse_narration, to_date, to_paise
 
 AUTO, REVIEW, UNMATCHED = "auto", "review", "unmatched"
 MAX_SUGGESTIONS = 3
@@ -30,7 +30,7 @@ def _suggestion(kind: str, allocs: list[tuple[str, int]], reason: str, customer:
 
 
 def _fmt(p: int) -> str:
-    return f"{p / 100:,.2f}"
+    return inr(p)
 
 
 def load_invoices(rows: list[dict]) -> tuple[list[Invoice], list[Customer]]:
@@ -78,7 +78,7 @@ def match_payment(pay: dict, invoices: list[Invoice], customers: list[Customer],
 
     def finish(status, stage, suggestions, reason, confidence):
         if learned is not None and stage != 0:
-            reason = f"Learned from your review: '{narr.payer}' pays for {learned.name}. {reason}"
+            reason = f"You confirmed earlier that {narr.payer} is {learned.name}. {reason}"
             confidence = min(confidence, 0.9)  # a learned name is a person's word, not a name match
         res.update(status=status, stage=stage, reason=reason, confidence=round(confidence, 3),
                    suggestions=suggestions[:MAX_SUGGESTIONS])
@@ -86,7 +86,7 @@ def match_payment(pay: dict, invoices: list[Invoice], customers: list[Customer],
         return res
 
     if narr.non_invoice:
-        return finish(UNMATCHED, 0, [], "Looks like a non-invoice credit (interest, refund, cash or reversal).", 0.9)
+        return finish(UNMATCHED, 0, [], "Looks like interest, a refund, cash or a reversal, not an invoice payment.", 0.9)
 
     all_open = open_invoices(invoices, on)
 
@@ -96,7 +96,7 @@ def match_payment(pay: dict, invoices: list[Invoice], customers: list[Customer],
         if ref_invs and sum(i.balance for i in ref_invs) == amount:
             ids = ", ".join(i.invoice_id for i in ref_invs)
             return finish(AUTO, 1, [_suggestion("reference", _allocs(ref_invs), "", ref_invs[0].customer_id)],
-                          f"Narration names {ids} and the amount matches exactly.", 0.99)
+                          f"The bank reference names {ids} and the amount is exact.", 0.99)
 
     # Stage 1b: exact amount, payer name similar, exactly one candidate.
     exact = [i for i in exact_amount_candidates(amount, all_open)
@@ -104,7 +104,7 @@ def match_payment(pay: dict, invoices: list[Invoice], customers: list[Customer],
     if len(exact) == 1:
         inv = exact[0]
         return finish(AUTO, 1, [_suggestion("exact_amount", _allocs([inv]), "", inv.customer_id)],
-                      f"Only open invoice of {_fmt(amount)} for {inv.customer_name}, and the payer name matches.",
+                      f"The only open {_fmt(amount)} invoice for {inv.customer_name}, and the payer name matches.",
                       min(0.95, top_score))
     if mode == "b0":
         return finish(UNMATCHED, None, [], "No unique exact match (rules-only baseline).", 0.0)
@@ -112,7 +112,7 @@ def match_payment(pay: dict, invoices: list[Invoice], customers: list[Customer],
         sugg = [_suggestion("exact_amount", _allocs([i]), f"{i.invoice_id} dated {i.invoice_date}", i.customer_id)
                 for i in exact]
         res["needs_llm"].append("tie_break")
-        return finish(REVIEW, 1, sugg, f"{len(exact)} open invoices have exactly this amount. Pick one.", 0.4)
+        return finish(REVIEW, 1, sugg, f"{len(exact)} open invoices are for exactly this amount. Pick one.", 0.4)
 
     # Stage 1a fallthrough: a reference that does not add up goes straight to hypotheses on those invoices.
     if narr.refs:
@@ -122,8 +122,8 @@ def match_payment(pay: dict, invoices: list[Invoice], customers: list[Customer],
             if hyps:
                 h = hyps[0]
                 sugg = [_suggestion(x.kind, x.allocations, x.detail, ref_invs[0].customer_id) for x in hyps]
-                return finish(REVIEW, 3, sugg, f"Narration names {', '.join(i.invoice_id for i in ref_invs)} "
-                              f"but the amount differs: {h.detail}.", 0.6)
+                return finish(REVIEW, 3, sugg, f"The bank reference names {', '.join(i.invoice_id for i in ref_invs)} "
+                              f"but the amount is different. Most likely {h.detail}.", 0.6)
 
     # Stage 2: lump-sum solver over the most likely customers.
     candidates = [(s, c) for s, c in ranked if s >= config.PAYER_MIN_SCORE][: config.PAYER_MAX_CUSTOMERS]
@@ -143,15 +143,15 @@ def match_payment(pay: dict, invoices: list[Invoice], customers: list[Customer],
         s, c, sol, _ = found[0]
         ids = ", ".join(i.invoice_id for i in sol)
         if len(found) == 1 and confident and c.customer_id == top_cust.customer_id:
-            return finish(AUTO, 2, sugg, f"{c.name}'s open invoices {ids} add up exactly to {_fmt(amount)}, "
+            return finish(AUTO, 2, sugg, f"{c.name}'s open invoices {ids} add up to exactly {_fmt(amount)}, "
                           "and no other combination does.", min(0.9, s))
         if not confident:
             res["needs_llm"].append("payer_resolution")
-            why = f"Payer '{narr.payer}' does not clearly match one customer."
+            why = f"The payer name {narr.payer} could be more than one customer."
         else:
             res["needs_llm"].append("tie_break")
-            why = f"{len(found)} invoice combinations add up to {_fmt(amount)}."
-        return finish(REVIEW, 2, sugg, f"{why} Best guess: {c.name}, {ids}.", 0.5 / len(found))
+            why = f"{len(found)} different sets of invoices add up to {_fmt(amount)}."
+        return finish(REVIEW, 2, sugg, f"{why} Most likely {c.name}, {ids}.", 0.5 / len(found))
 
     # Stage 3: hypotheses for the resolved customer(s).
     hyps = []
@@ -169,7 +169,7 @@ def match_payment(pay: dict, invoices: list[Invoice], customers: list[Customer],
         s, c, h = hyps[0]
         if not confident:
             res["needs_llm"].append("payer_resolution")
-        return finish(REVIEW, 3, sugg, f"No exact fit. Best hypothesis for {c.name}: {h.detail}.", 0.3)
+        return finish(REVIEW, 3, sugg, f"No invoice matches exactly. Most likely {c.name}, {h.detail}.", 0.3)
 
     # Unresolved payer: search every customer for an exact fit, route to review.
     if not candidates or not confident:
@@ -184,8 +184,9 @@ def match_payment(pay: dict, invoices: list[Invoice], customers: list[Customer],
             sugg = [_suggestion("unresolved_payer", _allocs(sol), f"{c.name}: {', '.join(i.invoice_id for i in sol)}",
                                 c.customer_id) for c, sol, _ in found]
             res["needs_llm"].append("payer_resolution")
-            return finish(REVIEW, 2, sugg, f"Payer '{narr.payer}' matches no customer, but {len(found)} invoice "
-                          f"set(s) of other customers add up to {_fmt(amount)}.", 0.2)
+            return finish(REVIEW, 2, sugg, f"The payer name {narr.payer} matches no customer. "
+                          + (f"One set of another customer's invoices adds up to {_fmt(amount)}." if len(found) == 1
+                             else f"{len(found)} sets of other customers' invoices add up to {_fmt(amount)}."), 0.2)
 
     return finish(UNMATCHED, None, [], "No customer and invoice combination fits this amount.", 0.0)
 

@@ -1,0 +1,7 @@
+/* Evaluation page intro: plain sentences instead of stat tiles, so the first table follows directly. */
+.eval-intro p { margin: 0 0 12px; font-size: 16px; line-height: 1.6; max-width: 68ch; }
+.eval-intro .eval-caveat { margin-bottom: 0; font-size: 14px; color: var(--muted); }
+.eval-intro .eval-caveat b { color: var(--text); }
+@media (max-width: 640px) {
+  .eval-intro p { font-size: 15px; }
+}

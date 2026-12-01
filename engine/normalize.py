@@ -135,3 +135,21 @@ def name_score(payer: str, customer: str) -> float:
         # same core name ('patel traders' vs 'patel enterprises'): close but not identical
         s_core = 0.88
     return round(max(s_core, s_full, s_abbr), 4)
+
+
+def inr(paise: int) -> str:
+    """Rupees for reasons shown to people: Indian digit grouping, paise only when not whole. 5450000 -> '₹54,500'."""
+    neg, paise = paise < 0, abs(int(paise))
+    rupees, ps = divmod(paise, 100)
+    d = str(rupees)
+    if len(d) > 3:
+        head = d[:-3]
+        groups = []
+        while len(head) > 2:
+            groups.insert(0, head[-2:])
+            head = head[:-2]
+        if head:
+            groups.insert(0, head)
+        d = ",".join(groups) + "," + d[-3:]
+    out = f"₹{d}" + (f".{ps:02d}" if ps else "")
+    return f"-{out}" if neg else out

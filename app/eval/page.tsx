@@ -5,6 +5,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SiteHeader from "../SiteHeader";
+import "./eval.css";
 
 export const metadata: Metadata = {
   title: "Accuracy",
@@ -109,24 +110,23 @@ export default function EvalPage() {
       <SiteHeader current="eval" />
 
       <main className="wrap eval" id="main" tabIndex={-1}>
-        <section className="eval-hero">
-          <h1>How often is it right, and what does it do when it isn&apos;t sure?</h1>
-          <p className="lede">
-            Scored on held-out data the matcher was never tuned on: 5 seeds per difficulty tier, about 3,000 payments
-            in all. The number that matters most is <b>auto precision</b>, because an auto match is applied without a
-            person looking. Everything uncertain should land in review with the right answer in the top 3.
+        <section className="eval-hero eval-intro">
+          <h1>Accuracy on held-out data</h1>
+          <p>
+            Scored on data the matcher was never tuned on: 5 seeds per difficulty tier, about 3,000 payments in all.
+            The number that matters most is <b>auto precision</b>, because an auto match is applied without a person
+            looking. Everything uncertain should land in review with the right answer in the top 3.
           </p>
-          <p className="hint">
-            Synthetic data designed by the author, small N. Real bank data will behave differently. Run on
+          <p>
+            On the Hard tier, 98.4% of automatic matches are correct (97.8% without the AI step), and 60.3% of payments
+            are matched automatically, against 53.6% for code alone and 39.8% for spreadsheet-style rules. On Typical,
+            98.9% end up with the right invoice, against 69.8% for rules. The AI step is called for 14.8% of payments,
+            about 550 tokens each, p95 latency 0.68s.
+          </p>
+          <p className="eval-caveat">
+            <b>Caveat:</b> synthetic data designed by the author, small N. Real bank data will behave differently. Run on
             30 November 2026.
           </p>
-        </section>
-
-        <section className="eval-kpis" aria-label="Headline numbers, Hard tier, held-out seeds">
-          <div className="kpi neutral"><span className="kpi-label">Auto precision, Hard</span><b>98.4%</b><span className="kpi-sub">with the AI step · 97.8% code only</span></div>
-          <div className="kpi neutral"><span className="kpi-label">Auto coverage, Hard</span><b>60.3%</b><span className="kpi-sub">with the AI step · 53.6% code only · 39.8% rules</span></div>
-          <div className="kpi neutral"><span className="kpi-label">Exact match, Typical</span><b>98.9%</b><span className="kpi-sub">rules-only baseline: 69.8%</span></div>
-          <div className="kpi neutral"><span className="kpi-label">AI step cost</span><b>14.8%</b><span className="kpi-sub">of payments need a call · ~550 tokens each · p95 0.68s</span></div>
         </section>
 
         <section className="card" aria-labelledby="t-rules">

@@ -1,0 +1,67 @@
+/* Results screen. Loaded by Results.tsx after globals.css; selectors are scoped under .results so they win. */
+
+/* Progress: one line instead of a four-step stepper. */
+.results .stepline { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; font-size: 13px; color: var(--muted); }
+.results .stepline b { color: var(--text); font-weight: 600; }
+.results .stepline-bar { display: inline-flex; gap: 3px; flex: none; }
+.results .stepline-bar i { display: block; width: 14px; height: 4px; border-radius: 2px; background: var(--line); }
+.results .stepline-bar i.done { background: var(--auto-bar); }
+.results .stepline-bar i.now { background: var(--text); }
+
+/* Bank references: break only at separators (see breakable() in Results.tsx), never mid-word. */
+.results .narr code, .results .narr-full { word-break: normal; overflow-wrap: anywhere; }
+
+/* Invoice cell: top suggestion's invoices, a count of the rest, and a quiet accept. */
+.results .sugg-ids { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.results .pending { gap: 6px; }
+.results .more-n { font-size: 12px; white-space: nowrap; }
+.results button.quiet-accept { border: 0; background: none; padding: 0 4px; min-height: 24px; font-size: 13px; font-weight: 600; color: var(--accent); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent); text-underline-offset: 3px; }
+.results button.quiet-accept:hover:not(:disabled) { text-decoration-color: currentColor; }
+.results .row-flags { display: block; margin-top: 4px; }
+.results .row-flags:empty { display: none; }
+
+/* Bulk accept for single-option payments, at the end of the list. Quiet on purpose. */
+.results .bulk-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; margin-top: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.results .bulk-foot span { max-width: 70ch; }
+.results .bulk-foot button { flex: none; }
+
+/* ---- Phones: compact payment cards, four lines each, no per-field labels. ----------------------- */
+@media (max-width: 640px) {
+  .results .table-wrap > table.pay-table > tbody > tr.row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "pay pay amt"
+      "date ref ref"
+      "res res res"
+      "inv inv inv"
+      "why why why";
+    align-items: center;
+    gap: 2px 6px;
+    padding: 10px 12px;
+  }
+  .results .table-wrap > table.pay-table > tbody > tr.row > td { padding: 0; width: auto; border: 0; min-width: 0; max-width: none; }
+  .results .table-wrap > table.pay-table > tbody > tr.row > td::before { content: none; display: none; }
+  .results .table-wrap > table.pay-table > tbody > tr.row > td.narr { display: contents; }
+
+  .results .pay-table tr.row .payer { grid-area: pay; min-width: 0; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .results .table-wrap > table.pay-table > tbody > tr.row > td.pc-amt { grid-area: amt; font-size: 14px; }
+  .results .table-wrap > table.pay-table > tbody > tr.row > td.pc-date { grid-area: date; display: flex; align-items: center; font-size: 12px; color: var(--muted); }
+  .results .pay-table tr.row .rowtoggle { margin: 0 2px 0 -6px; }
+  .results .pay-table tr.row .narr code { grid-area: ref; min-width: 0; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .results .pay-table tr.row .narr code::before { content: "· "; }
+  .results .pay-table tr.row .narr code wbr { display: none; }
+  .results .table-wrap > table.pay-table > tbody > tr.row > td.pc-res { grid-area: res; }
+  .results .table-wrap > table.pay-table > tbody > tr.row > td.pc-res .badge { margin-bottom: 0; }
+  .results .table-wrap > table.pay-table > tbody > tr.row > td.pc-inv { grid-area: inv; display: flex; align-items: center; gap: 4px 8px; flex-wrap: wrap; margin-top: 2px; }
+  .results .pay-table tr.row .pc-inv .chips { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+  .results .pay-table tr.row .pc-inv .chip { margin-bottom: 0; }
+  .results .pay-table tr.row .row-flags { display: inline; margin: 0; }
+  .results .pay-table tr.row .row-flags .badge { margin-bottom: 0; }
+  .results .pay-table tr.row button.quiet-accept { min-height: 32px; padding: 0 8px; }
+  .results .table-wrap > table.pay-table > tbody > tr.row > td.pc-why {
+    grid-area: why; font-size: 12.5px; line-height: 1.4; color: var(--muted);
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+  }
+  .results .bulk-foot button { width: 100%; white-space: normal; text-align: center; }
+}

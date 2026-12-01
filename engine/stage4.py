@@ -90,11 +90,11 @@ def refine(res: dict, invoices: list[Invoice], customers: list[Customer], client
                     out.update(status="auto", stage=4, allocations=allocs, confidence=0.8,
                                suggestions=[{"kind": "llm_payer", "customer_id": cid, "allocations": allocs,
                                              "reason": reason}] + out["suggestions"][:2],
-                               reason=f"Payer resolved to {cust_by_id[cid].name} by the model ({reason}). "
-                                      f"Code found exactly one invoice set for that customer adding up to the payment.")
+                               reason=f"The AI step read the payer as {cust_by_id[cid].name} ({reason}). "
+                                      f"Only one set of that customer's invoices adds up to the payment.")
                     return out
                 if reason:
-                    out["reason"] = f"{res['reason']} Model: {reason}"
+                    out["reason"] = f"{res['reason']} AI step: {reason}"
             return out
 
         if "tie_break" in res["needs_llm"] and len(res["suggestions"]) > 1:
@@ -115,7 +115,7 @@ def refine(res: dict, invoices: list[Invoice], customers: list[Customer], client
             out["llm"].update(ok=True, job="tie_break", ranking=order, distinguishable=dist, reason=reason,
                               verdict="reranked" if dist and order[0] != 0 else "kept" if dist else "unsure")
             if reason:
-                out["reason"] = f"{res['reason']} Model: {reason}"
+                out["reason"] = f"{res['reason']} AI step: {reason}"
             return out  # tie-breaks never auto-confirm
     except LLMUnavailable as e:
         out["llm"].update(ok=False, error=str(e)[:200])
