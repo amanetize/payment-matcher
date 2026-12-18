@@ -1,0 +1,2064 @@
+{
+ "meta": {
+  "tier": 1,
+  "seed": 108,
+  "split": "train",
+  "allocation_unit": "paise",
+  "deduction_rates_confirmed": true,
+  "generator": "gen2.0",
+  "profile": "easy",
+  "real_families": [
+   "kaggle_indfor_2015_19"
+  ],
+  "stats_warning": "Fewer than half the train families are recent and UPI-heavy. Use these numbers for text shape (lengths, truncation, payer length, references) only, not for the channel mix.",
+  "assumed": [
+   "channel mix",
+   "debit lines",
+   "file layouts"
+  ]
+ },
+ "payments": {
+  "P0001": {
+   "scenario": "non_invoice",
+   "customer_id": null,
+   "allocations": [],
+   "expected_status": "unmatched",
+   "note": "not an invoice payment",
+   "party": null
+  },
+  "P0002": {
+   "scenario": "non_invoice",
+   "customer_id": null,
+   "allocations": [],
+   "expected_status": "unmatched",
+   "note": "not an invoice payment",
+   "party": null
+  },
+  "P0003": {
+   "scenario": "ref_1to1",
+   "customer_id": "C05",
+   "allocations": [
+    [
+     "INV-1013",
+     2631400
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "NEFT",
+   "payer_shown": "VERMA H",
+   "account_last4": "7141",
+   "vpa": "vermahardw@oksbi",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0004": {
+   "scenario": "ref_1to1",
+   "customer_id": "C09",
+   "allocations": [
+    [
+     "INV-1020",
+     1700000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "NEFT",
+   "payer_shown": "IYER PHARMA",
+   "account_last4": "6721",
+   "vpa": "iyerpharma@axl",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0005": {
+   "scenario": "ref_1to1",
+   "customer_id": "C05",
+   "allocations": [
+    [
+     "INV-1014",
+     3563600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "UPI",
+   "payer_shown": "VERMA HARDWARE",
+   "account_last4": "7141",
+   "vpa": "vermahardw@oksbi",
+   "vpa_shown": true,
+   "refs_shown": true
+  },
+  "P0006": {
+   "scenario": "noref_1to1",
+   "customer_id": "C10",
+   "allocations": [
+    [
+     "INV-1002",
+     2600000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "UPI",
+   "payer_shown": "KHAN G",
+   "account_last4": "2277",
+   "vpa": "khangarmen@okicici",
+   "vpa_shown": true,
+   "refs_shown": false
+  },
+  "P0007": {
+   "scenario": "ref_1to1",
+   "customer_id": "C03",
+   "allocations": [
+    [
+     "INV-1004",
+     10000000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "UPI",
+   "payer_shown": "PATEL ENTERPRISES PVT ",
+   "account_last4": "5342",
+   "vpa": "patelenter@ybl",
+   "vpa_shown": true,
+   "refs_shown": true
+  },
+  "P0008": {
+   "scenario": "ref_1to1",
+   "customer_id": "C02",
+   "allocations": [
+    [
+     "INV-1001",
+     2006000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "IMPS",
+   "payer_shown": "GUPTA STORES",
+   "account_last4": "7854",
+   "vpa": "guptastore@okicici",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0009": {
+   "scenario": "ref_1to1",
+   "customer_id": "C04",
+   "allocations": [
+    [
+     "INV-1008",
+     6855800
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "NEFT",
+   "payer_shown": "SHARMA ELECTRICALS",
+   "account_last4": "4281",
+   "vpa": "sharmaelec@okicici",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0010": {
+   "scenario": "noref_1to1",
+   "customer_id": "C06",
+   "allocations": [
+    [
+     "INV-1009",
+     2419000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "NEFT",
+   "payer_shown": "SINGH AUTO PARTS",
+   "account_last4": "4703",
+   "vpa": "singhautop@okhdfcbank",
+   "vpa_shown": false,
+   "refs_shown": false
+  },
+  "P0011": {
+   "scenario": "ref_1to1",
+   "customer_id": "C07",
+   "allocations": [
+    [
+     "INV-1010",
+     3823200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "UPI",
+   "payer_shown": "MEHTA T",
+   "account_last4": "1972",
+   "vpa": "mehtatexti@ybl",
+   "vpa_shown": true,
+   "refs_shown": true
+  },
+  "P0012": {
+   "scenario": "lump",
+   "customer_id": "C08",
+   "allocations": [
+    [
+     "INV-1003",
+     2400000
+    ],
+    [
+     "INV-1005",
+     1982400
+    ],
+    [
+     "INV-1006",
+     814200
+    ],
+    [
+     "INV-1007",
+     2300000
+    ],
+    [
+     "INV-1012",
+     5500000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "NEFT",
+   "payer_shown": "REDDY AGRO FOODS",
+   "account_last4": "4970",
+   "vpa": "reddyagrof@paytm",
+   "vpa_shown": false,
+   "refs_shown": false
+  },
+  "P0013": {
+   "scenario": "ref_1to1",
+   "customer_id": "C09",
+   "allocations": [
+    [
+     "INV-1030",
+     4000000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "IMPS",
+   "payer_shown": "MS IYER PHARMA",
+   "account_last4": "6721",
+   "vpa": "iyerpharma@axl",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0014": {
+   "scenario": "ref_1to1",
+   "customer_id": "C08",
+   "allocations": [
+    [
+     "INV-1022",
+     3304000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "TRF",
+   "payer_shown": "REDDY AGRO F",
+   "account_last4": "4970",
+   "vpa": "reddyagrof@paytm",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0015": {
+   "scenario": "ref_1to1",
+   "customer_id": "C07",
+   "allocations": [
+    [
+     "INV-1024",
+     4637400
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "NEFT",
+   "payer_shown": "MEHTA TEXTILES LLP",
+   "account_last4": "1972",
+   "vpa": "mehtatexti@ybl",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0016": {
+   "scenario": "ref_1to1",
+   "customer_id": "C01",
+   "allocations": [
+    [
+     "INV-1023",
+     4106400
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "UPI",
+   "payer_shown": "SHARMA TRADERS",
+   "account_last4": "4882",
+   "vpa": "sharmatrad@ybl",
+   "vpa_shown": true,
+   "refs_shown": true
+  },
+  "P0017": {
+   "scenario": "ref_1to1",
+   "customer_id": "C05",
+   "allocations": [
+    [
+     "INV-1016",
+     6000000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "UPI",
+   "payer_shown": "VERMA HARDWARE",
+   "account_last4": "8031",
+   "vpa": "vermahardw@oksbi",
+   "vpa_shown": true,
+   "refs_shown": true
+  },
+  "P0018": {
+   "scenario": "ref_1to1",
+   "customer_id": "C10",
+   "allocations": [
+    [
+     "INV-1040",
+     4118200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "UPI",
+   "payer_shown": "KHAN G",
+   "account_last4": "2277",
+   "vpa": "khangarmen@okicici",
+   "vpa_shown": true,
+   "refs_shown": true
+  },
+  "P0019": {
+   "scenario": "ref_1to1",
+   "customer_id": "C09",
+   "allocations": [
+    [
+     "INV-1021",
+     7233400
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "RTGS",
+   "payer_shown": "IYER P",
+   "account_last4": "6721",
+   "vpa": "iyerpharma@axl",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0020": {
+   "scenario": "ref_1to1",
+   "customer_id": "C10",
+   "allocations": [
+    [
+     "INV-1026",
+     5534200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "UPI",
+   "payer_shown": "KHAN GARMENTS",
+   "account_last4": "2277",
+   "vpa": "khangarmen@okicici",
+   "vpa_shown": true,
+   "refs_shown": true
+  },
+  "P0021": {
+   "scenario": "ref_1to1",
+   "customer_id": "C05",
+   "allocations": [
+    [
+     "INV-1017",
+     1200000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "UPI",
+   "payer_shown": "VERMA HARDWARE",
+   "account_last4": "7141",
+   "vpa": "vermahardw@oksbi",
+   "vpa_shown": true,
+   "refs_shown": true
+  },
+  "P0022": {
+   "scenario": "lump",
+   "customer_id": "C05",
+   "allocations": [
+    [
+     "INV-1019",
+     2548800
+    ],
+    [
+     "INV-1036",
+     1900000
+    ],
+    [
+     "INV-1046",
+     10395800
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "UPI",
+   "payer_shown": "VERMA H",
+   "account_last4": "8031",
+   "vpa": "vermahardw@oksbi",
+   "vpa_shown": true,
+   "refs_shown": true
+  },
+  "P0023": {
+   "scenario": "ref_1to1",
+   "customer_id": "C06",
+   "allocations": [
+    [
+     "INV-1029",
+     2666800
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "NEFT",
+   "payer_shown": "SINGH AUTO PARTS",
+   "account_last4": "4703",
+   "vpa": "singhautop@okhdfcbank",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0024": {
+   "scenario": "ref_1to1",
+   "customer_id": "C01",
+   "allocations": [
+    [
+     "INV-1011",
+     3100000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "NEFT",
+   "payer_shown": "SHARMA TRADERS LLP",
+   "account_last4": "4882",
+   "vpa": "sharmatrad@ybl",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0025": {
+   "scenario": "ref_1to1",
+   "customer_id": "C10",
+   "allocations": [
+    [
+     "INV-1025",
+     2500000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "UPI",
+   "payer_shown": "KHAN G",
+   "account_last4": "2277",
+   "vpa": "khangarmen@okicici",
+   "vpa_shown": true,
+   "refs_shown": true
+  },
+  "P0026": {
+   "scenario": "ref_1to1",
+   "customer_id": "C10",
+   "allocations": [
+    [
+     "INV-1015",
+     3000000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "NEFT",
+   "payer_shown": "KHAN GARMENTS",
+   "account_last4": "2277",
+   "vpa": "khangarmen@okicici",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0027": {
+   "scenario": "ref_1to1",
+   "customer_id": "C07",
+   "allocations": [
+    [
+     "INV-1042",
+     10867800
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "NEFT",
+   "payer_shown": "MEHTA TEXTILES LLP",
+   "account_last4": "2091",
+   "vpa": "mehtatexti@ybl",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0028": {
+   "scenario": "ref_1to1",
+   "customer_id": "C09",
+   "allocations": [
+    [
+     "INV-1038",
+     2700000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "IMPS",
+   "payer_shown": "IYER P",
+   "account_last4": "6721",
+   "vpa": "iyerpharma@axl",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0029": {
+   "scenario": "ref_1to1",
+   "customer_id": "C07",
+   "allocations": [
+    [
+     "INV-1057",
+     2124000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "IMPS",
+   "payer_shown": "MEHTA TEXTILES",
+   "account_last4": "2091",
+   "vpa": "mehtatexti@ybl",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0030": {
+   "scenario": "ref_1to1",
+   "customer_id": "C09",
+   "allocations": [
+    [
+     "INV-1031",
+     1400000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "NEFT",
+   "payer_shown": "IYER PHARMA",
+   "account_last4": "6721",
+   "vpa": "iyerpharma@axl",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0031": {
+   "scenario": "ref_1to1",
+   "customer_id": "C03",
+   "allocations": [
+    [
+     "INV-1055",
+     1380600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "UPI",
+   "payer_shown": "PATEL E",
+   "account_last4": "5342",
+   "vpa": "patelenter@ybl",
+   "vpa_shown": true,
+   "refs_shown": true
+  },
+  "P0032": {
+   "scenario": "ref_1to1",
+   "customer_id": "C09",
+   "allocations": [
+    [
+     "INV-1051",
+     9251200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "NEFT",
+   "payer_shown": "IYER PHARMA LLP",
+   "account_last4": "6721",
+   "vpa": "iyerpharma@axl",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0033": {
+   "scenario": "ref_1to1",
+   "customer_id": "C10",
+   "allocations": [
+    [
+     "INV-1037",
+     15694000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "NEFT",
+   "payer_shown": "KHAN G",
+   "account_last4": "2277",
+   "vpa": "khangarmen@okicici",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0034": {
+   "scenario": "non_invoice",
+   "customer_id": null,
+   "allocations": [],
+   "expected_status": "unmatched",
+   "note": "not an invoice payment",
+   "party": null
+  },
+  "P0035": {
+   "scenario": "noref_1to1",
+   "customer_id": "C08",
+   "allocations": [
+    [
+     "INV-1039",
+     2124000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "UPI",
+   "payer_shown": "REDDY AGRO F",
+   "account_last4": "4970",
+   "vpa": "reddyagrof@paytm",
+   "vpa_shown": true,
+   "refs_shown": false
+  },
+  "P0036": {
+   "scenario": "ref_1to1",
+   "customer_id": "C10",
+   "allocations": [
+    [
+     "INV-1056",
+     1675600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "IMPS",
+   "payer_shown": "KHAN G",
+   "account_last4": "2277",
+   "vpa": "khangarmen@okicici",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0037": {
+   "scenario": "ref_1to1",
+   "customer_id": "C09",
+   "allocations": [
+    [
+     "INV-1045",
+     5600000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "NEFT",
+   "payer_shown": "IYER PHARMA",
+   "account_last4": "6721",
+   "vpa": "iyerpharma@axl",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0038": {
+   "scenario": "lump",
+   "customer_id": "C01",
+   "allocations": [
+    [
+     "INV-1027",
+     2500000
+    ],
+    [
+     "INV-1032",
+     5100000
+    ],
+    [
+     "INV-1034",
+     460200
+    ],
+    [
+     "INV-1035",
+     5392600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "NEFT",
+   "payer_shown": "SHARMA T",
+   "account_last4": "4882",
+   "vpa": "sharmatrad@ybl",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0039": {
+   "scenario": "ref_1to1",
+   "customer_id": "C03",
+   "allocations": [
+    [
+     "INV-1070",
+     2619600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "NEFT",
+   "payer_shown": "PATEL ENTERPRISES",
+   "account_last4": "5342",
+   "vpa": "patelenter@ybl",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0040": {
+   "scenario": "noref_1to1",
+   "customer_id": "C06",
+   "allocations": [
+    [
+     "INV-1044",
+     2000000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "UPI",
+   "payer_shown": "SINGH AUTO PARTS",
+   "account_last4": "4703",
+   "vpa": "singhautop@okhdfcbank",
+   "vpa_shown": true,
+   "refs_shown": false
+  },
+  "P0041": {
+   "scenario": "ref_1to1",
+   "customer_id": "C07",
+   "allocations": [
+    [
+     "INV-1041",
+     3300000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "NEFT",
+   "payer_shown": "MEHTA TEXTILES",
+   "account_last4": "2091",
+   "vpa": "mehtatexti@ybl",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0042": {
+   "scenario": "ref_1to1",
+   "customer_id": "C06",
+   "allocations": [
+    [
+     "INV-1053",
+     967600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "UPI",
+   "payer_shown": "SINGH AUTO PARTS",
+   "account_last4": "4703",
+   "vpa": "singhautop@okhdfcbank",
+   "vpa_shown": true,
+   "refs_shown": true
+  },
+  "P0043": {
+   "scenario": "ref_1to1",
+   "customer_id": "C05",
+   "allocations": [
+    [
+     "INV-1048",
+     2619600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "NEFT",
+   "payer_shown": "VERMA HARDWARE",
+   "account_last4": "7141",
+   "vpa": "vermahardw@oksbi",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0044": {
+   "scenario": "lump",
+   "customer_id": "C01",
+   "allocations": [
+    [
+     "INV-1052",
+     10620000
+    ],
+    [
+     "INV-1054",
+     3400000
+    ],
+    [
+     "INV-1077",
+     8000000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "TRF",
+   "payer_shown": "SHARMA T",
+   "account_last4": "4882",
+   "vpa": "sharmatrad@ybl",
+   "vpa_shown": false,
+   "refs_shown": false
+  },
+  "P0045": {
+   "scenario": "ref_1to1",
+   "customer_id": "C07",
+   "allocations": [
+    [
+     "INV-1058",
+     4000000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "UPI",
+   "payer_shown": "MEHTA TEXTILES",
+   "account_last4": "1972",
+   "vpa": "mehtatexti@ybl",
+   "vpa_shown": true,
+   "refs_shown": true
+  },
+  "P0046": {
+   "scenario": "ref_1to1",
+   "customer_id": "C08",
+   "allocations": [
+    [
+     "INV-1050",
+     365800
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "UPI",
+   "payer_shown": "REDDY AGRO FOODS",
+   "account_last4": "4970",
+   "vpa": "reddyagrof@paytm",
+   "vpa_shown": true,
+   "refs_shown": true
+  },
+  "P0047": {
+   "scenario": "ref_1to1",
+   "customer_id": "C10",
+   "allocations": [
+    [
+     "INV-1075",
+     6029800
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "UPI",
+   "payer_shown": "KHAN GARMENTS",
+   "account_last4": "2277",
+   "vpa": "khangarmen@okicici",
+   "vpa_shown": true,
+   "refs_shown": true
+  },
+  "P0048": {
+   "scenario": "noref_1to1",
+   "customer_id": "C07",
+   "allocations": [
+    [
+     "INV-1060",
+     1400000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "UPI",
+   "payer_shown": "MEHTA TEXTILES",
+   "account_last4": "2091",
+   "vpa": "mehtatexti@ybl",
+   "vpa_shown": true,
+   "refs_shown": false
+  },
+  "P0049": {
+   "scenario": "ref_1to1",
+   "customer_id": "C06",
+   "allocations": [
+    [
+     "INV-1069",
+     1722800
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "IMPS",
+   "payer_shown": "SINGH AUTO P",
+   "account_last4": "4703",
+   "vpa": "singhautop@okhdfcbank",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0050": {
+   "scenario": "ref_1to1",
+   "customer_id": "C09",
+   "allocations": [
+    [
+     "INV-1059",
+     1900000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "UPI",
+   "payer_shown": "IYER PHARMA",
+   "account_last4": "6721",
+   "vpa": "iyerpharma@axl",
+   "vpa_shown": true,
+   "refs_shown": true
+  },
+  "P0051": {
+   "scenario": "ref_1to1",
+   "customer_id": "C02",
+   "allocations": [
+    [
+     "INV-1097",
+     531000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "NEFT",
+   "payer_shown": "GUPTA STORES",
+   "account_last4": "7854",
+   "vpa": "guptastore@okicici",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0052": {
+   "scenario": "noref_1to1",
+   "customer_id": "C09",
+   "allocations": [
+    [
+     "INV-1061",
+     7500000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "NEFT",
+   "payer_shown": "MS IYER PHARMA",
+   "account_last4": "6721",
+   "vpa": "iyerpharma@axl",
+   "vpa_shown": false,
+   "refs_shown": false
+  },
+  "P0053": {
+   "scenario": "lump",
+   "customer_id": "C10",
+   "allocations": [
+    [
+     "INV-1047",
+     13546400
+    ],
+    [
+     "INV-1065",
+     11269000
+    ],
+    [
+     "INV-1066",
+     1132800
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "UPI",
+   "payer_shown": "KHAN GARMENTS",
+   "account_last4": "2277",
+   "vpa": "khangarmen@okicici",
+   "vpa_shown": true,
+   "refs_shown": true
+  },
+  "P0054": {
+   "scenario": "lump",
+   "customer_id": "C06",
+   "allocations": [
+    [
+     "INV-1082",
+     3079800
+    ],
+    [
+     "INV-1090",
+     3000000
+    ],
+    [
+     "INV-1093",
+     2360000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "UPI",
+   "payer_shown": "SINGH AUTO PARTS",
+   "account_last4": "4703",
+   "vpa": "singhautop@okhdfcbank",
+   "vpa_shown": true,
+   "refs_shown": false
+  },
+  "P0055": {
+   "scenario": "ref_1to1",
+   "customer_id": "C08",
+   "allocations": [
+    [
+     "INV-1085",
+     1191800
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "NEFT",
+   "payer_shown": "REDDY AGRO F",
+   "account_last4": "4970",
+   "vpa": "reddyagrof@paytm",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0056": {
+   "scenario": "ref_1to1",
+   "customer_id": "C09",
+   "allocations": [
+    [
+     "INV-1064",
+     6700000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "RTGS",
+   "payer_shown": "IYER PHARMA",
+   "account_last4": "6721",
+   "vpa": "iyerpharma@axl",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0057": {
+   "scenario": "ref_1to1",
+   "customer_id": "C10",
+   "allocations": [
+    [
+     "INV-1104",
+     2961800
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "IMPS",
+   "payer_shown": "KHAN GARMENTS",
+   "account_last4": "2277",
+   "vpa": "khangarmen@okicici",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0058": {
+   "scenario": "ref_1to1",
+   "customer_id": "C02",
+   "allocations": [
+    [
+     "INV-1074",
+     3575400
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "NEFT",
+   "payer_shown": "GUPTA STORES",
+   "account_last4": "7854",
+   "vpa": "guptastore@okicici",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0059": {
+   "scenario": "ref_1to1",
+   "customer_id": "C07",
+   "allocations": [
+    [
+     "INV-1068",
+     2200000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "UPI",
+   "payer_shown": "MEHTA TEXTILES",
+   "account_last4": "2091",
+   "vpa": "mehtatexti@ybl",
+   "vpa_shown": true,
+   "refs_shown": true
+  },
+  "P0060": {
+   "scenario": "non_invoice",
+   "customer_id": null,
+   "allocations": [],
+   "expected_status": "unmatched",
+   "note": "not an invoice payment",
+   "party": null
+  },
+  "P0061": {
+   "scenario": "non_invoice",
+   "customer_id": null,
+   "allocations": [],
+   "expected_status": "unmatched",
+   "note": "not an invoice payment",
+   "party": null
+  },
+  "P0062": {
+   "scenario": "lump",
+   "customer_id": "C02",
+   "allocations": [
+    [
+     "INV-1018",
+     2088600
+    ],
+    [
+     "INV-1033",
+     1687400
+    ],
+    [
+     "INV-1062",
+     3835000
+    ],
+    [
+     "INV-1067",
+     7044600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "NEFT",
+   "payer_shown": "GUPTA STORES",
+   "account_last4": "7854",
+   "vpa": "guptastore@okicici",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0063": {
+   "scenario": "ref_1to1",
+   "customer_id": "C06",
+   "allocations": [
+    [
+     "INV-1081",
+     7681800
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "NEFT",
+   "payer_shown": "SINGH AUTO PARTS LLP",
+   "account_last4": "4703",
+   "vpa": "singhautop@okhdfcbank",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0064": {
+   "scenario": "noref_1to1",
+   "customer_id": "C01",
+   "allocations": [
+    [
+     "INV-1105",
+     1014800
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "NEFT",
+   "payer_shown": "SHARMA TRADERS",
+   "account_last4": "4882",
+   "vpa": "sharmatrad@ybl",
+   "vpa_shown": false,
+   "refs_shown": false
+  },
+  "P0065": {
+   "scenario": "lump",
+   "customer_id": "C04",
+   "allocations": [
+    [
+     "INV-1028",
+     4100000
+    ],
+    [
+     "INV-1043",
+     1000000
+    ],
+    [
+     "INV-1098",
+     1675600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "UPI",
+   "payer_shown": "SHARMA ELECTRICALS",
+   "account_last4": "4281",
+   "vpa": "sharmaelec@okicici",
+   "vpa_shown": true,
+   "refs_shown": true
+  },
+  "P0066": {
+   "scenario": "ref_1to1",
+   "customer_id": "C10",
+   "allocations": [
+    [
+     "INV-1078",
+     2200000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "UPI",
+   "payer_shown": "MS KHAN GARMENTS",
+   "account_last4": "2277",
+   "vpa": "khangarmen@okicici",
+   "vpa_shown": true,
+   "refs_shown": true
+  },
+  "P0067": {
+   "scenario": "ref_1to1",
+   "customer_id": "C01",
+   "allocations": [
+    [
+     "INV-1089",
+     2548800
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "UPI",
+   "payer_shown": "SHARMA TRADERS",
+   "account_last4": "4882",
+   "vpa": "sharmatrad@ybl",
+   "vpa_shown": true,
+   "refs_shown": true
+  },
+  "P0068": {
+   "scenario": "noref_1to1",
+   "customer_id": "C02",
+   "allocations": [
+    [
+     "INV-1079",
+     1888000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "UPI",
+   "payer_shown": "GUPTA STORES",
+   "account_last4": "7854",
+   "vpa": "guptastore@okicici",
+   "vpa_shown": true,
+   "refs_shown": false
+  },
+  "P0069": {
+   "scenario": "ref_1to1",
+   "customer_id": "C02",
+   "allocations": [
+    [
+     "INV-1091",
+     1203600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "TRF",
+   "payer_shown": "GUPTA STORES",
+   "account_last4": "7854",
+   "vpa": "guptastore@okicici",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0070": {
+   "scenario": "ref_1to1",
+   "customer_id": "C04",
+   "allocations": [
+    [
+     "INV-1110",
+     2395400
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "UPI",
+   "payer_shown": "MS SHARMA ELECTRICALS",
+   "account_last4": "4281",
+   "vpa": "sharmaelec@okicici",
+   "vpa_shown": true,
+   "refs_shown": true
+  },
+  "P0071": {
+   "scenario": "lump",
+   "customer_id": "C07",
+   "allocations": [
+    [
+     "INV-1073",
+     2253800
+    ],
+    [
+     "INV-1092",
+     3100000
+    ],
+    [
+     "INV-1115",
+     2600000
+    ],
+    [
+     "INV-1117",
+     2501600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "UPI",
+   "payer_shown": "MEHTA TEXTILES",
+   "account_last4": "1972",
+   "vpa": "mehtatexti@ybl",
+   "vpa_shown": true,
+   "refs_shown": true
+  },
+  "P0072": {
+   "scenario": "ref_1to1",
+   "customer_id": "C03",
+   "allocations": [
+    [
+     "INV-1083",
+     1805400
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "UPI",
+   "payer_shown": "PATEL ENTERPRISES",
+   "account_last4": "4953",
+   "vpa": "patelenter@ybl",
+   "vpa_shown": true,
+   "refs_shown": true
+  },
+  "P0073": {
+   "scenario": "ref_1to1",
+   "customer_id": "C09",
+   "allocations": [
+    [
+     "INV-1086",
+     2820200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "NEFT",
+   "payer_shown": "IYER PHARMA",
+   "account_last4": "6721",
+   "vpa": "iyerpharma@axl",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0074": {
+   "scenario": "ref_1to1",
+   "customer_id": "C03",
+   "allocations": [
+    [
+     "INV-1087",
+     1300000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "UPI",
+   "payer_shown": "PATEL ENTERPRISES",
+   "account_last4": "5342",
+   "vpa": "patelenter@ybl",
+   "vpa_shown": true,
+   "refs_shown": true
+  },
+  "P0075": {
+   "scenario": "lump",
+   "customer_id": "C08",
+   "allocations": [
+    [
+     "INV-1072",
+     2041400
+    ],
+    [
+     "INV-1109",
+     1215400
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "UPI",
+   "payer_shown": "REDDY AGRO F",
+   "account_last4": "4970",
+   "vpa": "reddyagrof@paytm",
+   "vpa_shown": true,
+   "refs_shown": false
+  },
+  "P0076": {
+   "scenario": "ref_1to1",
+   "customer_id": "C08",
+   "allocations": [
+    [
+     "INV-1100",
+     2000000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "UPI",
+   "payer_shown": "REDDY AGRO FOODS",
+   "account_last4": "4970",
+   "vpa": "reddyagrof@paytm",
+   "vpa_shown": true,
+   "refs_shown": true
+  },
+  "P0077": {
+   "scenario": "ref_1to1",
+   "customer_id": "C02",
+   "allocations": [
+    [
+     "INV-1119",
+     2525200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "NEFT",
+   "payer_shown": "GUPTA STORES",
+   "account_last4": "7854",
+   "vpa": "guptastore@okicici",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0078": {
+   "scenario": "ref_1to1",
+   "customer_id": "C06",
+   "allocations": [
+    [
+     "INV-1102",
+     10100000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "NEFT",
+   "payer_shown": "SINGH AUTO PARTS",
+   "account_last4": "4703",
+   "vpa": "singhautop@okhdfcbank",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0079": {
+   "scenario": "ref_1to1",
+   "customer_id": "C07",
+   "allocations": [
+    [
+     "INV-1101",
+     1700000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "TRF",
+   "payer_shown": "MEHTA TEXTILES",
+   "account_last4": "1972",
+   "vpa": "mehtatexti@ybl",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0080": {
+   "scenario": "ref_1to1",
+   "customer_id": "C06",
+   "allocations": [
+    [
+     "INV-1107",
+     3327600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "NEFT",
+   "payer_shown": "SINGH AUTO P",
+   "account_last4": "4703",
+   "vpa": "singhautop@okhdfcbank",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0081": {
+   "scenario": "non_invoice",
+   "customer_id": null,
+   "allocations": [],
+   "expected_status": "unmatched",
+   "note": "not an invoice payment",
+   "party": null
+  },
+  "P0082": {
+   "scenario": "ref_1to1",
+   "customer_id": "C01",
+   "allocations": [
+    [
+     "INV-1121",
+     1200000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "IMPS",
+   "payer_shown": "MS SHARMA TRADERS",
+   "account_last4": "4882",
+   "vpa": "sharmatrad@ybl",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0083": {
+   "scenario": "ref_1to1",
+   "customer_id": "C07",
+   "allocations": [
+    [
+     "INV-1122",
+     826000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "UPI",
+   "payer_shown": "MEHTA TEXTILES",
+   "account_last4": "1972",
+   "vpa": "mehtatexti@ybl",
+   "vpa_shown": true,
+   "refs_shown": true
+  },
+  "P0084": {
+   "scenario": "ref_1to1",
+   "customer_id": "C02",
+   "allocations": [
+    [
+     "INV-1134",
+     5700000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "NEFT",
+   "payer_shown": "GUPTA STORES",
+   "account_last4": "7854",
+   "vpa": "guptastore@okicici",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0085": {
+   "scenario": "ref_1to1",
+   "customer_id": "C01",
+   "allocations": [
+    [
+     "INV-1125",
+     2537000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "UPI",
+   "payer_shown": "SHARMA TRADERS",
+   "account_last4": "4882",
+   "vpa": "sharmatrad@ybl",
+   "vpa_shown": true,
+   "refs_shown": true
+  },
+  "P0086": {
+   "scenario": "ref_1to1",
+   "customer_id": "C01",
+   "allocations": [
+    [
+     "INV-1112",
+     5935400
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "NEFT",
+   "payer_shown": "SHARMA TRADERS",
+   "account_last4": "4882",
+   "vpa": "sharmatrad@ybl",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0087": {
+   "scenario": "non_invoice",
+   "customer_id": null,
+   "allocations": [],
+   "expected_status": "unmatched",
+   "note": "not an invoice payment",
+   "party": null
+  },
+  "P0088": {
+   "scenario": "lump",
+   "customer_id": "C06",
+   "allocations": [
+    [
+     "INV-1116",
+     4300000
+    ],
+    [
+     "INV-1120",
+     1640200
+    ],
+    [
+     "INV-1142",
+     10159800
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "NEFT",
+   "payer_shown": "SINGH AUTO PARTS",
+   "account_last4": "4703",
+   "vpa": "singhautop@okhdfcbank",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0089": {
+   "scenario": "ref_1to1",
+   "customer_id": "C08",
+   "allocations": [
+    [
+     "INV-1140",
+     1100000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "NEFT",
+   "payer_shown": "REDDY AGRO FOODS",
+   "account_last4": "4970",
+   "vpa": "reddyagrof@paytm",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0090": {
+   "scenario": "ref_1to1",
+   "customer_id": "C01",
+   "allocations": [
+    [
+     "INV-1118",
+     3988400
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "TRF",
+   "payer_shown": "SHARMA T",
+   "account_last4": "4882",
+   "vpa": "sharmatrad@ybl",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0091": {
+   "scenario": "ref_1to1",
+   "customer_id": "C04",
+   "allocations": [
+    [
+     "INV-1132",
+     13133400
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "UPI",
+   "payer_shown": "SHARMA ELECTRICALS",
+   "account_last4": "4281",
+   "vpa": "sharmaelec@okicici",
+   "vpa_shown": true,
+   "refs_shown": true
+  },
+  "P0092": {
+   "scenario": "noref_1to1",
+   "customer_id": "C08",
+   "allocations": [
+    [
+     "INV-1146",
+     1451400
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "UPI",
+   "payer_shown": "REDDY AGRO FOODS",
+   "account_last4": "4970",
+   "vpa": "reddyagrof@paytm",
+   "vpa_shown": true,
+   "refs_shown": false
+  },
+  "P0093": {
+   "scenario": "ref_1to1",
+   "customer_id": "C01",
+   "allocations": [
+    [
+     "INV-1144",
+     2442600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "UPI",
+   "payer_shown": "SHARMA T",
+   "account_last4": "4882",
+   "vpa": "sharmatrad@ybl",
+   "vpa_shown": true,
+   "refs_shown": true
+  },
+  "P0094": {
+   "scenario": "ref_1to1",
+   "customer_id": "C02",
+   "allocations": [
+    [
+     "INV-1123",
+     1522200
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "NEFT",
+   "payer_shown": "GUPTA STORES",
+   "account_last4": "7854",
+   "vpa": "guptastore@okicici",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0095": {
+   "scenario": "noref_1to1",
+   "customer_id": "C07",
+   "allocations": [
+    [
+     "INV-1127",
+     590000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "NEFT",
+   "payer_shown": "MEHTA TEXTILES",
+   "account_last4": "1972",
+   "vpa": "mehtatexti@ybl",
+   "vpa_shown": false,
+   "refs_shown": false
+  },
+  "P0096": {
+   "scenario": "ref_1to1",
+   "customer_id": "C01",
+   "allocations": [
+    [
+     "INV-1126",
+     1628400
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "UPI",
+   "payer_shown": "MS SHARMA TRADERS",
+   "account_last4": "4882",
+   "vpa": "sharmatrad@ybl",
+   "vpa_shown": true,
+   "refs_shown": true
+  },
+  "P0097": {
+   "scenario": "ref_1to1",
+   "customer_id": "C03",
+   "allocations": [
+    [
+     "INV-1149",
+     1911600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "TRF",
+   "payer_shown": "PATEL E",
+   "account_last4": "4953",
+   "vpa": "patelenter@ybl",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0098": {
+   "scenario": "noref_1to1",
+   "customer_id": "C04",
+   "allocations": [
+    [
+     "INV-1139",
+     5817400
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "IMPS",
+   "payer_shown": "SHARMA E",
+   "account_last4": "4281",
+   "vpa": "sharmaelec@okicici",
+   "vpa_shown": false,
+   "refs_shown": false
+  },
+  "P0099": {
+   "scenario": "ref_1to1",
+   "customer_id": "C04",
+   "allocations": [
+    [
+     "INV-1138",
+     3200000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "IMPS",
+   "payer_shown": "SHARMA ELECTRICALS",
+   "account_last4": "4281",
+   "vpa": "sharmaelec@okicici",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0100": {
+   "scenario": "lump",
+   "customer_id": "C03",
+   "allocations": [
+    [
+     "INV-1099",
+     1569400
+    ],
+    [
+     "INV-1103",
+     1700000
+    ],
+    [
+     "INV-1143",
+     837800
+    ],
+    [
+     "INV-1145",
+     6800000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "UPI",
+   "payer_shown": "PATEL E",
+   "account_last4": "5342",
+   "vpa": "patelenter@ybl",
+   "vpa_shown": true,
+   "refs_shown": false
+  },
+  "P0101": {
+   "scenario": "ref_1to1",
+   "customer_id": "C02",
+   "allocations": [
+    [
+     "INV-1147",
+     1000000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "TRF",
+   "payer_shown": "GUPTA STORES",
+   "account_last4": "7854",
+   "vpa": "guptastore@okicici",
+   "vpa_shown": false,
+   "refs_shown": true
+  },
+  "P0102": {
+   "scenario": "noref_1to1",
+   "customer_id": "C03",
+   "allocations": [
+    [
+     "INV-1148",
+     16000000
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "NEFT",
+   "payer_shown": "PATEL E",
+   "account_last4": "5342",
+   "vpa": "patelenter@ybl",
+   "vpa_shown": false,
+   "refs_shown": false
+  },
+  "P0103": {
+   "scenario": "noref_1to1",
+   "customer_id": "C04",
+   "allocations": [
+    [
+     "INV-1137",
+     2572400
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "NEFT",
+   "payer_shown": "SHARMA ELECTRICALS",
+   "account_last4": "4281",
+   "vpa": "sharmaelec@okicici",
+   "vpa_shown": false,
+   "refs_shown": false
+  },
+  "P0104": {
+   "scenario": "ref_1to1",
+   "customer_id": "C06",
+   "allocations": [
+    [
+     "INV-1150",
+     3929400
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "UPI",
+   "payer_shown": "SINGH AUTO P",
+   "account_last4": "4703",
+   "vpa": "singhautop@okhdfcbank",
+   "vpa_shown": true,
+   "refs_shown": true
+  },
+  "P0105": {
+   "scenario": "ref_1to1",
+   "customer_id": "C08",
+   "allocations": [
+    [
+     "INV-1141",
+     8814600
+    ]
+   ],
+   "expected_status": "auto",
+   "note": "",
+   "party": "name",
+   "channel": "UPI",
+   "payer_shown": "REDDY AGRO F",
+   "account_last4": "4970",
+   "vpa": "reddyagrof@paytm",
+   "vpa_shown": true,
+   "refs_shown": true
+  },
+  "P0106": {
+   "scenario": "non_invoice",
+   "customer_id": null,
+   "allocations": [],
+   "expected_status": "unmatched",
+   "note": "not an invoice payment",
+   "party": null
+  }
+ }
+}

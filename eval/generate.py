@@ -1,10 +1,15 @@
 """Seeded synthetic ledger generator with ground truth.
 
-Usage: python -m eval.generate            (writes all tiers, seeds 1 to 8)
+Usage: python -m eval.generate                       (all tiers, train and val seeds)
        python -m eval.generate --tier 3 --seed 4
+       python -m eval.generate --split test --final-test   (test seeds: the final run only, logged)
 
 Narrations are synthetic templates modeled on common UPI, NEFT, IMPS and RTGS
-formats. They are not copied from real bank statements.
+formats. They are not copied from real bank statements. Three details were set from the train
+accounts of a real statement set (docs/real-data-research.md, section 6): NEFT and RTGS references
+are 16 characters, some banks cut the narration at 25 to 35 characters, and cash deposits and card
+settlements appear as CASHDEP/... and ... POS ACQ SETTL ... lines. These use their own random
+stream, so the rest of each dataset is the same as before they were added.
 """
 
 from __future__ import annotations
@@ -13,10 +18,12 @@ import argparse
 import csv
 import json
 import random
+import re
 from datetime import date, timedelta
 from pathlib import Path
 
 from engine import config
+from eval.splits import SYNTH, guard, split_of_seed
 
 DATA_DIR = Path(__file__).parent / "data"
 START = date(2026, 6, 1)
@@ -59,14 +66,16 @@ CUSTOMERS = [
 TIERS = {
     1: dict(invoices=150, customers=10, paid_share=0.85, mix={
         "ref_1to1": 0.70, "noref_1to1": 0.15, "lump": 0.10, "non_invoice": 0.05,
-    }, name_styles={"exact": 0.6, "abbrev": 0.3, "suffix": 0.1}),
+    }, name_styles={"exact": 0.6, "abbrev": 0.3, "suffix": 0.1}, truncate=0.0, bank_style_non_invoice=0.0),
     2: dict(invoices=300, customers=20, paid_share=0.85, mix={
         "ref_1to1": 0.30, "noref_1to1": 0.32, "lump": 0.30, "non_invoice": 0.05, "short_pay": 0.03,
-    }, name_styles={"exact": 0.3, "abbrev": 0.25, "suffix": 0.15, "nospace": 0.1, "typo": 0.2}),
+    }, name_styles={"exact": 0.3, "abbrev": 0.25, "suffix": 0.15, "nospace": 0.1, "typo": 0.2},
+        truncate=0.3, bank_style_non_invoice=0.5),
     3: dict(invoices=500, customers=30, paid_share=0.85, mix={
         "ref_1to1": 0.20, "noref_1to1": 0.20, "lump": 0.20, "short_pay": 0.10, "partial": 0.08,
         "advance": 0.03, "payer_differs": 0.08, "trap": 0.06, "non_invoice": 0.05,
-    }, name_styles={"exact": 0.3, "abbrev": 0.25, "suffix": 0.15, "nospace": 0.1, "typo": 0.2}),
+    }, name_styles={"exact": 0.3, "abbrev": 0.25, "suffix": 0.15, "nospace": 0.1, "typo": 0.2},
+        truncate=0.5, bank_style_non_invoice=0.5),
 }
 
 EXPECTED_STATUS = {
@@ -148,7 +157,28 @@ def non_invoice_credit(rng: random.Random) -> tuple[str, int]:
     return f"CASHBACK/{rng.choice(['PHONEPE', 'GPAY', 'CRED'])}/{rng.randint(10**8, 10**9 - 1)}", rng.randint(1_000, 50_000)
 
 
-def generate(tier: int, seed: int) -> dict:
+BRANCHES = ["NOIDA", "GURGAON", "ANDHERI", "KORAMANGALA", "SALT LAKE", "T NAGAR", "NAVRANGPURA"]
+
+
+def bank_format(payments: list[dict], spec: dict, tier: int, seed: int) -> None:
+    """Make narrations look like the real statements: 16-character references, bank-style cash and card
+    credits, and narrations cut at the bank's field width. Ground truth is unchanged."""
+    fmt = random.Random(seed * 7919 + tier * 31 + 5)
+    for p in payments:
+        n = re.sub(r"^(NEFT-[A-Z]{4}N)(\d{14})", lambda m: m.group(1) + m.group(2)[:11], p["narration"])
+        n = re.sub(r"^(RTGS/[A-Z]{4}R)(\d{15})", lambda m: m.group(1) + m.group(2)[:11], n)
+        if p["scenario"] == "non_invoice" and fmt.random() < spec["bank_style_non_invoice"]:
+            d = p["date"].strftime("%d%m%y")
+            n = fmt.choice([f"CASHDEP/{fmt.choice(BRANCHES)}/{fmt.choice(['SELF', 'BY CASH', 'COLLECT'])}",
+                            f"VISA POS ACQ SETTL {d}", f"RUPAY POS ACQ SETTL {d}", f"MASTER POSDOM ACQ SETTL{d}"])
+        if fmt.random() < spec["truncate"]:
+            n = n[: fmt.randint(25, 35)].rstrip(" -/")
+        p["narration"] = n
+
+
+def generate(tier: int, seed: int, finish=None) -> dict:
+    """finish(payments, spec, tier, seed) renders the final narrations; default bank_format (v1).
+    Generator v2 passes its own (eval/gen2.py). Payments carry payer and refs for it."""
     spec = TIERS[tier]
     rng = random.Random(seed * 1000 + tier)
     customers = [
@@ -263,7 +293,7 @@ def generate(tier: int, seed: int) -> dict:
                 d2 = inv["invoice_date"] + timedelta(days=rng.randint(40, 70))
                 payments.append(dict(date=d2, narration=narration(rng, payer, None), amount=rest,
                                      scenario="partial", customer_id=cid, alloc=[(inv["invoice_id"], rest)],
-                                     note="final instalment"))
+                                     note="final instalment", payer=payer, refs=None))
         elif sc == "advance":
             invs = []
             if rng.random() < 0.5:
@@ -319,9 +349,10 @@ def generate(tier: int, seed: int) -> dict:
             # the other half is either paid by the instalment above or stays open; either way stop offering it
             open_by_cust[cid].remove(invs[0])
         payments.append(dict(date=pay_date, narration=narration(rng, payer, refs), amount=amt, scenario=sc,
-                             customer_id=cid, alloc=alloc, note=note))
+                             customer_id=cid, alloc=alloc, note=note, payer=payer, refs=refs))
 
     payments.sort(key=lambda p: (p["date"], p["narration"]))
+    (finish or bank_format)(payments, spec, tier, seed)
     bank_rows, truth = [], {}
     for n, p in enumerate(payments):
         pid = f"P{n + 1:04d}"
@@ -338,7 +369,7 @@ def generate(tier: int, seed: int) -> dict:
         "amount": f"{i['amount'] / 100:.2f}",
     } for i in invoices]
     return {"invoices": invoice_rows, "bank": bank_rows, "truth": truth,
-            "meta": {"tier": tier, "seed": seed, "split": "dev" if seed <= 3 else "test",
+            "meta": {"tier": tier, "seed": seed, "split": split_of_seed(seed),
                      "allocation_unit": "paise", "deduction_rates_confirmed": config.DEDUCTION_RATES_CONFIRMED}}
 
 
@@ -357,9 +388,17 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--tier", type=int, choices=[1, 2, 3])
     ap.add_argument("--seed", type=int)
+    ap.add_argument("--split", choices=["train", "val", "test"])
+    ap.add_argument("--final-test", action="store_true", help="unlock the test split (final run only)")
     a = ap.parse_args()
     tiers = [a.tier] if a.tier else [1, 2, 3]
-    seeds = [a.seed] if a.seed else range(1, 9)
+    if a.seed:
+        seeds = [a.seed]
+    elif a.split:
+        seeds = SYNTH[a.split]
+    else:
+        seeds = SYNTH["train"] + SYNTH["val"]
+    guard({split_of_seed(s) for s in seeds}, a.final_test, f"generate seeds {list(seeds)}")
     for t in tiers:
         for s in seeds:
             ds = generate(t, s)

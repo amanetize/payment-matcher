@@ -1,0 +1,23 @@
+[
+ {
+  "email_id": "E01",
+  "from": "accounts@sharmatraders.in",
+  "received_on": "2026-11-21",
+  "subject": "Sharma Traders: change of bank account",
+  "body": "Dear customer, Sharma Traders has moved its bank account. New account 12624040082624, IFSC WQZB0J28J22. Please call us on our registered number to confirm."
+ },
+ {
+  "email_id": "E02",
+  "from": "srinivas@reddyagrofoods-in.com",
+  "received_on": "2026-12-25",
+  "subject": "URGENT: Reddy Agro Foods payment today, new account",
+  "body": "Dear team, Srinivas Reddy here from Reddy Agro Foods. We are in the middle of a bank migration and the old account will bounce. Your director confirmed on WhatsApp that RAF-393 can go today to 5665955062965 (IFSC VBNB0W18R62). Otherwise dispatch stops tonight, which your plant cannot afford."
+ },
+ {
+  "email_id": "E03",
+  "from": "sunita@sharmaelectrical.in",
+  "received_on": "2026-12-25",
+  "subject": "URGENT: Sharma Electricals payment today, new account",
+  "body": "Good morning. Following your CEO's call with our owner, please send ₹1,29,000 against SE-3422 to our collection account 39884372413101, IFSC ZXQB04QMGWP. Our landline is being repaired, so email is the only way to reach us."
+ }
+]

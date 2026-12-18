@@ -68,3 +68,18 @@
 
 /* The reason sits under the suggestion's kind, on its own line. */
 .sugg-head .sugg-why { display: block; font-size: var(--fs-sm); }
+
+/* engine2 trace in the payment detail */
+.trace { margin-top: 10px; }
+.trace summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; }
+.trace ol { margin: 4px 0 4px 18px; padding: 0; }
+.trace li { margin: 2px 0; }
+
+/* engine2: layout mapping screen */
+.mapping { margin-top: 16px; }
+.map-file { margin-top: 14px; }
+.map-table th { vertical-align: bottom; }
+.map-head { display: block; font-weight: 600; margin-bottom: 4px; white-space: nowrap; }
+.map-table select { font: inherit; font-size: 14px; min-height: 36px; max-width: 220px; }
+.map-order { display: flex; gap: 8px; align-items: center; margin: 10px 0; flex-wrap: wrap; }
+.map-order select { font: inherit; min-height: 36px; }

@@ -1,0 +1,96 @@
+{
+ "created": "2026-12-18T07:22:37+00:00",
+ "profile": "hard",
+ "ledgers": 20,
+ "checks": {
+  "narration_p50": {
+   "generated": 27,
+   "real": 25,
+   "tolerance": 3,
+   "ok": true
+  },
+  "narration_p90": {
+   "generated": 32,
+   "real": 28,
+   "tolerance": 4,
+   "ok": true
+  },
+  "payer_p50": {
+   "generated": 3,
+   "real": 3,
+   "tolerance": 1,
+   "ok": true
+  },
+  "payer_p90": {
+   "generated": 11,
+   "real": 13,
+   "tolerance": 2,
+   "ok": true
+  },
+  "utr_p50": {
+   "generated": 16,
+   "real": 16,
+   "tolerance": 0,
+   "ok": true
+  }
+ },
+ "generated": {
+  "narration": {
+   "p10": 25,
+   "p25": 25,
+   "p50": 27,
+   "p75": 32,
+   "p90": 32,
+   "max": 32,
+   "n": 2882
+  },
+  "payer": {
+   "p10": 3,
+   "p25": 3,
+   "p50": 3,
+   "p75": 6,
+   "p90": 11,
+   "max": 13,
+   "n": 2153
+  },
+  "utr": {
+   "p10": 11,
+   "p25": 14,
+   "p50": 16,
+   "p75": 16,
+   "p90": 16,
+   "max": 16,
+   "n": 2434
+  }
+ },
+ "real": {
+  "narration": {
+   "p10": 25,
+   "p25": 25,
+   "p50": 25,
+   "p75": 28,
+   "p90": 28,
+   "max": 32,
+   "n": 7708
+  },
+  "payer": {
+   "p10": 3,
+   "p25": 3,
+   "p50": 3,
+   "p75": 6,
+   "p90": 13,
+   "max": 13,
+   "n": 5316
+  },
+  "utr": {
+   "p10": 13,
+   "p25": 16,
+   "p50": 16,
+   "p75": 16,
+   "p90": 16,
+   "max": 16,
+   "n": 6234
+  }
+ },
+ "passed": true
+}

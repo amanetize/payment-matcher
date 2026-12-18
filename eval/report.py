@@ -39,12 +39,13 @@ def render(out: dict) -> str:
     lines += [f"Run: {meta.get('created', '')}. Code version: {meta.get('git') or 'not under git'}.",
               "Cells show the mean over seeds, with the min to max range in brackets.",
               "Synthetic data designed by the author. Small N. Real bank data will behave differently.", ""]
-    for split in ("test", "dev"):
+    for split in ("test", "val", "train"):
         split_runs = [r for r in runs if r["split"] == split]
         if not split_runs:
             continue
         seeds = sorted({r["seed"] for r in split_runs})
-        title = "Held-out test seeds" if split == "test" else "Dev seeds (used for tuning, do not report)"
+        title = {"test": "Test seeds (final run)", "val": "Val seeds (checked, not tuned case by case)",
+                 "train": "Train seeds (used for tuning, do not report)"}[split]
         lines += [f"## {title}: {', '.join(map(str, seeds))}", ""]
         for tier in (1, 2, 3):
             tr = [r for r in split_runs if r["tier"] == tier]
@@ -60,7 +61,7 @@ def render(out: dict) -> str:
     fails = out.get("failures", [])
     if fails:
         lines += ["## Error analysis", ""]
-        for split in ("dev", "test"):
+        for split in ("train", "val", "test"):
             for system in systems:
                 fs = [f for f in fails if f["split"] == split and f["system"] == system]
                 if not fs:
@@ -71,7 +72,7 @@ def render(out: dict) -> str:
                     by_cat[f["category"]].append(f)
                 for cat, items in sorted(by_cat.items(), key=lambda kv: -len(kv[1]))[:6]:
                     lines.append(f"- **{cat}**: {len(items)}")
-                    for ex in items[:2]:
+                    for ex in (items[:2] if split != "val" else []):  # val: counts only, no cases to tune on
                         lines.append(f"  - tier {ex['tier']} seed {ex['seed']} {ex['payment_id']}: "
                                      f"`{ex['narration']}` {ex['amount'] / 100:,.2f}. Truth: {_al(ex['truth'])}"
                                      f" ({ex['truth_note'] or 'no note'}). Predicted: {_al(ex['predicted'])}.")

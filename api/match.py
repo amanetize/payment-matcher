@@ -2,8 +2,15 @@
 
 GET  /api/match  ->  {"llm_available": bool, "llm_model": str | null}
 POST /api/match  with JSON {"invoices_csv": str, "bank_csv": str, "use_llm": bool,
-                            "aliases": [{"payer": str, "customer_id": str, "customer_name": str}]}
-                 ->  {"summary": {...}, "results": [...], "llm": {...}}
+                            "aliases": [{"payer": str, "customer_id": str, "customer_name": str}],
+                            "engine": "v2" | "v1" (optional)}
+                 ->  {"summary": {...}, "results": [...], "llm": {...}, "engine": str, "run_log": {...}}
+
+Engine: engine2 (v2) by default, which runs v1's stages through the harness and adds a per-payment
+trace and a hash-chained run log. ENGINE=v1 in the environment, or "engine": "v1" in the body, runs
+the v1 engine directly. MODELS_OFF=1 is the kill switch: every model tier off, code stages only.
+v2 replays recorded model answers for the bundled samples (engine2/cassettes/demo.jsonl), so the demo
+needs no key and makes no calls; anything not recorded goes to the live model under the caps below.
 
 Deterministic stages 0 to 3 always run (free, fast). The model stage (stage 4) runs only when
 use_llm is true AND the GROQ_API_KEY environment variable is set in Vercel. It is capped per
@@ -14,6 +21,8 @@ when its customer_id AND customer_name both match a customer in this invoice fil
 paid: amounts must still add up exactly before anything is applied automatically.
 """
 
+import base64
+import binascii
 import csv
 import io
 import json
@@ -26,6 +35,28 @@ from http.server import BaseHTTPRequestHandler
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from engine import alias_key, match, summarize  # noqa: E402
+from engine2 import ENGINE_VERSION, run as run_v2  # noqa: E402
+from engine2.harness import Budget, Cassette, EventLog, Limits, ModelRouter, models_off_from_env  # noqa: E402
+from engine2.ingest import TemplateStore, bank_rows, ingest, invoice_rows  # noqa: E402
+from engine2.score.model import Scorer  # noqa: E402
+
+try:
+    SCORER = Scorer.load()
+    SCORER = SCORER if SCORER.threshold is not None and os.environ.get("SCORER", "on") != "off" else None
+except (OSError, ValueError, KeyError):
+    SCORER = None  # no model file: v1's routing rules decide
+
+ENGINE_DEFAULT = os.environ.get("ENGINE", "v2").strip().lower()
+DEMO_CASSETTE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                             "engine2", "cassettes", "demo.jsonl")
+_cassette = None
+
+
+def demo_cassette() -> Cassette:
+    global _cassette
+    if _cassette is None:
+        _cassette = Cassette(DEMO_CASSETTE) if os.path.exists(DEMO_CASSETTE) else Cassette()
+    return _cassette
 
 # Inside a 60-second function, fail fast on rate limits rather than sleeping through them.
 os.environ.setdefault("LLM_MAX_ATTEMPTS", "2")
@@ -127,6 +158,9 @@ def usable_aliases(raw, invoices: list[dict]) -> tuple[dict[str, str], int]:
 
 
 def run(body: dict, ip: str) -> dict:
+    engine = str(body.get("engine") or ENGINE_DEFAULT).lower()
+    if engine == "v2":
+        return run_engine2(body, ip)
     invoices = parse_csv(body.get("invoices_csv", ""), INVOICE_COLS, "invoices")
     bank = parse_csv(body.get("bank_csv", ""), BANK_COLS, "bank statement")
     aliases, aliases_ignored = usable_aliases(body.get("aliases"), invoices)
@@ -157,7 +191,96 @@ def run(body: dict, ip: str) -> dict:
                     for r in invoices}
     learned = {"sent": len(aliases), "ignored": aliases_ignored, "used": sum(1 for r in results if r.get("alias"))}
     return {"summary": summarize(results), "results": results, "invoices": invoice_info, "llm": llm_info,
-            "learned": learned, "seconds": round(time.time() - t0, 2)}
+            "learned": learned, "seconds": round(time.time() - t0, 2), "engine": "v1"}
+
+
+def file_payload(body: dict, file_key: str, csv_key: str, default: str, label: str) -> tuple[str, bytes | str]:
+    """An uploaded file: {"name", "text"} or {"name", "b64"} (xlsx), or the older plain CSV text field."""
+    f = body.get(file_key)
+    if isinstance(f, dict):
+        name = str(f.get("name") or default)[:120]
+        if isinstance(f.get("b64"), str):
+            try:
+                return name, base64.b64decode(f["b64"], validate=True)
+            except (binascii.Error, ValueError):
+                raise BadInput(f"The {label} file could not be read.")
+        if isinstance(f.get("text"), str) and f["text"].strip():
+            return name, f["text"]
+    text = body.get(csv_key)
+    if isinstance(text, str) and text.strip():
+        return default, text
+    raise BadInput(f"The {label} file is empty.")
+
+
+def run_engine2(body: dict, ip: str) -> dict:
+    """engine2: files in any layout are ingested (mapped and checked in code), then matched. A layout that
+    cannot be confirmed by code comes back as needs_mapping for a person. Router: kill switch, budget, replay."""
+    bank_name, bank_data = file_payload(body, "bank_file", "bank_csv", "bank.csv", "bank statement")
+    inv_name, inv_data = file_payload(body, "invoices_file", "invoices_csv", "invoices.csv", "invoices")
+
+    llm_info = {"requested": bool(body.get("use_llm")), "used": False, "note": ""}
+    router = None
+    if llm_info["requested"]:
+        clients = {}
+        if models_off_from_env():
+            llm_info["note"] = "The AI step is switched off on this deployment, so only the code stages ran."
+        elif os.environ.get("GROQ_API_KEY") and allow_llm_run(ip):
+            from engine.llm import Client
+            clients["T1"] = Client(provider="groq", model=GROQ_MODEL, max_calls=LLM_CALLS_PER_REQUEST)
+        elif os.environ.get("GROQ_API_KEY"):
+            llm_info["note"] = "Live model limit reached for now; recorded answers were used where available."
+        else:
+            llm_info["note"] = "No live model on this deployment; recorded answers were used where available."
+        budget = Budget({"T1": Limits(max_calls=LLM_CALLS_PER_REQUEST, max_seconds=LLM_TIME_BUDGET_S)})
+        router = ModelRouter(clients, budget=budget, cassette=demo_cassette(), mode="auto",
+                             models={"T1": GROQ_MODEL})
+
+    t0 = time.time()
+    log = EventLog()
+    templates = TemplateStore(body.get("templates") if isinstance(body.get("templates"), list) else [])
+    mappings = body.get("mappings") if isinstance(body.get("mappings"), dict) else {}
+    ing = {}
+    for kind, name, data, label in (("statement", bank_name, bank_data, "bank statement"),
+                                    ("invoices", inv_name, inv_data, "invoices")):
+        try:
+            ing[kind] = ingest(name, data, kind, router=router, templates=templates,
+                               person=mappings.get(kind), log=log, tiers=("T1",))
+        except ValueError as e:
+            raise BadInput(f"The {label} file: {e}") from e
+    summaries = {k: v.summary() for k, v in ing.items()}
+    waiting = {k: v.preview() for k, v in ing.items() if v.status == "needs_person"}
+    if waiting:
+        return {"needs_mapping": waiting, "ingest": summaries, "engine": ENGINE_VERSION}
+    bank, invoices = bank_rows(ing["statement"]), invoice_rows(ing["invoices"])
+    if not bank or not invoices:
+        raise BadInput("No credits were found in the bank statement." if not bank else "No invoices were found.")
+    if len(bank) > MAX_ROWS or len(invoices) > MAX_ROWS:
+        raise BadInput(f"Up to {MAX_ROWS} credits and {MAX_ROWS} invoices per request.")
+    aliases, aliases_ignored = usable_aliases(body.get("aliases"), invoices)
+    try:
+        out = run_v2(invoices, bank, mode="final", router=router, aliases=aliases, log=log, scorer=SCORER)
+    except (ValueError, KeyError) as e:
+        raise BadInput(f"Could not read a row: {e}") from e
+    results = out["results"]
+
+    t1 = out["models"].get("T1")
+    if router is not None and not router.models_off and t1:
+        llm_info.update(used=t1["calls"] > 0, model=router.model_of("T1"), calls=t1["calls"],
+                        live=t1["live"], replayed=t1["replayed"], failures=t1["failures"],
+                        cap=LLM_CALLS_PER_REQUEST,
+                        skipped=sum(1 for r in results if (r.get("llm") or {}).get("error") == "LLM call cap reached"))
+        if not t1["calls"] and not llm_info["note"]:
+            llm_info["note"] = "The AI step got no answers (model unreachable or rate limited), so only the code stages ran."
+    invoice_info = {r["invoice_id"]: {"customer": r["customer_name"], "date": r["invoice_date"], "amount": r["amount"]}
+                    for r in invoices}
+    learned = {"sent": len(aliases), "ignored": aliases_ignored, "used": sum(1 for r in results if r.get("alias"))}
+    ok, n = EventLog.verify(out["log"].rows)
+    return {"summary": out["summary"], "results": results, "invoices": invoice_info, "llm": llm_info,
+            "learned": learned, "seconds": round(time.time() - t0, 2), "engine": ENGINE_VERSION,
+            "run_log": {"events": n, "head": out["log"].head, "verified": ok}, "ingest": summaries,
+            "scorer": {"model": SCORER.version, "threshold": SCORER.threshold,
+                       "set_on": "synthetic validation ledgers"} if SCORER else None,
+            "templates_learned": [v.template for v in ing.values() if v.template]}
 
 
 class handler(BaseHTTPRequestHandler):
@@ -171,7 +294,10 @@ class handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         client = llm_client()
-        self._send(200, {"llm_available": client is not None, "llm_model": client.model if client else None})
+        live = client is not None and not models_off_from_env()
+        self._send(200, {"llm_available": live or (ENGINE_DEFAULT == "v2" and len(demo_cassette()) > 0),
+                         "llm_model": client.model if client else GROQ_MODEL,
+                         "engine": ENGINE_VERSION if ENGINE_DEFAULT == "v2" else "v1"})
 
     def do_POST(self):
         length = int(self.headers.get("Content-Length") or 0)

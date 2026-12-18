@@ -1,0 +1,152 @@
+{
+ "created": "2026-12-18T07:45:36+00:00",
+ "synthetic": {
+  "split": "train",
+  "statement_files": 60,
+  "mapped_no_person": 60,
+  "with_balance_column": {
+   "files": 57,
+   "mapped_no_person": 57
+  },
+  "without_balance_column": {
+   "files": 3,
+   "mapped_no_person": 3
+  },
+  "roles_right": 60,
+  "rows_right": 60,
+  "xlsx_rows_right": 60,
+  "matching_same": 60,
+  "per_layout": {
+   "L1": {
+    "files": 30,
+    "has_balance": 1,
+    "mapped_no_person": 30,
+    "roles_right": 30,
+    "rows_right": 30,
+    "xlsx_rows_right": 30,
+    "matching_same": 30
+   },
+   "L2": {
+    "files": 8,
+    "has_balance": 1,
+    "mapped_no_person": 8,
+    "roles_right": 8,
+    "rows_right": 8,
+    "xlsx_rows_right": 8,
+    "matching_same": 8
+   },
+   "L3": {
+    "files": 2,
+    "has_balance": 1,
+    "mapped_no_person": 2,
+    "roles_right": 2,
+    "rows_right": 2,
+    "xlsx_rows_right": 2,
+    "matching_same": 2
+   },
+   "L4": {
+    "files": 9,
+    "has_balance": 1,
+    "mapped_no_person": 9,
+    "roles_right": 9,
+    "rows_right": 9,
+    "xlsx_rows_right": 9,
+    "matching_same": 9
+   },
+   "L5": {
+    "files": 2,
+    "has_balance": 1,
+    "mapped_no_person": 2,
+    "roles_right": 2,
+    "rows_right": 2,
+    "xlsx_rows_right": 2,
+    "matching_same": 2
+   },
+   "L6": {
+    "files": 3,
+    "has_balance": 1,
+    "mapped_no_person": 3,
+    "roles_right": 3,
+    "rows_right": 3,
+    "xlsx_rows_right": 3,
+    "matching_same": 3
+   },
+   "L7": {
+    "files": 3,
+    "has_balance": 1,
+    "mapped_no_person": 3,
+    "roles_right": 3,
+    "rows_right": 3,
+    "xlsx_rows_right": 3,
+    "matching_same": 3
+   },
+   "L8": {
+    "files": 3,
+    "has_balance": 0,
+    "mapped_no_person": 3,
+    "roles_right": 3,
+    "rows_right": 3,
+    "xlsx_rows_right": 3,
+    "matching_same": 3
+   }
+  },
+  "invoices": {
+   "canonical": {
+    "files": 37,
+    "mapped_no_person": 37,
+    "rows_right": 37
+   },
+   "gst": {
+    "files": 7,
+    "mapped_no_person": 7,
+    "rows_right": 7
+   },
+   "no_customer_id": {
+    "files": 16,
+    "mapped_no_person": 16,
+    "rows_right": 16
+   }
+  },
+  "broken_mappings": {
+   "swap credit/debit": {
+    "tried": 47,
+    "refused": 47,
+    "corrected": 0,
+    "accepted_wrong": 0
+   },
+   "shift roles by one column": {
+    "tried": 60,
+    "refused": 60,
+    "corrected": 0,
+    "accepted_wrong": 0
+   },
+   "flip day and month": {
+    "tried": 25,
+    "refused": 0,
+    "corrected": 25,
+    "accepted_wrong": 0
+   },
+   "swap signed_amount/balance": {
+    "tried": 8,
+    "refused": 8,
+    "corrected": 0,
+    "accepted_wrong": 0
+   },
+   "swap amount_with_suffix/balance_with_suffix": {
+    "tried": 3,
+    "refused": 3,
+    "corrected": 0,
+    "accepted_wrong": 0
+   },
+   "swap amount/balance": {
+    "tried": 2,
+    "refused": 2,
+    "corrected": 0,
+    "accepted_wrong": 0
+   }
+  },
+  "wrong_mappings_accepted": 0,
+  "broken_tried": 145,
+  "misses": []
+ }
+}

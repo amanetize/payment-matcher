@@ -1,0 +1,172 @@
+{
+ "created": "2026-12-18T07:45:25+00:00",
+ "synthetic": {
+  "split": "val",
+  "statement_files": 30,
+  "mapped_no_person": 30,
+  "with_balance_column": {
+   "files": 29,
+   "mapped_no_person": 29
+  },
+  "without_balance_column": {
+   "files": 1,
+   "mapped_no_person": 1
+  },
+  "roles_right": 30,
+  "rows_right": 30,
+  "xlsx_rows_right": 30,
+  "matching_same": 30,
+  "per_layout": {
+   "L1": {
+    "files": 15,
+    "has_balance": 1,
+    "mapped_no_person": 15,
+    "roles_right": 15,
+    "rows_right": 15,
+    "xlsx_rows_right": 15,
+    "matching_same": 15
+   },
+   "L2": {
+    "files": 5,
+    "has_balance": 1,
+    "mapped_no_person": 5,
+    "roles_right": 5,
+    "rows_right": 5,
+    "xlsx_rows_right": 5,
+    "matching_same": 5
+   },
+   "L3": {
+    "files": 2,
+    "has_balance": 1,
+    "mapped_no_person": 2,
+    "roles_right": 2,
+    "rows_right": 2,
+    "xlsx_rows_right": 2,
+    "matching_same": 2
+   },
+   "L4": {
+    "files": 4,
+    "has_balance": 1,
+    "mapped_no_person": 4,
+    "roles_right": 4,
+    "rows_right": 4,
+    "xlsx_rows_right": 4,
+    "matching_same": 4
+   },
+   "L5": {
+    "files": 1,
+    "has_balance": 1,
+    "mapped_no_person": 1,
+    "roles_right": 1,
+    "rows_right": 1,
+    "xlsx_rows_right": 1,
+    "matching_same": 1
+   },
+   "L6": {
+    "files": 1,
+    "has_balance": 1,
+    "mapped_no_person": 1,
+    "roles_right": 1,
+    "rows_right": 1,
+    "xlsx_rows_right": 1,
+    "matching_same": 1
+   },
+   "L7": {
+    "files": 1,
+    "has_balance": 1,
+    "mapped_no_person": 1,
+    "roles_right": 1,
+    "rows_right": 1,
+    "xlsx_rows_right": 1,
+    "matching_same": 1
+   },
+   "L8": {
+    "files": 1,
+    "has_balance": 0,
+    "mapped_no_person": 1,
+    "roles_right": 1,
+    "rows_right": 1,
+    "xlsx_rows_right": 1,
+    "matching_same": 1
+   }
+  },
+  "invoices": {
+   "canonical": {
+    "files": 19,
+    "mapped_no_person": 19,
+    "rows_right": 19
+   },
+   "gst": {
+    "files": 3,
+    "mapped_no_person": 3,
+    "rows_right": 3
+   },
+   "no_customer_id": {
+    "files": 8,
+    "mapped_no_person": 8,
+    "rows_right": 8
+   }
+  },
+  "broken_mappings": {
+   "swap credit/debit": {
+    "tried": 22,
+    "refused": 22,
+    "corrected": 0,
+    "accepted_wrong": 0
+   },
+   "shift roles by one column": {
+    "tried": 30,
+    "refused": 30,
+    "corrected": 0,
+    "accepted_wrong": 0
+   },
+   "swap signed_amount/balance": {
+    "tried": 5,
+    "refused": 5,
+    "corrected": 0,
+    "accepted_wrong": 0
+   },
+   "flip day and month": {
+    "tried": 12,
+    "refused": 0,
+    "corrected": 12,
+    "accepted_wrong": 0
+   },
+   "swap amount/balance": {
+    "tried": 2,
+    "refused": 2,
+    "corrected": 0,
+    "accepted_wrong": 0
+   },
+   "swap amount_with_suffix/balance_with_suffix": {
+    "tried": 1,
+    "refused": 1,
+    "corrected": 0,
+    "accepted_wrong": 0
+   }
+  },
+  "wrong_mappings_accepted": 0,
+  "broken_tried": 72,
+  "misses": []
+ },
+ "real": {
+  "family": "kaggle_indfor_2015_19",
+  "split": "train",
+  "status": "mapped",
+  "source": "T0",
+  "roles_right": true,
+  "checks": {
+   "rows": 116201,
+   "bad_dates": 0,
+   "both_sides": 0,
+   "wrapped_lines": 0,
+   "date_order": "ymd",
+   "running_balance": 1.0,
+   "strength": "strong"
+  },
+  "broken_refused": {
+   "swap credit/debit": true,
+   "shift roles by one column": true
+  }
+ }
+}

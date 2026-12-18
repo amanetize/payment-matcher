@@ -6,7 +6,7 @@
 import "./results.css";
 import { Fragment, useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import type { Allocation, AnswerKey, Decision, InvoiceInfo, LearnedAlias, LlmNote, MatchResponse, Result, Status, Suggestion } from "./types";
+import type { Allocation, AnswerKey, Decision, InvoiceInfo, LearnedAlias, LlmNote, MatchResponse, Result, Status, Suggestion, Trace } from "./types";
 import { STATUS_TEXT, aliasKey, downloadCsv, humanDate, inr, inrWhole, rupees, sameAllocations, toPaise } from "./types";
 
 const KIND_TEXT: Record<string, string> = {
@@ -290,6 +290,24 @@ export default function Results({ data, answers, label, setAliases, newLearned, 
         <p className="muted">
           {summary.unmatched} had no invoice to match. {ledger.counts.paid} of {ledger.counts.all} invoices are now paid in full,{" "}
           {inrWhole(ledger.outstanding)} is still due. Took {data.seconds}s.
+          {data.run_log && (
+            <span className="small" title={`Run log head ${data.run_log.head}`}>
+              {" "}Engine {data.engine}; {data.run_log.events} logged steps, chain {data.run_log.verified ? "verified" : "BROKEN"}.
+            </span>
+          )}
+          {data.scorer && (
+            <span className="small">
+              {" "}Auto matches need an estimated {(100 * data.scorer.threshold).toFixed(0)}% chance of being right (a bar set on {data.scorer.set_on}).
+            </span>
+          )}
+          {data.ingest && (
+            <span className="small">
+              {" "}Files read: {(["statement", "invoices"] as const).map((k) => {
+                const g = data.ingest![k];
+                return g ? `${k === "statement" ? "statement" : "invoices"} ${READ_BY[g.mapping.source] ?? g.mapping.source}, ${g.rows_read} rows${g.strength === "strong" ? CHECK_TEXT(g.checks) : ""}` : "";
+              }).filter(Boolean).join("; ")}.
+            </span>
+          )}
           {keyCheck && <> Against the sample&apos;s answer key, <b>{keyCheck.right} of {keyCheck.total}</b> automatic matches are correct.</>}
         </p>
       </div>
@@ -300,6 +318,7 @@ export default function Results({ data, answers, label, setAliases, newLearned, 
             {llm.used ? (
               <>
                 <b>AI step on</b> ({llm.model}). {llm.calls} question{llm.calls === 1 ? "" : "s"} answered
+                {llm.replayed ? ` (${llm.replayed} from recorded answers, no model call)` : ""}
                 {llm.failures ? `, ${llm.failures} failed` : ""}: {aiAuto} payment{aiAuto === 1 ? "" : "s"} matched after code
                 re-checked the amounts, {aiCount - aiAuto} re-ordered for your check.
                 {llm.skipped ? ` ${llm.skipped} more could have used it but stayed code-only (limit of ${llm.cap ?? "a few"} per run).` : ""}
@@ -550,14 +569,23 @@ function Detail({ r, d, invoices, answer, onDecide }: {
           <dt>Payment</dt><dd>{r.payment_id}{r.channel && r.channel !== "OTHER" ? ` via ${r.channel}` : ""}</dd>
           <dt>Date</dt><dd>{humanDate(r.date)}</dd>
           <dt>Amount</dt><dd className="amt">{inr(r.amount)}</dd>
-          <dt>Payer read as</dt><dd>{r.payer || "(none)"}{r.payer_confident === false && <span className="muted"> (not sure)</span>}</dd>
+          <dt>Payer read as</dt><dd>{r.payer_read?.text || r.payer || "(none)"}{r.payer_confident === false && <span className="muted"> (not sure)</span>}
+            {r.payer_read && <span className="muted small"> {READ_SOURCE[r.payer_read.source] ?? ""}{RESOLVED_BY[r.payer_read.resolved_by] ? `; ${RESOLVED_BY[r.payer_read.resolved_by]}` : ""}</span>}</dd>
           {r.refs && r.refs.length > 0 && (<><dt>References</dt><dd>{r.refs.join(", ")}</dd></>)}
           <dt>Found by</dt><dd>{r.stage == null ? "nothing fitted" : STAGE_TEXT[r.stage] ?? `stage ${r.stage}`}</dd>
-          <dt>How sure</dt><dd><Meter value={r.confidence} status={r.status} /></dd>
+          <dt>How sure</dt><dd><Meter value={r.confidence} status={r.status} />
+            {r.score && (
+              <span className="muted small">
+                {" "}Estimated chance the first suggestion is right: {(100 * r.score.p).toFixed(1)}%; applied automatically only at{" "}
+                {(100 * r.score.threshold).toFixed(1)}% or more{r.score.eligible ? "" : ", and only when the invoices add up exactly"}.
+                {r.code_status && r.code_status !== r.status && ` The code rules alone would have said "${STATUS_TEXT[r.code_status]}".`}
+              </span>
+            )}</dd>
         </dl>
         <code className="narr-full">{breakable(r.narration)}</code>
         <p className="reason">{r.reason}</p>
         {llmNote && <p className="muted small">{llmNote}</p>}
+        {r.trace && <TracePanel t={r.trace} />}
         {r.alias && (
           <p className="learned-line small">
             <b>Learned payer.</b> You confirmed before that &ldquo;{r.alias.payer}&rdquo; pays for {r.alias.customer_name}. That only
@@ -729,6 +757,54 @@ function InvoicesView({ ledger, filter, setFilter, onPayment }: {
 }
 
 // Stage 4 side by side: what the code offered, in its own order, and what the model did with it.
+// engine2 Phase 4: how the payer text was found, and what tied it to a customer.
+const READ_SOURCE: Record<string, string> = {
+  regex: "(read by code)", "regex+ft": "(read by code)", T1: "(read by the small model, found in the line)",
+  cache: "(read like an earlier line of the same pattern)", none: "",
+};
+const RESOLVED_BY: Record<string, string> = {
+  upi_prefix: "the UPI ID starts with this customer's name", payer_prefix: "only this customer's name starts with it",
+  "memory:vpa": "this UPI ID paid for this customer before", "memory:payer": "this payer name paid for this customer before",
+  "memory:acct": "these account digits paid for this customer before", v1: "closest customer name",
+  ambiguous_prefix: "fits more than one customer", alias: "you confirmed this payer earlier",
+};
+
+// engine2 ingest: who read a file's columns, and which arithmetic check confirmed the reading.
+const READ_BY: Record<string, string> = {
+  canonical: "in the standard format", template: "with a layout remembered in this browser", T0: "by code",
+  T1: "by the small model, checked by code", T2: "by the large model, checked by code", person: "as you mapped it",
+};
+function CHECK_TEXT(c: Record<string, unknown>): string {
+  if (c.running_balance != null) return ", running balance checked";
+  if (c.opening_closing) return ", opening and closing balance checked";
+  if (c.taxable_plus_gst != null) return ", taxable + GST = total checked";
+  return "";
+}
+
+// engine2: what ran for this payment, in order. Code decides; any model call is listed with its source.
+function TracePanel({ t }: { t: Trace }) {
+  return (
+    <details className="trace small">
+      <summary>Trace</summary>
+      <ol>
+        <li>Code: {t.code_status}{t.code_stage != null ? ` at stage ${t.code_stage}` : ""}
+          {t.flagged.length > 0 && <>, flagged for {t.flagged.join(", ").replace(/_/g, " ")}</>}</li>
+        {t.model_calls.map((c, i) => (
+          <li key={i}>
+            Model {c.tier} ({c.model}), {c.contract.replace(/_/g, " ")}:{" "}
+            {c.ok
+              ? <>{c.source === "replay" ? "recorded answer" : `live, ${c.latency_s}s, ${(c.prompt_tokens ?? 0) + (c.completion_tokens ?? 0)} tokens`}
+                  {c.schema_ok === false && ", answer shape off (recorded, not enforced yet)"}</>
+              : <>no answer ({c.error})</>}
+          </li>
+        ))}
+        <li>{t.applied ? "Code re-checked the amounts and applied the match." : "Nothing applied; waiting for a person or not an invoice."}</li>
+      </ol>
+      <p className="muted">Run log steps {t.events[0]} to {t.events[1] - 1}.</p>
+    </details>
+  );
+}
+
 function AiDecision({ llm, invoices }: { llm: LlmNote; invoices: InvoiceInfo }) {
   const code = llm.code_suggestions ?? [];
   const first = llm.job === "tie_break" ? llm.ranking?.[0] : undefined;

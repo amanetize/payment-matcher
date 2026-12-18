@@ -1,15 +1,19 @@
 """Learning-loop evaluation: does remembering confirmed payer names help, and is it safe?
 
-For each held-out seed: run the matcher; in the FIRST half of the statement (by date), a simulated
+For each seed of the chosen split (val by default): run the matcher; in the FIRST half of the statement (by date), a simulated
 reviewer accepts the correct suggestion on every review item whose payer was unclear and whose right
 customer was among the suggestions; each such accept teaches an alias. Then re-run with the aliases and
 score only the SECOND half, which the aliases were not learned from.
-Usage: python learning_eval.py <engine_parent_dir> <eval_data_dir>
+Usage: python eval/run_learning_eval.py <engine_parent_dir> <eval_data_dir> [train|val|test] [--final-test]
 """
 import csv, json, sys
 from pathlib import Path
 sys.path.insert(0, sys.argv[1])
 from engine import match, alias_key
+from eval.splits import SYNTH, guard
+
+SPLIT = sys.argv[3] if len(sys.argv) > 3 and not sys.argv[3].startswith("--") else "val"
+guard({SPLIT}, "--final-test" in sys.argv, f"run_learning_eval {SPLIT}")
 
 DATA = Path(sys.argv[2])
 
@@ -29,7 +33,7 @@ def score(results, truth, ids):
 out = {}
 for tier in (1, 2, 3):
     agg = {"base": {"n": 0, "auto": 0, "auto_ok": 0}, "learned": {"n": 0, "auto": 0, "auto_ok": 0}, "aliases": 0, "alias_used": 0}
-    for seed in (4, 5, 6, 7, 8):
+    for seed in SYNTH[SPLIT]:
         d = DATA / f"tier{tier}_seed{seed}"
         inv, bank = rows(d / "invoices.csv"), rows(d / "bank.csv")
         truth = json.load(open(d / "truth.json"))["payments"]

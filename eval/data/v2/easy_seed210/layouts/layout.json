@@ -1,0 +1,389 @@
+{
+ "statement": {
+  "layout": "L1",
+  "title_rows": 0,
+  "header_row": 0,
+  "totals_rows": 0,
+  "columns": {
+   "Date": "date",
+   "Description": "narration",
+   "Credit": "credit",
+   "Debit": "debit",
+   "Balance": "balance"
+  },
+  "date_format": "iso",
+  "sign_convention": "separate_debit_credit",
+  "has_balance": true,
+  "opening_balance": 386190850,
+  "closing_balance": 585912405,
+  "credit_rows": {
+   "0": "P0001",
+   "1": "P0002",
+   "2": "P0003",
+   "3": "P0004",
+   "4": "P0005",
+   "6": "P0006",
+   "7": "P0007",
+   "8": "P0008",
+   "9": "P0009",
+   "11": "P0010",
+   "13": "P0011",
+   "14": "P0012",
+   "15": "P0013",
+   "16": "P0014",
+   "20": "P0015",
+   "21": "P0016",
+   "22": "P0017",
+   "23": "P0018",
+   "24": "P0019",
+   "25": "P0020",
+   "26": "P0021",
+   "28": "P0022",
+   "29": "P0023",
+   "30": "P0024",
+   "31": "P0025",
+   "32": "P0026",
+   "33": "P0027",
+   "34": "P0028",
+   "36": "P0029",
+   "37": "P0030",
+   "38": "P0031",
+   "39": "P0032",
+   "40": "P0033",
+   "43": "P0034",
+   "44": "P0035",
+   "45": "P0036",
+   "47": "P0037",
+   "48": "P0038",
+   "49": "P0039",
+   "50": "P0040",
+   "51": "P0041",
+   "52": "P0042",
+   "54": "P0043",
+   "55": "P0044",
+   "56": "P0045",
+   "57": "P0046",
+   "58": "P0047",
+   "62": "P0048",
+   "63": "P0049",
+   "65": "P0050",
+   "66": "P0051",
+   "69": "P0052",
+   "70": "P0053",
+   "71": "P0054",
+   "73": "P0055",
+   "74": "P0056",
+   "75": "P0057",
+   "76": "P0058",
+   "77": "P0059",
+   "78": "P0060",
+   "79": "P0061",
+   "80": "P0062",
+   "82": "P0063",
+   "83": "P0064",
+   "84": "P0065",
+   "85": "P0066",
+   "86": "P0067",
+   "90": "P0068",
+   "91": "P0069",
+   "93": "P0070",
+   "94": "P0071",
+   "95": "P0072",
+   "96": "P0073",
+   "100": "P0074",
+   "101": "P0075",
+   "102": "P0076",
+   "103": "P0077",
+   "105": "P0078",
+   "106": "P0079",
+   "107": "P0080",
+   "109": "P0081",
+   "110": "P0082",
+   "112": "P0083",
+   "113": "P0084",
+   "116": "P0085",
+   "117": "P0086",
+   "118": "P0087",
+   "119": "P0088",
+   "120": "P0089",
+   "121": "P0090",
+   "122": "P0091",
+   "125": "P0092",
+   "127": "P0093",
+   "128": "P0094",
+   "130": "P0095",
+   "131": "P0096",
+   "133": "P0097",
+   "134": "P0098",
+   "135": "P0099",
+   "136": "P0100",
+   "137": "P0101",
+   "140": "P0102",
+   "141": "P0103",
+   "142": "P0104",
+   "143": "P0105",
+   "145": "P0106",
+   "147": "P0107",
+   "148": "P0108",
+   "150": "P0109",
+   "153": "P0110",
+   "154": "P0111",
+   "155": "P0112",
+   "156": "P0113",
+   "157": "P0114"
+  }
+ },
+ "invoices": {
+  "layout": "canonical",
+  "columns": {
+   "invoice_id": "invoice_id",
+   "customer_id": "customer_id",
+   "customer_name": "customer_name",
+   "invoice_date": "invoice_date",
+   "due_date": "due_date",
+   "amount": "amount"
+  }
+ },
+ "tokens": {
+  "SHARMA TRADERS": {
+   "customer_id": "C01",
+   "role": "name",
+   "accounts": [
+    "21498339268663"
+   ],
+   "vpa": "sharmatrad@paytm"
+  },
+  "RAMESH SHARMA": {
+   "customer_id": "C01",
+   "role": "proprietor",
+   "accounts": [
+    "23892844900213"
+   ],
+   "vpa": "rameshshar@paytm"
+  },
+  "RK SHARMA AND SONS": {
+   "customer_id": "C01",
+   "role": "sister",
+   "accounts": [
+    "50837183113800"
+   ],
+   "vpa": "rksharmaan@okicici"
+  },
+  "GUPTA STORES": {
+   "customer_id": "C02",
+   "role": "name",
+   "accounts": [
+    "69424630038103"
+   ],
+   "vpa": "guptastore@paytm"
+  },
+  "ANIL GUPTA": {
+   "customer_id": "C02",
+   "role": "proprietor",
+   "accounts": [
+    "11572954044058"
+   ],
+   "vpa": "anilgupta@okhdfcbank"
+  },
+  "GUPTA WHOLESALE": {
+   "customer_id": "C02",
+   "role": "sister",
+   "accounts": [
+    "45265243834464"
+   ],
+   "vpa": "guptawhole@okhdfcbank"
+  },
+  "PATEL ENTERPRISES": {
+   "customer_id": "C03",
+   "role": "name",
+   "accounts": [
+    "89389722366531"
+   ],
+   "vpa": "patelenter@okhdfcbank"
+  },
+  "HITESH PATEL": {
+   "customer_id": "C03",
+   "role": "proprietor",
+   "accounts": [
+    "60552481679922"
+   ],
+   "vpa": "hiteshpate@paytm"
+  },
+  "PATEL BROTHERS": {
+   "customer_id": "C03",
+   "role": "sister",
+   "accounts": [
+    "61503203384578"
+   ],
+   "vpa": "patelbroth@axl"
+  },
+  "SHARMA ELECTRICALS": {
+   "customer_id": "C04",
+   "role": "name",
+   "accounts": [
+    "17339300892658"
+   ],
+   "vpa": "sharmaelec@okhdfcbank"
+  },
+  "SUNITA SHARMA": {
+   "customer_id": "C04",
+   "role": "proprietor",
+   "accounts": [
+    "69034292558156"
+   ],
+   "vpa": "sunitashar@oksbi"
+  },
+  "SS ELECTRIC WORKS": {
+   "customer_id": "C04",
+   "role": "sister",
+   "accounts": [
+    "85072842841399"
+   ],
+   "vpa": "sselectric@axl"
+  },
+  "VERMA HARDWARE": {
+   "customer_id": "C05",
+   "role": "name",
+   "accounts": [
+    "54499450167807"
+   ],
+   "vpa": "vermahardw@oksbi"
+  },
+  "DEEPAK VERMA": {
+   "customer_id": "C05",
+   "role": "proprietor",
+   "accounts": [
+    "95243107044525"
+   ],
+   "vpa": "deepakverm@ybl"
+  },
+  "VERMA TOOLS": {
+   "customer_id": "C05",
+   "role": "sister",
+   "accounts": [
+    "94476849745304"
+   ],
+   "vpa": "vermatools@ybl"
+  },
+  "SINGH AUTO PARTS": {
+   "customer_id": "C06",
+   "role": "name",
+   "accounts": [
+    "52723852345080"
+   ],
+   "vpa": "singhautop@okhdfcbank"
+  },
+  "GURPREET SINGH": {
+   "customer_id": "C06",
+   "role": "proprietor",
+   "accounts": [
+    "36546180300359"
+   ],
+   "vpa": "gurpreetsi@paytm"
+  },
+  "GS MOTORS": {
+   "customer_id": "C06",
+   "role": "sister",
+   "accounts": [
+    "42819594526481"
+   ],
+   "vpa": "gsmotors@oksbi"
+  },
+  "MEHTA TEXTILES": {
+   "customer_id": "C07",
+   "role": "name",
+   "accounts": [
+    "36895337831109"
+   ],
+   "vpa": "mehtatexti@ybl"
+  },
+  "KIRAN MEHTA": {
+   "customer_id": "C07",
+   "role": "proprietor",
+   "accounts": [
+    "45152081461942"
+   ],
+   "vpa": "kiranmehta@axl"
+  },
+  "MEHTA FABRICS": {
+   "customer_id": "C07",
+   "role": "sister",
+   "accounts": [
+    "80555077108800"
+   ],
+   "vpa": "mehtafabri@ybl"
+  },
+  "REDDY AGRO FOODS": {
+   "customer_id": "C08",
+   "role": "name",
+   "accounts": [
+    "93010712190911"
+   ],
+   "vpa": "reddyagrof@paytm"
+  },
+  "SRINIVAS REDDY": {
+   "customer_id": "C08",
+   "role": "proprietor",
+   "accounts": [
+    "33509844489484"
+   ],
+   "vpa": "srinivasre@okhdfcbank"
+  },
+  "REDDY FARMS": {
+   "customer_id": "C08",
+   "role": "sister",
+   "accounts": [
+    "16447171787672"
+   ],
+   "vpa": "reddyfarms@oksbi"
+  },
+  "IYER PHARMA": {
+   "customer_id": "C09",
+   "role": "name",
+   "accounts": [
+    "11124892202877"
+   ],
+   "vpa": "iyerpharma@ybl"
+  },
+  "LAKSHMI IYER": {
+   "customer_id": "C09",
+   "role": "proprietor",
+   "accounts": [
+    "61736949420021"
+   ],
+   "vpa": "lakshmiiye@okhdfcbank"
+  },
+  "IYER MEDICALS": {
+   "customer_id": "C09",
+   "role": "sister",
+   "accounts": [
+    "40051419353414"
+   ],
+   "vpa": "iyermedica@axl"
+  },
+  "KHAN GARMENTS": {
+   "customer_id": "C10",
+   "role": "name",
+   "accounts": [
+    "39032971530409"
+   ],
+   "vpa": "khangarmen@axl"
+  },
+  "IMRAN KHAN": {
+   "customer_id": "C10",
+   "role": "proprietor",
+   "accounts": [
+    "13936717836505"
+   ],
+   "vpa": "imrankhan@okicici"
+  },
+  "KHAN FASHIONS": {
+   "customer_id": "C10",
+   "role": "sister",
+   "accounts": [
+    "48428437443468"
+   ],
+   "vpa": "khanfashio@ybl"
+  }
+ }
+}

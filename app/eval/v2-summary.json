@@ -1,0 +1,920 @@
+{
+ "run": "2026-12-18T08:16:57+00:00",
+ "split": "val",
+ "profiles": {
+  "easy": {
+   "ledgers": 10,
+   "payments": 1122,
+   "systems": {
+    "v1-rules": {
+     "auto_precision": {
+      "value": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "num": 1001,
+      "den": 1001
+     },
+     "wrong_confident_rate": {
+      "value": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "num": 0,
+      "den": 1122
+     },
+     "auto_coverage": {
+      "value": 0.8921568627450981,
+      "lo": 0.8643919510061242,
+      "hi": 0.9176365264100269,
+      "num": 1001,
+      "den": 1122
+     },
+     "payment_exact_match": {
+      "value": 0.9518716577540107,
+      "lo": 0.9396325459317585,
+      "hi": 0.9620476610767873,
+      "num": 1068,
+      "den": 1122
+     },
+     "trap_handling": {
+      "value": null,
+      "lo": null,
+      "hi": null
+     },
+     "review_recall_top3": {
+      "value": null,
+      "lo": null,
+      "hi": null
+     }
+    },
+    "v1-code": {
+     "auto_precision": {
+      "value": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "num": 1035,
+      "den": 1035
+     },
+     "wrong_confident_rate": {
+      "value": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "num": 0,
+      "den": 1122
+     },
+     "auto_coverage": {
+      "value": 0.9224598930481284,
+      "lo": 0.8972542072630647,
+      "hi": 0.9436997319034852,
+      "num": 1035,
+      "den": 1122
+     },
+     "payment_exact_match": {
+      "value": 0.9991087344028521,
+      "lo": 0.9972652689152234,
+      "hi": 1.0,
+      "num": 1121,
+      "den": 1122
+     },
+     "trap_handling": {
+      "value": null,
+      "lo": null,
+      "hi": null
+     },
+     "review_recall_top3": {
+      "value": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "num": 20,
+      "den": 20
+     }
+    },
+    "v2-read": {
+     "auto_precision": {
+      "value": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "num": 1035,
+      "den": 1035
+     },
+     "wrong_confident_rate": {
+      "value": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "num": 0,
+      "den": 1122
+     },
+     "auto_coverage": {
+      "value": 0.9224598930481284,
+      "lo": 0.8972542072630647,
+      "hi": 0.9436997319034852,
+      "num": 1035,
+      "den": 1122
+     },
+     "payment_exact_match": {
+      "value": 0.9991087344028521,
+      "lo": 0.9972652689152234,
+      "hi": 1.0,
+      "num": 1121,
+      "den": 1122
+     },
+     "trap_handling": {
+      "value": null,
+      "lo": null,
+      "hi": null
+     },
+     "review_recall_top3": {
+      "value": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "num": 20,
+      "den": 20
+     }
+    },
+    "v2-scored": {
+     "auto_precision": {
+      "value": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "num": 1050,
+      "den": 1050
+     },
+     "wrong_confident_rate": {
+      "value": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "num": 0,
+      "den": 1122
+     },
+     "auto_coverage": {
+      "value": 0.9358288770053476,
+      "lo": 0.911169744942832,
+      "hi": 0.9575596816976127,
+      "num": 1050,
+      "den": 1122
+     },
+     "payment_exact_match": {
+      "value": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "num": 1122,
+      "den": 1122
+     },
+     "trap_handling": {
+      "value": null,
+      "lo": null,
+      "hi": null
+     },
+     "review_recall_top3": {
+      "value": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "num": 5,
+      "den": 5
+     }
+    }
+   }
+  },
+  "medium": {
+   "ledgers": 10,
+   "payments": 1647,
+   "systems": {
+    "v1-rules": {
+     "auto_precision": {
+      "value": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "num": 976,
+      "den": 976
+     },
+     "wrong_confident_rate": {
+      "value": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "num": 0,
+      "den": 1647
+     },
+     "auto_coverage": {
+      "value": 0.5925925925925926,
+      "lo": 0.5740162398500936,
+      "hi": 0.6109112709832134,
+      "num": 976,
+      "den": 1647
+     },
+     "payment_exact_match": {
+      "value": 0.6581663630843959,
+      "lo": 0.6375,
+      "hi": 0.6777251184834123,
+      "num": 1084,
+      "den": 1647
+     },
+     "trap_handling": {
+      "value": null,
+      "lo": null,
+      "hi": null
+     },
+     "review_recall_top3": {
+      "value": null,
+      "lo": null,
+      "hi": null
+     }
+    },
+    "v1-code": {
+     "auto_precision": {
+      "value": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "num": 1317,
+      "den": 1317
+     },
+     "wrong_confident_rate": {
+      "value": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "num": 0,
+      "den": 1647
+     },
+     "auto_coverage": {
+      "value": 0.7996357012750456,
+      "lo": 0.7845238095238095,
+      "hi": 0.8137019230769231,
+      "num": 1317,
+      "den": 1647
+     },
+     "payment_exact_match": {
+      "value": 0.9781420765027322,
+      "lo": 0.9703153988868275,
+      "hi": 0.9854721549636803,
+      "num": 1611,
+      "den": 1647
+     },
+     "trap_handling": {
+      "value": null,
+      "lo": null,
+      "hi": null
+     },
+     "review_recall_top3": {
+      "value": 0.9728506787330317,
+      "lo": 0.9504504504504504,
+      "hi": 0.9950980392156863,
+      "num": 215,
+      "den": 221
+     }
+    },
+    "v2-read": {
+     "auto_precision": {
+      "value": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "num": 1317,
+      "den": 1317
+     },
+     "wrong_confident_rate": {
+      "value": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "num": 0,
+      "den": 1647
+     },
+     "auto_coverage": {
+      "value": 0.7996357012750456,
+      "lo": 0.7845238095238095,
+      "hi": 0.8137019230769231,
+      "num": 1317,
+      "den": 1647
+     },
+     "payment_exact_match": {
+      "value": 0.9781420765027322,
+      "lo": 0.9703153988868275,
+      "hi": 0.9854721549636803,
+      "num": 1611,
+      "den": 1647
+     },
+     "trap_handling": {
+      "value": null,
+      "lo": null,
+      "hi": null
+     },
+     "review_recall_top3": {
+      "value": 0.9728506787330317,
+      "lo": 0.9504504504504504,
+      "hi": 0.9950980392156863,
+      "num": 215,
+      "den": 221
+     }
+    },
+    "v2-scored": {
+     "auto_precision": {
+      "value": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "num": 1403,
+      "den": 1403
+     },
+     "wrong_confident_rate": {
+      "value": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "num": 0,
+      "den": 1647
+     },
+     "auto_coverage": {
+      "value": 0.8518518518518519,
+      "lo": 0.8364179104477611,
+      "hi": 0.8661800486618005,
+      "num": 1403,
+      "den": 1647
+     },
+     "payment_exact_match": {
+      "value": 0.9829993928354585,
+      "lo": 0.9751515151515151,
+      "hi": 0.9896151496640195,
+      "num": 1619,
+      "den": 1647
+     },
+     "trap_handling": {
+      "value": null,
+      "lo": null,
+      "hi": null
+     },
+     "review_recall_top3": {
+      "value": 0.9555555555555556,
+      "lo": 0.9181818181818182,
+      "hi": 0.9913793103448276,
+      "num": 129,
+      "den": 135
+     }
+    }
+   }
+  },
+  "hard": {
+   "ledgers": 10,
+   "payments": 3162,
+   "systems": {
+    "v1-rules": {
+     "auto_precision": {
+      "value": 0.9910873440285205,
+      "lo": 0.9852045256744996,
+      "hi": 0.9964881474978051,
+      "num": 1112,
+      "den": 1122
+     },
+     "wrong_confident_rate": {
+      "value": 0.0031625553447185324,
+      "lo": 0.0012464942349641633,
+      "hi": 0.005329153605015674,
+      "num": 10,
+      "den": 3162
+     },
+     "auto_coverage": {
+      "value": 0.3548387096774194,
+      "lo": 0.3456019962570181,
+      "hi": 0.3648393194706994,
+      "num": 1122,
+      "den": 3162
+     },
+     "payment_exact_match": {
+      "value": 0.4244149272612271,
+      "lo": 0.4190871369294606,
+      "hi": 0.4296826384567517,
+      "num": 1342,
+      "den": 3162
+     },
+     "trap_handling": {
+      "value": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "num": 0,
+      "den": 173
+     },
+     "review_recall_top3": {
+      "value": null,
+      "lo": null,
+      "hi": null
+     }
+    },
+    "v1-code": {
+     "auto_precision": {
+      "value": 0.985675306957708,
+      "lo": 0.9813148788927336,
+      "hi": 0.9904240766073872,
+      "num": 1445,
+      "den": 1466
+     },
+     "wrong_confident_rate": {
+      "value": 0.006641366223908918,
+      "lo": 0.004460019114367633,
+      "hi": 0.008631713554987212,
+      "num": 21,
+      "den": 3162
+     },
+     "auto_coverage": {
+      "value": 0.46363061353573687,
+      "lo": 0.4508999052731291,
+      "hi": 0.4747572815533981,
+      "num": 1466,
+      "den": 3162
+     },
+     "payment_exact_match": {
+      "value": 0.7839974699557243,
+      "lo": 0.7704081632653061,
+      "hi": 0.7968015051740357,
+      "num": 2479,
+      "den": 3162
+     },
+     "trap_handling": {
+      "value": 0.9884393063583815,
+      "lo": 0.9698795180722891,
+      "hi": 1.0,
+      "num": 171,
+      "den": 173
+     },
+     "review_recall_top3": {
+      "value": 0.8275623268698061,
+      "lo": 0.8015427769985974,
+      "hi": 0.8537803138373752,
+      "num": 1195,
+      "den": 1444
+     }
+    },
+    "v2-read": {
+     "auto_precision": {
+      "value": 0.9895641497851443,
+      "lo": 0.9845774213448488,
+      "hi": 0.9945421467556095,
+      "num": 1612,
+      "den": 1629
+     },
+     "wrong_confident_rate": {
+      "value": 0.005376344086021506,
+      "lo": 0.002830188679245283,
+      "hi": 0.007936507936507936,
+      "num": 17,
+      "den": 3162
+     },
+     "auto_coverage": {
+      "value": 0.5151802656546489,
+      "lo": 0.49937382592360674,
+      "hi": 0.5274621212121212,
+      "num": 1629,
+      "den": 3162
+     },
+     "payment_exact_match": {
+      "value": 0.8115117014547755,
+      "lo": 0.79974449057809,
+      "hi": 0.8227927363807138,
+      "num": 2566,
+      "den": 3162
+     },
+     "trap_handling": {
+      "value": 0.9942196531791907,
+      "lo": 0.9821428571428571,
+      "hi": 1.0,
+      "num": 172,
+      "den": 173
+     },
+     "review_recall_top3": {
+      "value": 0.8447626224566692,
+      "lo": 0.8195542774982028,
+      "hi": 0.8694292415949961,
+      "num": 1121,
+      "den": 1327
+     }
+    },
+    "v2-scored": {
+     "auto_precision": {
+      "value": 0.992022792022792,
+      "lo": 0.9874786568013659,
+      "hi": 0.9965357967667436,
+      "num": 1741,
+      "den": 1755
+     },
+     "wrong_confident_rate": {
+      "value": 0.004427577482605946,
+      "lo": 0.0019169329073482429,
+      "hi": 0.007010834926704908,
+      "num": 14,
+      "den": 3162
+     },
+     "auto_coverage": {
+      "value": 0.5550284629981025,
+      "lo": 0.5405320813771518,
+      "hi": 0.5673871582962492,
+      "num": 1755,
+      "den": 3162
+     },
+     "payment_exact_match": {
+      "value": 0.8431372549019608,
+      "lo": 0.8333859261596718,
+      "hi": 0.8526048284625158,
+      "num": 2666,
+      "den": 3162
+     },
+     "trap_handling": {
+      "value": 0.9942196531791907,
+      "lo": 0.9821428571428571,
+      "hi": 1.0,
+      "num": 172,
+      "den": 173
+     },
+     "review_recall_top3": {
+      "value": 0.8409658617818485,
+      "lo": 0.8140495867768595,
+      "hi": 0.8672340425531915,
+      "num": 1010,
+      "den": 1201
+     }
+    }
+   }
+  }
+ },
+ "gen_check": {
+  "narration_p50": {
+   "generated": 27,
+   "real": 25,
+   "tolerance": 3,
+   "ok": true
+  },
+  "narration_p90": {
+   "generated": 32,
+   "real": 28,
+   "tolerance": 4,
+   "ok": true
+  },
+  "payer_p50": {
+   "generated": 3,
+   "real": 3,
+   "tolerance": 1,
+   "ok": true
+  },
+  "payer_p90": {
+   "generated": 11,
+   "real": 13,
+   "tolerance": 2,
+   "ok": true
+  },
+  "utr_p50": {
+   "generated": 16,
+   "real": 16,
+   "tolerance": 0,
+   "ok": true
+  }
+ },
+ "stress": {
+  "field_width": [
+   {
+    "level": "48",
+    "precision": 0.9887920298879203,
+    "coverage": 0.5025031289111389
+   },
+   {
+    "level": "40",
+    "precision": 0.9884615384615385,
+    "coverage": 0.4881101376720901
+   },
+   {
+    "level": "32",
+    "precision": 0.9878869448183042,
+    "coverage": 0.46495619524405507
+   },
+   {
+    "level": "26",
+    "precision": 0.988031914893617,
+    "coverage": 0.47058823529411764
+   },
+   {
+    "level": "20",
+    "precision": 0.9871794871794872,
+    "coverage": 0.24405506883604505
+   }
+  ],
+  "no_ref_share": [
+   {
+    "level": "0%",
+    "precision": 0.9891304347826086,
+    "coverage": 0.46057571964956195
+   },
+   {
+    "level": "25%",
+    "precision": 0.9906040268456375,
+    "coverage": 0.4662077596996245
+   },
+   {
+    "level": "50%",
+    "precision": 0.9878869448183042,
+    "coverage": 0.46495619524405507
+   },
+   {
+    "level": "75%",
+    "precision": 0.9878869448183042,
+    "coverage": 0.46495619524405507
+   },
+   {
+    "level": "100%",
+    "precision": 0.9890859481582538,
+    "coverage": 0.45869837296620775
+   }
+  ],
+  "lump_share": [
+   {
+    "level": "5%",
+    "precision": 0.9919724770642202,
+    "coverage": 0.42412451361867703
+   },
+   {
+    "level": "10%",
+    "precision": 0.9946524064171123,
+    "coverage": 0.4153248195446974
+   },
+   {
+    "level": "20%",
+    "precision": 0.9878869448183042,
+    "coverage": 0.46495619524405507
+   },
+   {
+    "level": "30%",
+    "precision": 0.9886363636363636,
+    "coverage": 0.48719723183391006
+   },
+   {
+    "level": "40%",
+    "precision": 0.9813874788494078,
+    "coverage": 0.46352941176470586
+   }
+  ],
+  "trap_share": [
+   {
+    "level": "0%",
+    "precision": 0.9904761904761905,
+    "coverage": 0.4788273615635179
+   },
+   {
+    "level": "3%",
+    "precision": 0.9970544918998527,
+    "coverage": 0.4375
+   },
+   {
+    "level": "6%",
+    "precision": 0.9878869448183042,
+    "coverage": 0.46495619524405507
+   },
+   {
+    "level": "12%",
+    "precision": 0.9799196787148594,
+    "coverage": 0.4446428571428571
+   },
+   {
+    "level": "20%",
+    "precision": 0.986322188449848,
+    "coverage": 0.39927184466019416
+   }
+  ]
+ },
+ "criteria": {
+  "status": "frozen",
+  "sha256": "b18b029c687c77f9933388bde6f8f2f6a6960aa7492854d4c6f3302f5cfccb03",
+  "targets": [
+   {
+    "id": "hard_auto_precision",
+    "metric": "auto_precision",
+    "profile": "hard",
+    "op": ">=",
+    "value": 0.99,
+    "lower_bound_at_least": 0.98,
+    "note": "lower bound: 95% interval, bootstrap over ledgers"
+   },
+   {
+    "id": "hard_wrong_confident",
+    "metric": "wrong_confident_rate",
+    "profile": "hard",
+    "op": "<=",
+    "value": 0.005
+   },
+   {
+    "id": "hard_traps_to_review",
+    "metric": "trap_handling",
+    "profile": "hard",
+    "op": ">=",
+    "value": 0.95
+   },
+   {
+    "id": "hard_coverage_gain",
+    "metric": "auto_coverage",
+    "profile": "hard",
+    "op": ">=",
+    "relative_to": "v1-code",
+    "delta": 0.1,
+    "note": "v1-code measured on the same test ledgers in the same run"
+   },
+   {
+    "id": "unseen_family_mapping",
+    "metric": "files_mapped_with_no_person",
+    "scope": "real test families",
+    "op": ">=",
+    "value": 0.9
+   },
+   {
+    "id": "wrong_mappings_accepted",
+    "metric": "wrong_mappings_accepted",
+    "op": "==",
+    "value": 0,
+    "note": "reported as 0 observed across N deliberately broken mappings and all real files, with N stated"
+   },
+   {
+    "id": "wrong_payer_reads",
+    "metric": "wrong_payer_rate",
+    "scope": "real test families",
+    "op": "<=",
+    "value": 0.01
+   },
+   {
+    "id": "grounding_violations",
+    "metric": "accepted_grounding_violations",
+    "op": "==",
+    "value": 0,
+    "note": "reported with the number of model answers checked"
+   },
+   {
+    "id": "model_budget",
+    "metric": "model_calls_and_cost",
+    "op": "within",
+    "value": "the budget stated for each phase in docs/v2-log.md"
+   }
+  ]
+ },
+ "ingest": {
+  "statement_files": 30,
+  "mapped_no_person": 30,
+  "roles_right": 30,
+  "rows_right": 30,
+  "xlsx_rows_right": 30,
+  "matching_same": 30,
+  "broken_tried": 72,
+  "wrong_mappings_accepted": 0,
+  "layouts": 8,
+  "real": {
+   "family": "kaggle_indfor_2015_19",
+   "split": "train",
+   "status": "mapped",
+   "roles_right": true,
+   "rows": 116201,
+   "running_balance": 1.0
+  }
+ },
+ "reading": {
+  "hard_payments": 2988,
+  "top1_v1": 0.8186077643908969,
+  "top1_v2": 0.8862115127175368,
+  "confident_v1": 0.6358768406961178,
+  "confident_v2": 0.785809906291834,
+  "confident_wrong_v1": 0.001004016064257028,
+  "confident_wrong_v2": 0.0006693440428380187,
+  "real_rows": 11981,
+  "real_clean_v1": 0.6856689758784742,
+  "real_clean_v2": 0.6856689758784742,
+  "real_wrong_v1": 0.01552458058592772,
+  "real_wrong_v2": 0.011184375260829648
+ },
+ "curve": {
+  "chosen": 0.96,
+  "rule": "smallest grid threshold with hard val precision >= 0.990, its 95% ledger-bootstrap lower bound >= 0.980, hard wrong autos <= 0.005 of payments, and easy and medium val precision >= 0.995",
+  "points": [
+   {
+    "t": 0.5,
+    "precision": 0.9650073928043371,
+    "lo": 0.9563082965144821,
+    "coverage": 0.6416824794433903,
+    "wrong": 0.02245414294750158
+   },
+   {
+    "t": 0.6,
+    "precision": 0.9747474747474747,
+    "lo": 0.967644084934277,
+    "coverage": 0.6261859582542695,
+    "wrong": 0.015812776723592662
+   },
+   {
+    "t": 0.7,
+    "precision": 0.984399375975039,
+    "lo": 0.9802802283341983,
+    "coverage": 0.6081593927893738,
+    "wrong": 0.009487666034155597
+   },
+   {
+    "t": 0.8,
+    "precision": 0.9894179894179894,
+    "lo": 0.9858638743455498,
+    "coverage": 0.5977229601518027,
+    "wrong": 0.006325110689437065
+   },
+   {
+    "t": 0.85,
+    "precision": 0.9898341359015517,
+    "lo": 0.9863803038239917,
+    "coverage": 0.5910815939278937,
+    "wrong": 0.006008855154965212
+   },
+   {
+    "t": 0.9,
+    "precision": 0.9897074756229686,
+    "lo": 0.986013986013986,
+    "coverage": 0.5838077166350412,
+    "wrong": 0.006008855154965212
+   },
+   {
+    "t": 0.92,
+    "precision": 0.9902120717781403,
+    "lo": 0.9860440150295223,
+    "coverage": 0.5815939278937381,
+    "wrong": 0.0056925996204933585
+   },
+   {
+    "t": 0.94,
+    "precision": 0.990174672489083,
+    "lo": 0.9859838274932614,
+    "coverage": 0.5793801391524351,
+    "wrong": 0.0056925996204933585
+   },
+   {
+    "t": 0.95,
+    "precision": 0.9906593406593407,
+    "lo": 0.9868995633187773,
+    "coverage": 0.5755850727387729,
+    "wrong": 0.005376344086021506
+   },
+   {
+    "t": 0.96,
+    "precision": 0.992022792022792,
+    "lo": 0.9875565610859729,
+    "coverage": 0.5550284629981025,
+    "wrong": 0.004427577482605946
+   },
+   {
+    "t": 0.97,
+    "precision": 0.9928656361474435,
+    "lo": 0.9881376037959668,
+    "coverage": 0.5319418089816572,
+    "wrong": 0.003795066413662239
+   },
+   {
+    "t": 0.975,
+    "precision": 0.9927667269439421,
+    "lo": 0.987929993964997,
+    "coverage": 0.5246679316888045,
+    "wrong": 0.003795066413662239
+   },
+   {
+    "t": 0.98,
+    "precision": 0.9938385705483672,
+    "lo": 0.9896214896214897,
+    "coverage": 0.5132827324478179,
+    "wrong": 0.0031625553447185324
+   },
+   {
+    "t": 0.985,
+    "precision": 0.9935064935064936,
+    "lo": 0.9891165172855314,
+    "coverage": 0.48703352308665404,
+    "wrong": 0.0031625553447185324
+   },
+   {
+    "t": 0.99,
+    "precision": 0.9950773558368495,
+    "lo": 0.990271021542738,
+    "coverage": 0.4497153700189753,
+    "wrong": 0.002213788741302973
+   },
+   {
+    "t": 0.9925,
+    "precision": 0.9962321024868124,
+    "lo": 0.9932533733133433,
+    "coverage": 0.4196710942441493,
+    "wrong": 0.0015812776723592662
+   },
+   {
+    "t": 0.995,
+    "precision": 0.9973913043478261,
+    "lo": 0.9947368421052631,
+    "coverage": 0.36369386464263126,
+    "wrong": 0.0009487666034155598
+   },
+   {
+    "t": 0.9975,
+    "precision": 0.9987163029525032,
+    "lo": 0.9962121212121212,
+    "coverage": 0.2463630613535737,
+    "wrong": 0.00031625553447185326
+   },
+   {
+    "t": 0.999,
+    "precision": 1.0,
+    "lo": 1.0,
+    "coverage": 0.09044908285895004,
+    "wrong": 0.0
+   }
+  ]
+ },
+ "calibration": {
+  "ece": 0.009320674658636445,
+  "proposals": 7352
+ }
+}

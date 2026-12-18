@@ -46,6 +46,13 @@ _CHANNELS = ("UPI", "NEFT", "IMPS", "RTGS", "CHQ", "CLG", "ACH")
 _REF_RE = re.compile(r"\b(?:INVOICE|INV|BILL)[\s\-#:./]*((?:\d{2,7}(?:\s*(?:,|&|AND|\s)\s*)?)+)", re.I)
 _SKIP_TOKENS = {"P2A", "P2M", "PAYMENT", "PAY", "TRF", "TRANSFER", "FROM", "TO", "BY", "NA", "UPI", "NEFT",
                 "IMPS", "RTGS", "CR", "INB", "MOB", "OK"}
+# A title alone ('NEFT/SBIN.../Mr' once the bank cut the name off) is not a payer.
+_TITLES = {"MR", "MRS", "MS", "M S", "SMT", "SHRI", "DR", "KUM"}
+_NON_INVOICE_RE = [re.compile(p) for p in config.NON_INVOICE_PATTERNS]
+# 'IMPS 818515314153 FROM AS', 'TRF FROM  SONU MOBILE', 'TRF FRM 409000362497': payer follows FROM.
+_FROM_RE = re.compile(r"^(?:IMPS\b.*?|TRF)\s+(?:FROM|FRM)\b[\s,]*(.*)$")
+# 'CHQ DEP/582561/OWDEL1/SBI': cheque number, clearing house, drawee bank; any payer text comes after.
+_CHQ_DEP_RE = re.compile(r"^CHQ DEP/[^/]*/[^/]*/[^/]*/?(.*)$")
 
 
 @dataclass
@@ -67,14 +74,24 @@ def parse_narration(raw: str) -> Narration:
         refs.extend(re.findall(r"\d{2,7}", m.group(1)))
     stripped = _REF_RE.sub(" ", upper)
 
-    non_invoice = any(k in upper for k in config.NON_INVOICE_KEYWORDS) and not refs
+    non_invoice = (any(k in upper for k in config.NON_INVOICE_KEYWORDS)
+                   or any(p.search(upper) for p in _NON_INVOICE_RE)) and not refs
 
     payer = ""
+    m_from = _FROM_RE.match(stripped.strip())
+    m_chq = _CHQ_DEP_RE.match(stripped.strip())
+    if m_from or m_chq:
+        rest = (m_from or m_chq).group(1)
+        words = [w for w in re.split(r"[\s/,]+", rest) if w and not any(ch.isdigit() for ch in w)]
+        cand = " ".join(words)
+        if sum(ch.isalpha() for ch in cand) >= 2 and cand not in _TITLES:
+            payer = cand
+        return Narration(raw=text, channel=channel, payer=payer, refs=refs, non_invoice=non_invoice)
     tokens = [t.strip() for t in re.split(r"[/\-|]", stripped)]
     for t in tokens[1:] if channel != "OTHER" else tokens:
         if not t or "@" in t:
             continue
-        if t in _SKIP_TOKENS or t in _CHANNELS:
+        if t in _SKIP_TOKENS or t in _CHANNELS or t in _TITLES:
             continue
         letters = sum(ch.isalpha() for ch in t)
         digits = sum(ch.isdigit() for ch in t)
@@ -95,6 +112,9 @@ def clean_name(name: str) -> str:
 def core_name(name: str) -> str:
     toks = [t for t in clean_name(name).split() if t not in config.NAME_SUFFIXES]
     return " ".join(toks)
+
+
+_TITLE_WORDS = {"ms", "mr", "mrs", "smt", "shri", "dr"}
 
 
 def _abbrev_score(payer_toks: list[str], cust_toks: list[str]) -> float:
@@ -127,7 +147,14 @@ def name_score(payer: str, customer: str) -> float:
     pc, cc = core_name(p), core_name(c)
     s_core = SequenceMatcher(None, pc, cc).ratio() if pc and cc else 0.0
     s_full = SequenceMatcher(None, p.replace(" ", ""), c.replace(" ", "")).ratio()
-    s_abbr = _abbrev_score(p.split(), c.split())
+    # a leading title ('ms kapoor', 'm s joshi') says nothing about which customer it is
+    ptoks = p.split()
+    while len(ptoks) > 1 and (ptoks[0] in _TITLE_WORDS or (ptoks[0] == "m" and ptoks[1] == "s")):
+        ptoks = ptoks[2:] if ptoks[0] == "m" else ptoks[1:]
+    s_abbr = _abbrev_score(ptoks, c.split())
+    # bank cut a name written without spaces ('dasprin' for 'das printers'): a prefix of the joined name
+    if len(ptoks) == 1 and len(ptoks[0]) >= 6 and c.replace(" ", "").startswith(ptoks[0]) and " " in c:
+        s_abbr = max(s_abbr, 0.80 + 0.15 * min(1.0, len(ptoks[0]) / len(c.replace(" ", ""))))
     if len(p.split()) > 1 and len(p.split()[-1]) == 1:
         # abbreviated payer ('sharma e'): the initial must fit, so fuzzy ratios alone cannot carry it
         return round(s_abbr if s_abbr else min(max(s_core, s_full), 0.6), 4)

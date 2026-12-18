@@ -3,7 +3,8 @@
 Needs OPENROUTER_API_KEY, or LLM_PROVIDER=groq with GROQ_API_KEY. Free models are rate limited, so this runs a bounded sample.
 
   python -m eval.run_llm_eval --dry-run                    # count calls, no network
-  python -m eval.run_llm_eval --tier 3 --seeds 4 5 6 7 8 --runs 3 --b1-sample 40
+  python -m eval.run_llm_eval --tier 3 --runs 3 --b1-sample 40   # val seeds by default
+  Test seeds need --final-test (see eval/splits.py).
 
 Writes eval/results/llm_<tag>.json with per-run metrics, usage and raw outputs.
 B1 and the comparison rows for Final and B0 are scored on the same sampled payments.
@@ -22,6 +23,7 @@ from engine import match
 from engine.llm import Client
 from eval.baselines.b1 import run_b1
 from eval.run_eval import DATA_DIR, RESULTS_DIR, evaluate, read_csv
+from eval.splits import SYNTH, guard, split_of_seed
 
 
 def load(tier: int, seed: int):
@@ -44,7 +46,8 @@ def pct(vals):
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--tier", type=int, default=3)
-    ap.add_argument("--seeds", type=int, nargs="+", default=[4, 5, 6, 7, 8])
+    ap.add_argument("--seeds", type=int, nargs="+", default=SYNTH["val"])
+    ap.add_argument("--final-test", action="store_true", help="unlock the test split (final run only)")
     ap.add_argument("--runs", type=int, default=1, help="repeats of the LLM stages per seed")
     ap.add_argument("--b1-sample", type=int, default=40, help="payments per seed for B1 (0 to skip)")
     ap.add_argument("--b1-runs", type=int, default=1)
@@ -52,6 +55,7 @@ def main() -> None:
     ap.add_argument("--tag", default=None)
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
+    guard({split_of_seed(s) for s in a.seeds}, a.final_test, f"run_llm_eval seeds {a.seeds}")
 
     planned = 0
     for seed in a.seeds:
@@ -81,7 +85,8 @@ def main() -> None:
                      llm_call_rate=u.calls / len(bank))
             out["final_llm"].append({"seed": seed, "run": run, "metrics": m,
                                      "rules_only_metrics": evaluate(rules, truth)[0],
-                                     "llm_outputs": [{k: r[k] for k in ("payment_id", "status", "reason", "llm")}
+                                     "llm_outputs": [{k: r.get(k) for k in ("payment_id", "status", "reason", "llm", "narration",
+                                                                       "amount", "payer", "allocations", "suggestions")}
                                                      for r in res if r.get("llm")]})
             print(f"seed {seed} run {run}: Final+LLM auto precision {m['auto_precision']}, "
                   f"coverage {m['auto_coverage']:.3f}, calls {u.calls}, failures {u.failures}")

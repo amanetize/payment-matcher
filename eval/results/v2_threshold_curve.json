@@ -1,0 +1,2402 @@
+{
+ "created": "2026-12-18T08:16:31+00:00",
+ "rule": "smallest grid threshold with hard val precision >= 0.990, its 95% ledger-bootstrap lower bound >= 0.980, hard wrong autos <= 0.005 of payments, and easy and medium val precision >= 0.995",
+ "model": "ranker-v1",
+ "chosen": 0.96,
+ "curve": [
+  {
+   "threshold": 0.5,
+   "passes": false,
+   "easy": {
+    "auto_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1055,
+     "den": 1055
+    },
+    "auto_coverage": {
+     "value": 0.9402852049910874,
+     "lo": 0.91651865008881,
+     "hi": 0.9608192341941229,
+     "ledgers": 10,
+     "num": 1055,
+     "den": 1122
+    },
+    "wrong_confident_rate": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "ledgers": 10,
+     "num": 0,
+     "den": 1122
+    },
+    "trap_handling": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "ledgers": 10
+    },
+    "payment_exact_match": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1122,
+     "den": 1122
+    }
+   },
+   "medium": {
+    "auto_precision": {
+     "value": 0.9918367346938776,
+     "lo": 0.9883641341546886,
+     "hi": 0.9953177257525083,
+     "ledgers": 10,
+     "num": 1458,
+     "den": 1470
+    },
+    "auto_coverage": {
+     "value": 0.8925318761384335,
+     "lo": 0.8805179517363155,
+     "hi": 0.9047029702970297,
+     "ledgers": 10,
+     "num": 1470,
+     "den": 1647
+    },
+    "wrong_confident_rate": {
+     "value": 0.007285974499089253,
+     "lo": 0.004191616766467066,
+     "hi": 0.010346926354230066,
+     "ledgers": 10,
+     "num": 12,
+     "den": 1647
+    },
+    "trap_handling": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "ledgers": 10
+    },
+    "payment_exact_match": {
+     "value": 0.986642380085003,
+     "lo": 0.983219390926041,
+     "hi": 0.9904092071611253,
+     "ledgers": 10,
+     "num": 1625,
+     "den": 1647
+    }
+   },
+   "hard": {
+    "auto_precision": {
+     "value": 0.9650073928043371,
+     "lo": 0.9563082965144821,
+     "hi": 0.9749139203148057,
+     "ledgers": 10,
+     "num": 1958,
+     "den": 2029
+    },
+    "auto_coverage": {
+     "value": 0.6416824794433903,
+     "lo": 0.6266833698715941,
+     "hi": 0.657437218287186,
+     "ledgers": 10,
+     "num": 2029,
+     "den": 3162
+    },
+    "wrong_confident_rate": {
+     "value": 0.02245414294750158,
+     "lo": 0.015902712815715623,
+     "hi": 0.028222013170272814,
+     "ledgers": 10,
+     "num": 71,
+     "den": 3162
+    },
+    "trap_handling": {
+     "value": 0.5202312138728323,
+     "lo": 0.44505494505494503,
+     "hi": 0.5949367088607594,
+     "ledgers": 10,
+     "num": 90,
+     "den": 173
+    },
+    "payment_exact_match": {
+     "value": 0.8485135989879823,
+     "lo": 0.8387301587301588,
+     "hi": 0.8589621139764406,
+     "ledgers": 10,
+     "num": 2683,
+     "den": 3162
+    }
+   }
+  },
+  {
+   "threshold": 0.6,
+   "passes": false,
+   "easy": {
+    "auto_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1055,
+     "den": 1055
+    },
+    "auto_coverage": {
+     "value": 0.9402852049910874,
+     "lo": 0.91651865008881,
+     "hi": 0.9608192341941229,
+     "ledgers": 10,
+     "num": 1055,
+     "den": 1122
+    },
+    "wrong_confident_rate": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "ledgers": 10,
+     "num": 0,
+     "den": 1122
+    },
+    "trap_handling": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "ledgers": 10
+    },
+    "payment_exact_match": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1122,
+     "den": 1122
+    }
+   },
+   "medium": {
+    "auto_precision": {
+     "value": 0.9938398357289527,
+     "lo": 0.9896408839779005,
+     "hi": 0.997946611909651,
+     "ledgers": 10,
+     "num": 1452,
+     "den": 1461
+    },
+    "auto_coverage": {
+     "value": 0.8870673952641166,
+     "lo": 0.8758169934640523,
+     "hi": 0.8989525569932224,
+     "ledgers": 10,
+     "num": 1461,
+     "den": 1647
+    },
+    "wrong_confident_rate": {
+     "value": 0.00546448087431694,
+     "lo": 0.0018281535648994515,
+     "hi": 0.009196811771919068,
+     "ledgers": 10,
+     "num": 9,
+     "den": 1647
+    },
+    "trap_handling": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "ledgers": 10
+    },
+    "payment_exact_match": {
+     "value": 0.986642380085003,
+     "lo": 0.9828115408225906,
+     "hi": 0.9907063197026023,
+     "ledgers": 10,
+     "num": 1625,
+     "den": 1647
+    }
+   },
+   "hard": {
+    "auto_precision": {
+     "value": 0.9747474747474747,
+     "lo": 0.967644084934277,
+     "hi": 0.9819680577022154,
+     "ledgers": 10,
+     "num": 1930,
+     "den": 1980
+    },
+    "auto_coverage": {
+     "value": 0.6261859582542695,
+     "lo": 0.6101641414141414,
+     "hi": 0.6429026098026734,
+     "ledgers": 10,
+     "num": 1980,
+     "den": 3162
+    },
+    "wrong_confident_rate": {
+     "value": 0.015812776723592662,
+     "lo": 0.01125703564727955,
+     "hi": 0.020218228498074454,
+     "ledgers": 10,
+     "num": 50,
+     "den": 3162
+    },
+    "trap_handling": {
+     "value": 0.6994219653179191,
+     "lo": 0.6344086021505376,
+     "hi": 0.7606382978723404,
+     "ledgers": 10,
+     "num": 121,
+     "den": 173
+    },
+    "payment_exact_match": {
+     "value": 0.8475648323845667,
+     "lo": 0.8371428571428572,
+     "hi": 0.8582904884318766,
+     "ledgers": 10,
+     "num": 2680,
+     "den": 3162
+    }
+   }
+  },
+  {
+   "threshold": 0.7,
+   "passes": false,
+   "easy": {
+    "auto_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1055,
+     "den": 1055
+    },
+    "auto_coverage": {
+     "value": 0.9402852049910874,
+     "lo": 0.91651865008881,
+     "hi": 0.9608192341941229,
+     "ledgers": 10,
+     "num": 1055,
+     "den": 1122
+    },
+    "wrong_confident_rate": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "ledgers": 10,
+     "num": 0,
+     "den": 1122
+    },
+    "trap_handling": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "ledgers": 10
+    },
+    "payment_exact_match": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1122,
+     "den": 1122
+    }
+   },
+   "medium": {
+    "auto_precision": {
+     "value": 0.9972279972279973,
+     "lo": 0.9931365820178449,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1439,
+     "den": 1443
+    },
+    "auto_coverage": {
+     "value": 0.8761384335154827,
+     "lo": 0.8612922347362182,
+     "hi": 0.8908045977011494,
+     "ledgers": 10,
+     "num": 1443,
+     "den": 1647
+    },
+    "wrong_confident_rate": {
+     "value": 0.0024286581663630845,
+     "lo": 0.0,
+     "hi": 0.006053268765133172,
+     "ledgers": 10,
+     "num": 4,
+     "den": 1647
+    },
+    "trap_handling": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "ledgers": 10
+    },
+    "payment_exact_match": {
+     "value": 0.9860352155434122,
+     "lo": 0.980733374766936,
+     "hi": 0.9909529553679132,
+     "ledgers": 10,
+     "num": 1624,
+     "den": 1647
+    }
+   },
+   "hard": {
+    "auto_precision": {
+     "value": 0.984399375975039,
+     "lo": 0.9802802283341983,
+     "hi": 0.9890625,
+     "ledgers": 10,
+     "num": 1893,
+     "den": 1923
+    },
+    "auto_coverage": {
+     "value": 0.6081593927893738,
+     "lo": 0.5944099378881987,
+     "hi": 0.6217084136159281,
+     "ledgers": 10,
+     "num": 1923,
+     "den": 3162
+    },
+    "wrong_confident_rate": {
+     "value": 0.009487666034155597,
+     "lo": 0.006641366223908918,
+     "hi": 0.01197982345523329,
+     "ledgers": 10,
+     "num": 30,
+     "den": 3162
+    },
+    "trap_handling": {
+     "value": 0.9017341040462428,
+     "lo": 0.8511904761904762,
+     "hi": 0.9512195121951219,
+     "ledgers": 10,
+     "num": 156,
+     "den": 173
+    },
+    "payment_exact_match": {
+     "value": 0.8462998102466793,
+     "lo": 0.8355555555555556,
+     "hi": 0.8572781812440796,
+     "ledgers": 10,
+     "num": 2676,
+     "den": 3162
+    }
+   }
+  },
+  {
+   "threshold": 0.8,
+   "passes": false,
+   "easy": {
+    "auto_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1055,
+     "den": 1055
+    },
+    "auto_coverage": {
+     "value": 0.9402852049910874,
+     "lo": 0.91651865008881,
+     "hi": 0.9608192341941229,
+     "ledgers": 10,
+     "num": 1055,
+     "den": 1122
+    },
+    "wrong_confident_rate": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "ledgers": 10,
+     "num": 0,
+     "den": 1122
+    },
+    "trap_handling": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "ledgers": 10
+    },
+    "payment_exact_match": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1122,
+     "den": 1122
+    }
+   },
+   "medium": {
+    "auto_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1425,
+     "den": 1425
+    },
+    "auto_coverage": {
+     "value": 0.8652094717668488,
+     "lo": 0.8509133765468474,
+     "hi": 0.8808193668528864,
+     "ledgers": 10,
+     "num": 1425,
+     "den": 1647
+    },
+    "wrong_confident_rate": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "ledgers": 10,
+     "num": 0,
+     "den": 1647
+    },
+    "trap_handling": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "ledgers": 10
+    },
+    "payment_exact_match": {
+     "value": 0.9829993928354585,
+     "lo": 0.9757613424487259,
+     "hi": 0.9895320197044335,
+     "ledgers": 10,
+     "num": 1619,
+     "den": 1647
+    }
+   },
+   "hard": {
+    "auto_precision": {
+     "value": 0.9894179894179894,
+     "lo": 0.9858638743455498,
+     "hi": 0.9930777422790202,
+     "ledgers": 10,
+     "num": 1870,
+     "den": 1890
+    },
+    "auto_coverage": {
+     "value": 0.5977229601518027,
+     "lo": 0.5815115552779513,
+     "hi": 0.6121134020618557,
+     "ledgers": 10,
+     "num": 1890,
+     "den": 3162
+    },
+    "wrong_confident_rate": {
+     "value": 0.006325110689437065,
+     "lo": 0.004091910607491344,
+     "hi": 0.008506616257088847,
+     "ledgers": 10,
+     "num": 20,
+     "den": 3162
+    },
+    "trap_handling": {
+     "value": 0.9826589595375722,
+     "lo": 0.9560439560439561,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 170,
+     "den": 173
+    },
+    "payment_exact_match": {
+     "value": 0.8447185325743201,
+     "lo": 0.8349730244366868,
+     "hi": 0.8548076923076923,
+     "ledgers": 10,
+     "num": 2671,
+     "den": 3162
+    }
+   }
+  },
+  {
+   "threshold": 0.85,
+   "passes": false,
+   "easy": {
+    "auto_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1055,
+     "den": 1055
+    },
+    "auto_coverage": {
+     "value": 0.9402852049910874,
+     "lo": 0.91651865008881,
+     "hi": 0.9608192341941229,
+     "ledgers": 10,
+     "num": 1055,
+     "den": 1122
+    },
+    "wrong_confident_rate": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "ledgers": 10,
+     "num": 0,
+     "den": 1122
+    },
+    "trap_handling": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "ledgers": 10
+    },
+    "payment_exact_match": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1122,
+     "den": 1122
+    }
+   },
+   "medium": {
+    "auto_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1425,
+     "den": 1425
+    },
+    "auto_coverage": {
+     "value": 0.8652094717668488,
+     "lo": 0.8509133765468474,
+     "hi": 0.8808193668528864,
+     "ledgers": 10,
+     "num": 1425,
+     "den": 1647
+    },
+    "wrong_confident_rate": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "ledgers": 10,
+     "num": 0,
+     "den": 1647
+    },
+    "trap_handling": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "ledgers": 10
+    },
+    "payment_exact_match": {
+     "value": 0.9829993928354585,
+     "lo": 0.9757613424487259,
+     "hi": 0.9895320197044335,
+     "ledgers": 10,
+     "num": 1619,
+     "den": 1647
+    }
+   },
+   "hard": {
+    "auto_precision": {
+     "value": 0.9898341359015517,
+     "lo": 0.9863803038239917,
+     "hi": 0.9934747145187602,
+     "ledgers": 10,
+     "num": 1850,
+     "den": 1869
+    },
+    "auto_coverage": {
+     "value": 0.5910815939278937,
+     "lo": 0.5745140388768899,
+     "hi": 0.6051696284329564,
+     "ledgers": 10,
+     "num": 1869,
+     "den": 3162
+    },
+    "wrong_confident_rate": {
+     "value": 0.006008855154965212,
+     "lo": 0.003872216844143272,
+     "hi": 0.008155583437892095,
+     "ledgers": 10,
+     "num": 19,
+     "den": 3162
+    },
+    "trap_handling": {
+     "value": 0.9884393063583815,
+     "lo": 0.9722222222222222,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 171,
+     "den": 173
+    },
+    "payment_exact_match": {
+     "value": 0.8453510436432637,
+     "lo": 0.8356077435734688,
+     "hi": 0.8552631578947368,
+     "ledgers": 10,
+     "num": 2673,
+     "den": 3162
+    }
+   }
+  },
+  {
+   "threshold": 0.9,
+   "passes": false,
+   "easy": {
+    "auto_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1055,
+     "den": 1055
+    },
+    "auto_coverage": {
+     "value": 0.9402852049910874,
+     "lo": 0.91651865008881,
+     "hi": 0.9608192341941229,
+     "ledgers": 10,
+     "num": 1055,
+     "den": 1122
+    },
+    "wrong_confident_rate": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "ledgers": 10,
+     "num": 0,
+     "den": 1122
+    },
+    "trap_handling": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "ledgers": 10
+    },
+    "payment_exact_match": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1122,
+     "den": 1122
+    }
+   },
+   "medium": {
+    "auto_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1424,
+     "den": 1424
+    },
+    "auto_coverage": {
+     "value": 0.864602307225258,
+     "lo": 0.8504273504273504,
+     "hi": 0.8804953560371517,
+     "ledgers": 10,
+     "num": 1424,
+     "den": 1647
+    },
+    "wrong_confident_rate": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "ledgers": 10,
+     "num": 0,
+     "den": 1647
+    },
+    "trap_handling": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "ledgers": 10
+    },
+    "payment_exact_match": {
+     "value": 0.9829993928354585,
+     "lo": 0.9757613424487259,
+     "hi": 0.9895320197044335,
+     "ledgers": 10,
+     "num": 1619,
+     "den": 1647
+    }
+   },
+   "hard": {
+    "auto_precision": {
+     "value": 0.9897074756229686,
+     "lo": 0.986013986013986,
+     "hi": 0.9934282584884995,
+     "ledgers": 10,
+     "num": 1827,
+     "den": 1846
+    },
+    "auto_coverage": {
+     "value": 0.5838077166350412,
+     "lo": 0.5656628376280658,
+     "hi": 0.5993537964458805,
+     "ledgers": 10,
+     "num": 1846,
+     "den": 3162
+    },
+    "wrong_confident_rate": {
+     "value": 0.006008855154965212,
+     "lo": 0.003814367450731087,
+     "hi": 0.008274984086569064,
+     "ledgers": 10,
+     "num": 19,
+     "den": 3162
+    },
+    "trap_handling": {
+     "value": 0.9942196531791907,
+     "lo": 0.9819277108433735,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 172,
+     "den": 173
+    },
+    "payment_exact_match": {
+     "value": 0.8434535104364327,
+     "lo": 0.8337531486146096,
+     "hi": 0.8536355051935789,
+     "ledgers": 10,
+     "num": 2667,
+     "den": 3162
+    }
+   }
+  },
+  {
+   "threshold": 0.92,
+   "passes": false,
+   "easy": {
+    "auto_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1055,
+     "den": 1055
+    },
+    "auto_coverage": {
+     "value": 0.9402852049910874,
+     "lo": 0.91651865008881,
+     "hi": 0.9608192341941229,
+     "ledgers": 10,
+     "num": 1055,
+     "den": 1122
+    },
+    "wrong_confident_rate": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "ledgers": 10,
+     "num": 0,
+     "den": 1122
+    },
+    "trap_handling": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "ledgers": 10
+    },
+    "payment_exact_match": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1122,
+     "den": 1122
+    }
+   },
+   "medium": {
+    "auto_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1423,
+     "den": 1423
+    },
+    "auto_coverage": {
+     "value": 0.8639951426836673,
+     "lo": 0.8504273504273504,
+     "hi": 0.8788437884378844,
+     "ledgers": 10,
+     "num": 1423,
+     "den": 1647
+    },
+    "wrong_confident_rate": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "ledgers": 10,
+     "num": 0,
+     "den": 1647
+    },
+    "trap_handling": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "ledgers": 10
+    },
+    "payment_exact_match": {
+     "value": 0.9829993928354585,
+     "lo": 0.9757613424487259,
+     "hi": 0.9895320197044335,
+     "ledgers": 10,
+     "num": 1619,
+     "den": 1647
+    }
+   },
+   "hard": {
+    "auto_precision": {
+     "value": 0.9902120717781403,
+     "lo": 0.9860440150295223,
+     "hi": 0.9939626783754116,
+     "ledgers": 10,
+     "num": 1821,
+     "den": 1839
+    },
+    "auto_coverage": {
+     "value": 0.5815939278937381,
+     "lo": 0.5643656716417911,
+     "hi": 0.5967432950191571,
+     "ledgers": 10,
+     "num": 1839,
+     "den": 3162
+    },
+    "wrong_confident_rate": {
+     "value": 0.0056925996204933585,
+     "lo": 0.003485424588086185,
+     "hi": 0.00814791601378878,
+     "ledgers": 10,
+     "num": 18,
+     "den": 3162
+    },
+    "trap_handling": {
+     "value": 0.9942196531791907,
+     "lo": 0.9819277108433735,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 172,
+     "den": 173
+    },
+    "payment_exact_match": {
+     "value": 0.8434535104364327,
+     "lo": 0.8337531486146096,
+     "hi": 0.8536355051935789,
+     "ledgers": 10,
+     "num": 2667,
+     "den": 3162
+    }
+   }
+  },
+  {
+   "threshold": 0.94,
+   "passes": false,
+   "easy": {
+    "auto_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1054,
+     "den": 1054
+    },
+    "auto_coverage": {
+     "value": 0.9393939393939394,
+     "lo": 0.9151027703306523,
+     "hi": 0.9603960396039604,
+     "ledgers": 10,
+     "num": 1054,
+     "den": 1122
+    },
+    "wrong_confident_rate": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "ledgers": 10,
+     "num": 0,
+     "den": 1122
+    },
+    "trap_handling": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "ledgers": 10
+    },
+    "payment_exact_match": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1122,
+     "den": 1122
+    }
+   },
+   "medium": {
+    "auto_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1422,
+     "den": 1422
+    },
+    "auto_coverage": {
+     "value": 0.8633879781420765,
+     "lo": 0.8500903070439494,
+     "hi": 0.8773875539125077,
+     "ledgers": 10,
+     "num": 1422,
+     "den": 1647
+    },
+    "wrong_confident_rate": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "ledgers": 10,
+     "num": 0,
+     "den": 1647
+    },
+    "trap_handling": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "ledgers": 10
+    },
+    "payment_exact_match": {
+     "value": 0.9829993928354585,
+     "lo": 0.9757613424487259,
+     "hi": 0.9895320197044335,
+     "ledgers": 10,
+     "num": 1619,
+     "den": 1647
+    }
+   },
+   "hard": {
+    "auto_precision": {
+     "value": 0.990174672489083,
+     "lo": 0.9859838274932614,
+     "hi": 0.9939327082184225,
+     "ledgers": 10,
+     "num": 1814,
+     "den": 1832
+    },
+    "auto_coverage": {
+     "value": 0.5793801391524351,
+     "lo": 0.5630855715178014,
+     "hi": 0.5939801472942683,
+     "ledgers": 10,
+     "num": 1832,
+     "den": 3162
+    },
+    "wrong_confident_rate": {
+     "value": 0.0056925996204933585,
+     "lo": 0.003485424588086185,
+     "hi": 0.00814791601378878,
+     "ledgers": 10,
+     "num": 18,
+     "den": 3162
+    },
+    "trap_handling": {
+     "value": 0.9942196531791907,
+     "lo": 0.9819277108433735,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 172,
+     "den": 173
+    },
+    "payment_exact_match": {
+     "value": 0.8428209993674889,
+     "lo": 0.8327102803738318,
+     "hi": 0.8528846153846154,
+     "ledgers": 10,
+     "num": 2665,
+     "den": 3162
+    }
+   }
+  },
+  {
+   "threshold": 0.95,
+   "passes": false,
+   "easy": {
+    "auto_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1053,
+     "den": 1053
+    },
+    "auto_coverage": {
+     "value": 0.9385026737967914,
+     "lo": 0.9143865842894969,
+     "hi": 0.9597495527728086,
+     "ledgers": 10,
+     "num": 1053,
+     "den": 1122
+    },
+    "wrong_confident_rate": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "ledgers": 10,
+     "num": 0,
+     "den": 1122
+    },
+    "trap_handling": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "ledgers": 10
+    },
+    "payment_exact_match": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1122,
+     "den": 1122
+    }
+   },
+   "medium": {
+    "auto_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1416,
+     "den": 1416
+    },
+    "auto_coverage": {
+     "value": 0.8597449908925319,
+     "lo": 0.8458759783263095,
+     "hi": 0.8736059479553904,
+     "ledgers": 10,
+     "num": 1416,
+     "den": 1647
+    },
+    "wrong_confident_rate": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "ledgers": 10,
+     "num": 0,
+     "den": 1647
+    },
+    "trap_handling": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "ledgers": 10
+    },
+    "payment_exact_match": {
+     "value": 0.9829993928354585,
+     "lo": 0.9757613424487259,
+     "hi": 0.9895320197044335,
+     "ledgers": 10,
+     "num": 1619,
+     "den": 1647
+    }
+   },
+   "hard": {
+    "auto_precision": {
+     "value": 0.9906593406593407,
+     "lo": 0.9868995633187773,
+     "hi": 0.9940249864204237,
+     "ledgers": 10,
+     "num": 1803,
+     "den": 1820
+    },
+    "auto_coverage": {
+     "value": 0.5755850727387729,
+     "lo": 0.5603125,
+     "hi": 0.5889138096763857,
+     "ledgers": 10,
+     "num": 1820,
+     "den": 3162
+    },
+    "wrong_confident_rate": {
+     "value": 0.005376344086021506,
+     "lo": 0.003440725680325305,
+     "hi": 0.007628734901462174,
+     "ledgers": 10,
+     "num": 17,
+     "den": 3162
+    },
+    "trap_handling": {
+     "value": 0.9942196531791907,
+     "lo": 0.9819277108433735,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 172,
+     "den": 173
+    },
+    "payment_exact_match": {
+     "value": 0.8437697659709045,
+     "lo": 0.8343383052999048,
+     "hi": 0.8532051282051282,
+     "ledgers": 10,
+     "num": 2668,
+     "den": 3162
+    }
+   }
+  },
+  {
+   "threshold": 0.96,
+   "passes": true,
+   "easy": {
+    "auto_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1050,
+     "den": 1050
+    },
+    "auto_coverage": {
+     "value": 0.9358288770053476,
+     "lo": 0.9106344950848972,
+     "hi": 0.9575596816976127,
+     "ledgers": 10,
+     "num": 1050,
+     "den": 1122
+    },
+    "wrong_confident_rate": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "ledgers": 10,
+     "num": 0,
+     "den": 1122
+    },
+    "trap_handling": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "ledgers": 10
+    },
+    "payment_exact_match": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1122,
+     "den": 1122
+    }
+   },
+   "medium": {
+    "auto_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1403,
+     "den": 1403
+    },
+    "auto_coverage": {
+     "value": 0.8518518518518519,
+     "lo": 0.8375515008828722,
+     "hi": 0.8662145499383477,
+     "ledgers": 10,
+     "num": 1403,
+     "den": 1647
+    },
+    "wrong_confident_rate": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "ledgers": 10,
+     "num": 0,
+     "den": 1647
+    },
+    "trap_handling": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "ledgers": 10
+    },
+    "payment_exact_match": {
+     "value": 0.9829993928354585,
+     "lo": 0.9757613424487259,
+     "hi": 0.9895320197044335,
+     "ledgers": 10,
+     "num": 1619,
+     "den": 1647
+    }
+   },
+   "hard": {
+    "auto_precision": {
+     "value": 0.992022792022792,
+     "lo": 0.9875565610859729,
+     "hi": 0.9965277777777778,
+     "ledgers": 10,
+     "num": 1741,
+     "den": 1755
+    },
+    "auto_coverage": {
+     "value": 0.5550284629981025,
+     "lo": 0.5408904325860435,
+     "hi": 0.5669216061185468,
+     "ledgers": 10,
+     "num": 1755,
+     "den": 3162
+    },
+    "wrong_confident_rate": {
+     "value": 0.004427577482605946,
+     "lo": 0.0019261637239165329,
+     "hi": 0.006984126984126984,
+     "ledgers": 10,
+     "num": 14,
+     "den": 3162
+    },
+    "trap_handling": {
+     "value": 0.9942196531791907,
+     "lo": 0.9819277108433735,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 172,
+     "den": 173
+    },
+    "payment_exact_match": {
+     "value": 0.8431372549019608,
+     "lo": 0.8336994038280514,
+     "hi": 0.8523855267371118,
+     "ledgers": 10,
+     "num": 2666,
+     "den": 3162
+    }
+   }
+  },
+  {
+   "threshold": 0.97,
+   "passes": true,
+   "easy": {
+    "auto_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1044,
+     "den": 1044
+    },
+    "auto_coverage": {
+     "value": 0.93048128342246,
+     "lo": 0.9076376554174067,
+     "hi": 0.9512411347517731,
+     "ledgers": 10,
+     "num": 1044,
+     "den": 1122
+    },
+    "wrong_confident_rate": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "ledgers": 10,
+     "num": 0,
+     "den": 1122
+    },
+    "trap_handling": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "ledgers": 10
+    },
+    "payment_exact_match": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1122,
+     "den": 1122
+    }
+   },
+   "medium": {
+    "auto_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1361,
+     "den": 1361
+    },
+    "auto_coverage": {
+     "value": 0.8263509411050395,
+     "lo": 0.8098380323935213,
+     "hi": 0.8418854415274463,
+     "ledgers": 10,
+     "num": 1361,
+     "den": 1647
+    },
+    "wrong_confident_rate": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "ledgers": 10,
+     "num": 0,
+     "den": 1647
+    },
+    "trap_handling": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "ledgers": 10
+    },
+    "payment_exact_match": {
+     "value": 0.9817850637522769,
+     "lo": 0.9724310776942355,
+     "hi": 0.9894428152492669,
+     "ledgers": 10,
+     "num": 1617,
+     "den": 1647
+    }
+   },
+   "hard": {
+    "auto_precision": {
+     "value": 0.9928656361474435,
+     "lo": 0.9881376037959668,
+     "hi": 0.9975975975975976,
+     "ledgers": 10,
+     "num": 1670,
+     "den": 1682
+    },
+    "auto_coverage": {
+     "value": 0.5319418089816572,
+     "lo": 0.5176799007444168,
+     "hi": 0.5429204941400063,
+     "ledgers": 10,
+     "num": 1682,
+     "den": 3162
+    },
+    "wrong_confident_rate": {
+     "value": 0.003795066413662239,
+     "lo": 0.0012746972594008922,
+     "hi": 0.006349206349206349,
+     "ledgers": 10,
+     "num": 12,
+     "den": 3162
+    },
+    "trap_handling": {
+     "value": 0.9942196531791907,
+     "lo": 0.9819277108433735,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 172,
+     "den": 173
+    },
+    "payment_exact_match": {
+     "value": 0.8415559772296015,
+     "lo": 0.8332290362953693,
+     "hi": 0.8502415458937198,
+     "ledgers": 10,
+     "num": 2661,
+     "den": 3162
+    }
+   }
+  },
+  {
+   "threshold": 0.975,
+   "passes": true,
+   "easy": {
+    "auto_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1040,
+     "den": 1040
+    },
+    "auto_coverage": {
+     "value": 0.9269162210338681,
+     "lo": 0.9004484304932735,
+     "hi": 0.9501779359430605,
+     "ledgers": 10,
+     "num": 1040,
+     "den": 1122
+    },
+    "wrong_confident_rate": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "ledgers": 10,
+     "num": 0,
+     "den": 1122
+    },
+    "trap_handling": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "ledgers": 10
+    },
+    "payment_exact_match": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1122,
+     "den": 1122
+    }
+   },
+   "medium": {
+    "auto_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1343,
+     "den": 1343
+    },
+    "auto_coverage": {
+     "value": 0.8154219793564056,
+     "lo": 0.7992722862340813,
+     "hi": 0.8308065494238933,
+     "ledgers": 10,
+     "num": 1343,
+     "den": 1647
+    },
+    "wrong_confident_rate": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "ledgers": 10,
+     "num": 0,
+     "den": 1647
+    },
+    "trap_handling": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "ledgers": 10
+    },
+    "payment_exact_match": {
+     "value": 0.9817850637522769,
+     "lo": 0.9724310776942355,
+     "hi": 0.9894428152492669,
+     "ledgers": 10,
+     "num": 1617,
+     "den": 1647
+    }
+   },
+   "hard": {
+    "auto_precision": {
+     "value": 0.9927667269439421,
+     "lo": 0.987929993964997,
+     "hi": 0.9975713418336369,
+     "ledgers": 10,
+     "num": 1647,
+     "den": 1659
+    },
+    "auto_coverage": {
+     "value": 0.5246679316888045,
+     "lo": 0.5107443164123326,
+     "hi": 0.5355329949238579,
+     "ledgers": 10,
+     "num": 1659,
+     "den": 3162
+    },
+    "wrong_confident_rate": {
+     "value": 0.003795066413662239,
+     "lo": 0.0012746972594008922,
+     "hi": 0.006349206349206349,
+     "ledgers": 10,
+     "num": 12,
+     "den": 3162
+    },
+    "trap_handling": {
+     "value": 0.9942196531791907,
+     "lo": 0.9819277108433735,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 172,
+     "den": 173
+    },
+    "payment_exact_match": {
+     "value": 0.8396584440227703,
+     "lo": 0.8311111111111111,
+     "hi": 0.8487742757083732,
+     "ledgers": 10,
+     "num": 2655,
+     "den": 3162
+    }
+   }
+  },
+  {
+   "threshold": 0.98,
+   "passes": true,
+   "easy": {
+    "auto_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1035,
+     "den": 1035
+    },
+    "auto_coverage": {
+     "value": 0.9224598930481284,
+     "lo": 0.8937664618086041,
+     "hi": 0.9466666666666667,
+     "ledgers": 10,
+     "num": 1035,
+     "den": 1122
+    },
+    "wrong_confident_rate": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "ledgers": 10,
+     "num": 0,
+     "den": 1122
+    },
+    "trap_handling": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "ledgers": 10
+    },
+    "payment_exact_match": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1122,
+     "den": 1122
+    }
+   },
+   "medium": {
+    "auto_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1313,
+     "den": 1313
+    },
+    "auto_coverage": {
+     "value": 0.7972070431086824,
+     "lo": 0.7827648114901257,
+     "hi": 0.8134991119005328,
+     "ledgers": 10,
+     "num": 1313,
+     "den": 1647
+    },
+    "wrong_confident_rate": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "ledgers": 10,
+     "num": 0,
+     "den": 1647
+    },
+    "trap_handling": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "ledgers": 10
+    },
+    "payment_exact_match": {
+     "value": 0.9817850637522769,
+     "lo": 0.9724310776942355,
+     "hi": 0.9894428152492669,
+     "ledgers": 10,
+     "num": 1617,
+     "den": 1647
+    }
+   },
+   "hard": {
+    "auto_precision": {
+     "value": 0.9938385705483672,
+     "lo": 0.9896214896214897,
+     "hi": 0.9975698663426489,
+     "ledgers": 10,
+     "num": 1613,
+     "den": 1623
+    },
+    "auto_coverage": {
+     "value": 0.5132827324478179,
+     "lo": 0.5007785736530675,
+     "hi": 0.5242220083413539,
+     "ledgers": 10,
+     "num": 1623,
+     "den": 3162
+    },
+    "wrong_confident_rate": {
+     "value": 0.0031625553447185324,
+     "lo": 0.0012535255405828893,
+     "hi": 0.00529595015576324,
+     "ledgers": 10,
+     "num": 10,
+     "den": 3162
+    },
+    "trap_handling": {
+     "value": 0.9942196531791907,
+     "lo": 0.9819277108433735,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 172,
+     "den": 173
+    },
+    "payment_exact_match": {
+     "value": 0.8371283997469956,
+     "lo": 0.8286890436985433,
+     "hi": 0.846668791839337,
+     "ledgers": 10,
+     "num": 2647,
+     "den": 3162
+    }
+   }
+  },
+  {
+   "threshold": 0.985,
+   "passes": true,
+   "easy": {
+    "auto_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1017,
+     "den": 1017
+    },
+    "auto_coverage": {
+     "value": 0.9064171122994652,
+     "lo": 0.8805970149253731,
+     "hi": 0.9285075960679178,
+     "ledgers": 10,
+     "num": 1017,
+     "den": 1122
+    },
+    "wrong_confident_rate": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "ledgers": 10,
+     "num": 0,
+     "den": 1122
+    },
+    "trap_handling": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "ledgers": 10
+    },
+    "payment_exact_match": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1122,
+     "den": 1122
+    }
+   },
+   "medium": {
+    "auto_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1234,
+     "den": 1234
+    },
+    "auto_coverage": {
+     "value": 0.7492410443230115,
+     "lo": 0.7292046144505161,
+     "hi": 0.7688679245283019,
+     "ledgers": 10,
+     "num": 1234,
+     "den": 1647
+    },
+    "wrong_confident_rate": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "ledgers": 10,
+     "num": 0,
+     "den": 1647
+    },
+    "trap_handling": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "ledgers": 10
+    },
+    "payment_exact_match": {
+     "value": 0.9811778992106861,
+     "lo": 0.9719745222929936,
+     "hi": 0.9891631547260686,
+     "ledgers": 10,
+     "num": 1616,
+     "den": 1647
+    }
+   },
+   "hard": {
+    "auto_precision": {
+     "value": 0.9935064935064936,
+     "lo": 0.9891165172855314,
+     "hi": 0.9974342527261065,
+     "ledgers": 10,
+     "num": 1530,
+     "den": 1540
+    },
+    "auto_coverage": {
+     "value": 0.48703352308665404,
+     "lo": 0.47422360248447204,
+     "hi": 0.4979449889345558,
+     "ledgers": 10,
+     "num": 1540,
+     "den": 3162
+    },
+    "wrong_confident_rate": {
+     "value": 0.0031625553447185324,
+     "lo": 0.0012535255405828893,
+     "hi": 0.00529595015576324,
+     "ledgers": 10,
+     "num": 10,
+     "den": 3162
+    },
+    "trap_handling": {
+     "value": 0.9942196531791907,
+     "lo": 0.9819277108433735,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 172,
+     "den": 173
+    },
+    "payment_exact_match": {
+     "value": 0.8330170777988615,
+     "lo": 0.8236215538847118,
+     "hi": 0.8427892234548336,
+     "ledgers": 10,
+     "num": 2634,
+     "den": 3162
+    }
+   }
+  },
+  {
+   "threshold": 0.99,
+   "passes": true,
+   "easy": {
+    "auto_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1013,
+     "den": 1013
+    },
+    "auto_coverage": {
+     "value": 0.9028520499108734,
+     "lo": 0.8761987794245859,
+     "hi": 0.9253597122302158,
+     "ledgers": 10,
+     "num": 1013,
+     "den": 1122
+    },
+    "wrong_confident_rate": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "ledgers": 10,
+     "num": 0,
+     "den": 1122
+    },
+    "trap_handling": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "ledgers": 10
+    },
+    "payment_exact_match": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1122,
+     "den": 1122
+    }
+   },
+   "medium": {
+    "auto_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1178,
+     "den": 1178
+    },
+    "auto_coverage": {
+     "value": 0.7152398299939283,
+     "lo": 0.6906650396583283,
+     "hi": 0.7382629107981221,
+     "ledgers": 10,
+     "num": 1178,
+     "den": 1647
+    },
+    "wrong_confident_rate": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "ledgers": 10,
+     "num": 0,
+     "den": 1647
+    },
+    "trap_handling": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "ledgers": 10
+    },
+    "payment_exact_match": {
+     "value": 0.9793564055859137,
+     "lo": 0.9706982543640897,
+     "hi": 0.9871559633027523,
+     "ledgers": 10,
+     "num": 1613,
+     "den": 1647
+    }
+   },
+   "hard": {
+    "auto_precision": {
+     "value": 0.9950773558368495,
+     "lo": 0.990271021542738,
+     "hi": 0.9986139986139986,
+     "ledgers": 10,
+     "num": 1415,
+     "den": 1422
+    },
+    "auto_coverage": {
+     "value": 0.4497153700189753,
+     "lo": 0.4373825923606763,
+     "hi": 0.46101804123711343,
+     "ledgers": 10,
+     "num": 1422,
+     "den": 3162
+    },
+    "wrong_confident_rate": {
+     "value": 0.002213788741302973,
+     "lo": 0.000625,
+     "hi": 0.00438871473354232,
+     "ledgers": 10,
+     "num": 7,
+     "den": 3162
+    },
+    "trap_handling": {
+     "value": 0.9942196531791907,
+     "lo": 0.9819277108433735,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 172,
+     "den": 173
+    },
+    "payment_exact_match": {
+     "value": 0.8273244781783681,
+     "lo": 0.8182395932634254,
+     "hi": 0.8364679630219956,
+     "ledgers": 10,
+     "num": 2616,
+     "den": 3162
+    }
+   }
+  },
+  {
+   "threshold": 0.9925,
+   "passes": true,
+   "easy": {
+    "auto_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1009,
+     "den": 1009
+    },
+    "auto_coverage": {
+     "value": 0.8992869875222816,
+     "lo": 0.8739946380697051,
+     "hi": 0.9214285714285714,
+     "ledgers": 10,
+     "num": 1009,
+     "den": 1122
+    },
+    "wrong_confident_rate": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "ledgers": 10,
+     "num": 0,
+     "den": 1122
+    },
+    "trap_handling": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "ledgers": 10
+    },
+    "payment_exact_match": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1122,
+     "den": 1122
+    }
+   },
+   "medium": {
+    "auto_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1139,
+     "den": 1139
+    },
+    "auto_coverage": {
+     "value": 0.6915604128718883,
+     "lo": 0.6664580725907384,
+     "hi": 0.7150442477876107,
+     "ledgers": 10,
+     "num": 1139,
+     "den": 1647
+    },
+    "wrong_confident_rate": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "ledgers": 10,
+     "num": 0,
+     "den": 1647
+    },
+    "trap_handling": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "ledgers": 10
+    },
+    "payment_exact_match": {
+     "value": 0.9781420765027322,
+     "lo": 0.968789013732834,
+     "hi": 0.986428130783467,
+     "ledgers": 10,
+     "num": 1611,
+     "den": 1647
+    }
+   },
+   "hard": {
+    "auto_precision": {
+     "value": 0.9962321024868124,
+     "lo": 0.9932533733133433,
+     "hi": 0.999227202472952,
+     "ledgers": 10,
+     "num": 1322,
+     "den": 1327
+    },
+    "auto_coverage": {
+     "value": 0.4196710942441493,
+     "lo": 0.40674789128397376,
+     "hi": 0.43133523628290515,
+     "ledgers": 10,
+     "num": 1327,
+     "den": 3162
+    },
+    "wrong_confident_rate": {
+     "value": 0.0015812776723592662,
+     "lo": 0.0003205128205128205,
+     "hi": 0.002857142857142857,
+     "ledgers": 10,
+     "num": 5,
+     "den": 3162
+    },
+    "trap_handling": {
+     "value": 0.9942196531791907,
+     "lo": 0.9819277108433735,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 172,
+     "den": 173
+    },
+    "payment_exact_match": {
+     "value": 0.8225806451612904,
+     "lo": 0.8165195460277428,
+     "hi": 0.8287169691181152,
+     "ledgers": 10,
+     "num": 2601,
+     "den": 3162
+    }
+   }
+  },
+  {
+   "threshold": 0.995,
+   "passes": true,
+   "easy": {
+    "auto_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 994,
+     "den": 994
+    },
+    "auto_coverage": {
+     "value": 0.8859180035650623,
+     "lo": 0.8579088471849866,
+     "hi": 0.9117911791179117,
+     "ledgers": 10,
+     "num": 994,
+     "den": 1122
+    },
+    "wrong_confident_rate": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "ledgers": 10,
+     "num": 0,
+     "den": 1122
+    },
+    "trap_handling": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "ledgers": 10
+    },
+    "payment_exact_match": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1122,
+     "den": 1122
+    }
+   },
+   "medium": {
+    "auto_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1067,
+     "den": 1067
+    },
+    "auto_coverage": {
+     "value": 0.6478445658773527,
+     "lo": 0.621875,
+     "hi": 0.6746470227133211,
+     "ledgers": 10,
+     "num": 1067,
+     "den": 1647
+    },
+    "wrong_confident_rate": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "ledgers": 10,
+     "num": 0,
+     "den": 1647
+    },
+    "trap_handling": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "ledgers": 10
+    },
+    "payment_exact_match": {
+     "value": 0.9769277474195507,
+     "lo": 0.9674647022713321,
+     "hi": 0.9859241126070991,
+     "ledgers": 10,
+     "num": 1609,
+     "den": 1647
+    }
+   },
+   "hard": {
+    "auto_precision": {
+     "value": 0.9973913043478261,
+     "lo": 0.9947368421052631,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1147,
+     "den": 1150
+    },
+    "auto_coverage": {
+     "value": 0.36369386464263126,
+     "lo": 0.3519034354688951,
+     "hi": 0.3763474952441344,
+     "ledgers": 10,
+     "num": 1150,
+     "den": 3162
+    },
+    "wrong_confident_rate": {
+     "value": 0.0009487666034155598,
+     "lo": 0.0,
+     "hi": 0.0018909549322407816,
+     "ledgers": 10,
+     "num": 3,
+     "den": 3162
+    },
+    "trap_handling": {
+     "value": 0.9942196531791907,
+     "lo": 0.9819277108433735,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 172,
+     "den": 173
+    },
+    "payment_exact_match": {
+     "value": 0.8140417457305503,
+     "lo": 0.8065334601966381,
+     "hi": 0.8221508828250401,
+     "ledgers": 10,
+     "num": 2574,
+     "den": 3162
+    }
+   }
+  },
+  {
+   "threshold": 0.9975,
+   "passes": true,
+   "easy": {
+    "auto_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 942,
+     "den": 942
+    },
+    "auto_coverage": {
+     "value": 0.839572192513369,
+     "lo": 0.8106666666666666,
+     "hi": 0.8707052441229657,
+     "ledgers": 10,
+     "num": 942,
+     "den": 1122
+    },
+    "wrong_confident_rate": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "ledgers": 10,
+     "num": 0,
+     "den": 1122
+    },
+    "trap_handling": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "ledgers": 10
+    },
+    "payment_exact_match": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1122,
+     "den": 1122
+    }
+   },
+   "medium": {
+    "auto_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 862,
+     "den": 862
+    },
+    "auto_coverage": {
+     "value": 0.5233758348512447,
+     "lo": 0.49503722084367247,
+     "hi": 0.5501770956316411,
+     "ledgers": 10,
+     "num": 862,
+     "den": 1647
+    },
+    "wrong_confident_rate": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "ledgers": 10,
+     "num": 0,
+     "den": 1647
+    },
+    "trap_handling": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "ledgers": 10
+    },
+    "payment_exact_match": {
+     "value": 0.9678202792956891,
+     "lo": 0.958256599140577,
+     "hi": 0.9766627771295215,
+     "ledgers": 10,
+     "num": 1594,
+     "den": 1647
+    }
+   },
+   "hard": {
+    "auto_precision": {
+     "value": 0.9987163029525032,
+     "lo": 0.9962121212121212,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 778,
+     "den": 779
+    },
+    "auto_coverage": {
+     "value": 0.2463630613535737,
+     "lo": 0.2360892801005973,
+     "hi": 0.25623224992111077,
+     "ledgers": 10,
+     "num": 779,
+     "den": 3162
+    },
+    "wrong_confident_rate": {
+     "value": 0.00031625553447185326,
+     "lo": 0.0,
+     "hi": 0.000946969696969697,
+     "ledgers": 10,
+     "num": 1,
+     "den": 3162
+    },
+    "trap_handling": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 173,
+     "den": 173
+    },
+    "payment_exact_match": {
+     "value": 0.7963314358001266,
+     "lo": 0.789423984891407,
+     "hi": 0.8025982256020279,
+     "ledgers": 10,
+     "num": 2518,
+     "den": 3162
+    }
+   }
+  },
+  {
+   "threshold": 0.999,
+   "passes": true,
+   "easy": {
+    "auto_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 831,
+     "den": 831
+    },
+    "auto_coverage": {
+     "value": 0.7406417112299465,
+     "lo": 0.7139013452914799,
+     "hi": 0.7674418604651163,
+     "ledgers": 10,
+     "num": 831,
+     "den": 1122
+    },
+    "wrong_confident_rate": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "ledgers": 10,
+     "num": 0,
+     "den": 1122
+    },
+    "trap_handling": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "ledgers": 10
+    },
+    "payment_exact_match": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 1122,
+     "den": 1122
+    }
+   },
+   "medium": {
+    "auto_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 342,
+     "den": 342
+    },
+    "auto_coverage": {
+     "value": 0.20765027322404372,
+     "lo": 0.1851179673321234,
+     "hi": 0.22957662492546213,
+     "ledgers": 10,
+     "num": 342,
+     "den": 1647
+    },
+    "wrong_confident_rate": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "ledgers": 10,
+     "num": 0,
+     "den": 1647
+    },
+    "trap_handling": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "ledgers": 10
+    },
+    "payment_exact_match": {
+     "value": 0.9350333940497875,
+     "lo": 0.9250599520383693,
+     "hi": 0.9440344403444034,
+     "ledgers": 10,
+     "num": 1540,
+     "den": 1647
+    }
+   },
+   "hard": {
+    "auto_precision": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 286,
+     "den": 286
+    },
+    "auto_coverage": {
+     "value": 0.09044908285895004,
+     "lo": 0.07966779452476161,
+     "hi": 0.10302066772655008,
+     "ledgers": 10,
+     "num": 286,
+     "den": 3162
+    },
+    "wrong_confident_rate": {
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "ledgers": 10,
+     "num": 0,
+     "den": 3162
+    },
+    "trap_handling": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "ledgers": 10,
+     "num": 173,
+     "den": 173
+    },
+    "payment_exact_match": {
+     "value": 0.7707147375079064,
+     "lo": 0.7630421118793211,
+     "hi": 0.7773189326556544,
+     "ledgers": 10,
+     "num": 2437,
+     "den": 3162
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+  "_about": "Ground-truth layout labels, one per family, for the Phase 3 ingest eval. Column roles map onto the canonical schema: date, value_date, narration, credit, debit, signed_amount, balance, ref, account, ignore.",
+  "kaggle_indfor_2015_19": {
+    "header_row": 0,
+    "title_rows": 0,
+    "totals_rows": 0,
+    "columns": {
+      "Account No": "account",
+      "DATE": "date",
+      "TRANSACTION DETAILS": "narration",
+      "CHQ.NO.": "ref",
+      "VALUE DATE": "value_date",
+      "WITHDRAWAL AMT": "debit",
+      "DEPOSIT AMT": "credit",
+      "BALANCE AMT": "balance",
+      ".": "ignore"
+    },
+    "date_format": "excel_serial_in_csv",
+    "sign_convention": "separate_debit_credit",
+    "has_balance": true,
+    "multiple_accounts_per_file": true
+  }
+}

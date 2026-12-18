@@ -78,7 +78,7 @@ class Client:
     def available(self) -> bool:
         return bool(self.api_key)
 
-    def chat_json(self, system: str, user: str, max_tokens: int = 400) -> dict:
+    def chat_json(self, system: str, user: str, max_tokens: int = 400, temperature: float = 0.0) -> dict:
         """One chat call that must return a JSON object. Raises LLMUnavailable on failure."""
         if not self.api_key:
             raise LLMUnavailable(f"{self.key_env} not set")
@@ -88,7 +88,7 @@ class Client:
             "model": self.model,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
             "max_tokens": max_tokens,
-            "temperature": 0,
+            "temperature": temperature,
             "response_format": {"type": "json_object"},
         }
         if self.provider == "openrouter":

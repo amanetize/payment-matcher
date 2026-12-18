@@ -1,0 +1,2 @@
+Run date: 02 Jan 2027. Clear the pending vendor bills in the batch. The run must not exceed ₹21,13,000 in total.
+Any single invoice over ₹2,00,000 comes to me for sign-off first.

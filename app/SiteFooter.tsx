@@ -7,7 +7,7 @@ export default function SiteFooter({ current }: { current: "home" | "eval" }) {
     <footer className="site-footer">
       <div className="wrap-in foot">
         <p>
-          Built by {AUTHOR.name} as a take-home project.{" "}
+          Built by {AUTHOR.name}.{" "}
           {current === "home" ? <Link href="/eval">How accurate is it?</Link> : <Link href="/">Back to the matcher</Link>}
         </p>
         <ul className="foot-links" aria-label="Contact">

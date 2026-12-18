@@ -1,0 +1,75 @@
+{
+ "status": "frozen",
+ "confirmed_by": "project owner, in chat",
+ "frozen_at": "2026-12-18T07:31:07+00:00",
+ "sha256": "b18b029c687c77f9933388bde6f8f2f6a6960aa7492854d4c6f3302f5cfccb03",
+ "applies_to": "Generator v2 test ledgers (seeds 301 to 310 per profile) and real test families, in the one-time final run (plan section 15.9). Not to be changed after it is frozen.",
+ "targets": [
+  {
+   "id": "hard_auto_precision",
+   "metric": "auto_precision",
+   "profile": "hard",
+   "op": ">=",
+   "value": 0.99,
+   "lower_bound_at_least": 0.98,
+   "note": "lower bound: 95% interval, bootstrap over ledgers"
+  },
+  {
+   "id": "hard_wrong_confident",
+   "metric": "wrong_confident_rate",
+   "profile": "hard",
+   "op": "<=",
+   "value": 0.005
+  },
+  {
+   "id": "hard_traps_to_review",
+   "metric": "trap_handling",
+   "profile": "hard",
+   "op": ">=",
+   "value": 0.95
+  },
+  {
+   "id": "hard_coverage_gain",
+   "metric": "auto_coverage",
+   "profile": "hard",
+   "op": ">=",
+   "relative_to": "v1-code",
+   "delta": 0.1,
+   "note": "v1-code measured on the same test ledgers in the same run"
+  },
+  {
+   "id": "unseen_family_mapping",
+   "metric": "files_mapped_with_no_person",
+   "scope": "real test families",
+   "op": ">=",
+   "value": 0.9
+  },
+  {
+   "id": "wrong_mappings_accepted",
+   "metric": "wrong_mappings_accepted",
+   "op": "==",
+   "value": 0,
+   "note": "reported as 0 observed across N deliberately broken mappings and all real files, with N stated"
+  },
+  {
+   "id": "wrong_payer_reads",
+   "metric": "wrong_payer_rate",
+   "scope": "real test families",
+   "op": "<=",
+   "value": 0.01
+  },
+  {
+   "id": "grounding_violations",
+   "metric": "accepted_grounding_violations",
+   "op": "==",
+   "value": 0,
+   "note": "reported with the number of model answers checked"
+  },
+  {
+   "id": "model_budget",
+   "metric": "model_calls_and_cost",
+   "op": "within",
+   "value": "the budget stated for each phase in docs/v2-log.md"
+  }
+ ]
+}

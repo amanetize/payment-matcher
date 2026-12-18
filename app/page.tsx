@@ -1,15 +1,16 @@
 "use client";
 
-// Home page: pick a sample (or upload two CSVs), send them to /api/match, show the results.
+// Home page: pick a sample (or upload two files in any layout), send them to /api/match, show the results.
 // The matching itself happens in Python (api/match.py). This page only loads data and displays it.
 
 import { useEffect, useRef, useState } from "react";
 import Results from "./Results";
+import MappingScreen from "./MappingScreen";
 import ThemeToggle from "./ThemeToggle";
 import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
-import type { AnswerKey, LearnedAlias, MatchResponse, Status } from "./types";
-import { STATUS_TEXT, aliasKey, loadAliases, saveAliases, scrollBehavior } from "./types";
+import type { AnswerKey, FileKind, LayoutTemplate, LearnedAlias, MappingAsk, MatchResponse, PersonMapping, Status } from "./types";
+import { STATUS_TEXT, aliasKey, loadAliases, loadTemplates, saveAliases, saveTemplates, scrollBehavior } from "./types";
 
 const SAMPLES = [
   { id: "tier1", name: "Clean", invoices: 150, customers: 10, detail: "One payment per invoice, usually with the invoice number in the bank reference." },
@@ -17,18 +18,23 @@ const SAMPLES = [
   { id: "tier3", name: "Hard", invoices: 500, customers: 30, detail: "TDS and short pays, part payments, advances, and invoices with the same amount." },
 ];
 
-const INVOICE_COLS = ["invoice_id", "customer_id", "customer_name", "invoice_date", "amount"];
-const BANK_COLS = ["payment_id", "date", "narration", "amount"];
+// An uploaded file as sent to the API: CSV as text, Excel as base64.
+type FilePayload = { name: string; text?: string; b64?: string };
 
-// Catch the common upload mistakes before a round trip: wrong file in the wrong slot, missing columns.
-function checkHeader(text: string, needed: string[], label: string): string | null {
-  const first = text.replace(/^﻿/, "").split(/\r?\n/)[0] ?? "";
-  const cols = first.split(",").map((c) => c.trim().replace(/^"|"$/g, ""));
-  const missing = needed.filter((c) => !cols.includes(c));
-  return missing.length ? `The ${label} file is missing column(s): ${missing.join(", ")}.` : null;
+async function readPayload(f: File): Promise<FilePayload> {
+  if (/\.xlsx?$/i.test(f.name)) {
+    const bytes = new Uint8Array(await f.arrayBuffer());
+    let bin = "";
+    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    return { name: f.name, b64: btoa(bin) };
+  }
+  return { name: f.name, text: await f.text() };
 }
 
-type Run = { invoices: string; bank: string; label: string; key: AnswerKey | null; sample?: string };
+type Run = {
+  invoices: string; bank: string; label: string; key: AnswerKey | null; sample?: string;
+  files?: Record<FileKind, FilePayload>; mappings?: Partial<Record<FileKind, PersonMapping>>;
+};
 type Mix = Record<Status, number>;
 
 function Arrow() {
@@ -57,11 +63,14 @@ export default function Home() {
   const [announce, setAnnounce] = useState(""); // read out by screen readers via the status region
   const [aliases, setAliasesState] = useState<LearnedAlias[]>([]);
   const [sentKeys, setSentKeys] = useState<string[]>([]); // payer names the on-screen run already used
+  const [templates, setTemplates] = useState<LayoutTemplate[]>([]); // file layouts confirmed in this browser
+  const [mapAsk, setMapAsk] = useState<{ run: Run; asks: Partial<Record<FileKind, MappingAsk>> } | null>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
   const pickerRef = useRef<HTMLElement>(null);
 
   // Payer names learned from earlier reviews live in this browser only.
   useEffect(() => setAliasesState(loadAliases()), []);
+  useEffect(() => setTemplates(loadTemplates()), []);
   const setAliases = (f: (prev: LearnedAlias[]) => LearnedAlias[]) =>
     setAliasesState((prev) => {
       const next = f(prev);
@@ -114,12 +123,33 @@ export default function Home() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          invoices_csv: r.invoices, bank_csv: r.bank, use_llm: useLlm,
+          ...(r.files
+            ? { bank_file: r.files.statement, invoices_file: r.files.invoices, mappings: r.mappings ?? {} }
+            : { invoices_csv: r.invoices, bank_csv: r.bank }),
+          use_llm: useLlm, templates,
           aliases: aliases.map(({ payer, customer_id, customer_name }) => ({ payer, customer_id, customer_name })),
         }),
       });
       const body = await res.json().catch(() => ({ error: `The server returned an error (${res.status}).` }));
       if (!res.ok) throw new Error(body.error || `The server returned an error (${res.status}).`);
+      if ((body as MatchResponse).needs_mapping) {
+        setMapAsk({ run: r, asks: (body as MatchResponse).needs_mapping! });
+        setData(null);
+        setRun(null);
+        setAnnounce("The file layout needs your check before matching.");
+        requestAnimationFrame(() => {
+          document.getElementById("map-title")?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
+          document.getElementById("map-title")?.focus({ preventScroll: true });
+        });
+        return;
+      }
+      setMapAsk(null);
+      const learnedLayouts = (body as MatchResponse).templates_learned ?? [];
+      if (learnedLayouts.length) {
+        const next = [...templates.filter((t) => !learnedLayouts.some((n) => n.fingerprint === t.fingerprint)), ...learnedLayouts];
+        setTemplates(next);
+        saveTemplates(next);
+      }
       setData(body);
       setRun(r);
       setSentKeys(aliases.map((a) => aliasKey(a.payer)));
@@ -157,13 +187,8 @@ export default function Home() {
 
   async function runUpload() {
     if (!invoiceFile || !bankFile) return setError("Choose both files first: one invoice list and one bank statement.");
-    const [inv, bank] = await Promise.all([invoiceFile.text(), bankFile.text()]);
-    const problem = checkHeader(inv, INVOICE_COLS, "invoices") ?? checkHeader(bank, BANK_COLS, "bank statement");
-    if (problem) {
-      setAttempt(null);
-      return setError(problem);
-    }
-    await runMatch({ invoices: inv, bank, label: bankFile.name, key: null });
+    const [inv, bank] = await Promise.all([readPayload(invoiceFile), readPayload(bankFile)]);
+    await runMatch({ invoices: "", bank: "", label: bankFile.name, key: null, files: { statement: bank, invoices: inv } });
   }
 
   function openUpload() {
@@ -299,19 +324,23 @@ export default function Home() {
             ) : (
               <div className="panel" role="tabpanel" aria-label="My own files">
                 <p className="hint">
-                  Two CSV files with these columns. Example files: <a href="/samples/tier2/invoices.csv">invoices.csv</a>,{" "}
+                  Your invoice list and bank statement as CSV or Excel (.xlsx), in your bank&apos;s or accounting tool&apos;s
+                  own layout. The columns are recognised and checked against the running balance; if that is not
+                  possible, you confirm them once. Example files: <a href="/samples/tier2/invoices.csv">invoices.csv</a>,{" "}
                   <a href="/samples/tier2/bank.csv">bank.csv</a>. Processed for this request only and never stored.
                 </p>
                 <div className="drops">
                   <label className={`drop ${invoiceFile ? "has" : ""}`}>
-                    <span className="drop-title">{invoiceFile ? invoiceFile.name : "1. Invoices CSV"}</span>
-                    <span className="hint">{invoiceFile ? "Ready. Click to change." : <code>{INVOICE_COLS.join(", ")}</code>}</span>
-                    <input type="file" accept=".csv,text/csv" onChange={(e) => setInvoiceFile(e.target.files?.[0] ?? null)} />
+                    <span className="drop-title">{invoiceFile ? invoiceFile.name : "1. Invoice list"}</span>
+                    <span className="hint">{invoiceFile ? "Ready. Click to change." : "Invoice number, customer, date, amount"}</span>
+                    <input type="file" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                      onChange={(e) => setInvoiceFile(e.target.files?.[0] ?? null)} />
                   </label>
                   <label className={`drop ${bankFile ? "has" : ""}`}>
-                    <span className="drop-title">{bankFile ? bankFile.name : "2. Bank statement CSV"}</span>
-                    <span className="hint">{bankFile ? "Ready. Click to change." : <>Credits only: <code>{BANK_COLS.join(", ")}</code></>}</span>
-                    <input type="file" accept=".csv,text/csv" onChange={(e) => setBankFile(e.target.files?.[0] ?? null)} />
+                    <span className="drop-title">{bankFile ? bankFile.name : "2. Bank statement"}</span>
+                    <span className="hint">{bankFile ? "Ready. Click to change." : "As downloaded from your bank"}</span>
+                    <input type="file" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                      onChange={(e) => setBankFile(e.target.files?.[0] ?? null)} />
                   </label>
                 </div>
                 <div className="panel-foot">
@@ -343,7 +372,7 @@ export default function Home() {
                   <p className="llm off">
                     <span>
                       <b>AI step is off on this site</b>
-                      <span className="muted">No model key is set, so only the code runs. <a href="/eval">See how the AI step scored</a> on held-out data.</span>
+                      <span className="muted">No model key is set, so only the code runs. <a href="/eval">See how the AI step scored</a> on validation data.</span>
                     </span>
                   </p>
                 )}
@@ -362,6 +391,12 @@ export default function Home() {
         )}
 
         <div ref={resultsRef} className="anchor" />
+
+        {!busy && mapAsk && (
+          <MappingScreen key={JSON.stringify(Object.keys(mapAsk.asks))} asks={mapAsk.asks} busy={busy}
+            onConfirm={(m) => runMatch({ ...mapAsk.run, mappings: { ...mapAsk.run.mappings, ...m } })}
+            onCancel={() => { setMapAsk(null); changeData(); }} />
+        )}
 
         {busy && (
           <section className="loading" aria-busy="true" aria-label="Matching in progress">

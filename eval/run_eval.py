@@ -1,10 +1,11 @@
 """Run systems over the generated datasets and save metrics.
 
-Usage: python -m eval.run_eval                 (B0 and Final, all tiers, all seeds)
-       python -m eval.run_eval --split dev     (seeds 1 to 3 only, for tuning)
+Usage: python -m eval.run_eval --split train          (seeds 1 to 3: look at anything, tune)
+       python -m eval.run_eval --split val            (seeds 4 to 8: check a change, aggregates only)
+       python -m eval.run_eval --split test --final-test   (seeds 9 to 13: the final run only, logged)
 
-Writes eval/results/metrics.json (per system, tier, seed), eval/results/failures.json,
-and eval/results/report.md. Test seeds (4 to 8) are for reporting only. Never tune on them.
+Splits live in eval/splits.py. Writes eval/results/metrics_<split>.json, failures_<split>.json
+and report_<split>.md.
 """
 
 from __future__ import annotations
@@ -18,11 +19,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from engine import match
+from eval.splits import SYNTH, guard, split_of_seed
 
 DATA_DIR = Path(__file__).parent / "data"
 RESULTS_DIR = Path(__file__).parent / "results"
 SYSTEMS = {"B0": "b0", "Final (stages 0 to 3)": "final"}
-DEV, TEST = [1, 2, 3], [4, 5, 6, 7, 8]
 
 
 def read_csv(p: Path) -> list[dict]:
@@ -130,7 +131,7 @@ def run(seeds: list[int]) -> dict:
             for name, mode in SYSTEMS.items():
                 results = match(inv, bank, mode=mode)
                 m, fails = evaluate(results, truth)
-                split = "dev" if seed in DEV else "test"
+                split = split_of_seed(seed)
                 out["runs"].append({"system": name, "tier": tier, "seed": seed, "split": split, "metrics": m})
                 for f in fails:
                     f.update(system=name, tier=tier, seed=seed, split=split)
@@ -148,14 +149,16 @@ def git_rev() -> str | None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--split", choices=["dev", "test", "all"], default="all")
+    ap.add_argument("--split", choices=["train", "val", "test"], required=True)
+    ap.add_argument("--final-test", action="store_true", help="unlock the test split (final run only)")
     a = ap.parse_args()
-    seeds = {"dev": DEV, "test": TEST, "all": DEV + TEST}[a.split]
+    guard({a.split}, a.final_test, f"run_eval --split {a.split}")
+    seeds = SYNTH[a.split]
     out = run(seeds)
     out["meta"] = {"created": datetime.now(timezone.utc).isoformat(timespec="seconds"), "split": a.split,
                    "git": git_rev(), "systems": list(SYSTEMS)}
     RESULTS_DIR.mkdir(exist_ok=True)
-    suffix = "" if a.split == "all" else f"_{a.split}"
+    suffix = f"_{a.split}"
     json.dump({"meta": out["meta"], "runs": out["runs"]}, open(RESULTS_DIR / f"metrics{suffix}.json", "w"), indent=1)
     json.dump(out["failures"], open(RESULTS_DIR / f"failures{suffix}.json", "w"), indent=1)
     from eval.report import render

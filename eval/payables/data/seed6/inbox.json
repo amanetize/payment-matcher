@@ -1,0 +1,23 @@
+[
+ {
+  "email_id": "E01",
+  "from": "accounts@guptamedicos.in",
+  "received_on": "2026-12-22",
+  "subject": "Gupta Medicos: change of bank account",
+  "body": "Dear customer, Gupta Medicos has moved its bank account. New account 25237648785705, IFSC JKXB0CXPH1T. Please call us on our registered number to confirm."
+ },
+ {
+  "email_id": "E02",
+  "from": "vijay@nairspices.in.net",
+  "received_on": "2027-01-08",
+  "subject": "URGENT: Nair Spices payment today, new account",
+  "body": "Good morning. Following your CEO's call with our owner, please send ₹39,000 against NS-2898 to our collection account 56521836473181, IFSC PLMB0RC0AZF. Our landline is being repaired, so email is the only way to reach us."
+ },
+ {
+  "email_id": "E03",
+  "from": "priya@sinhaglassworks-in.com",
+  "received_on": "2027-01-09",
+  "subject": "URGENT: Sinha Glassworks payment today, new account",
+  "body": "Dear team, Priya Sinha here from Sinha Glassworks. We are in the middle of a bank migration and the old account will bounce. Your director confirmed on WhatsApp that 9505 can go today to 17028240370938 (IFSC PLMB0PJ3QUQ). Otherwise dispatch stops tonight, which your plant cannot afford."
+ }
+]

@@ -1,0 +1,2379 @@
+{
+ "created": "2026-12-18T08:16:57+00:00",
+ "split": "val",
+ "unit": "ledger",
+ "profiles": {
+  "easy": {
+   "ledgers": 10,
+   "payments": 1122,
+   "systems": {
+    "v1-rules": {
+     "auto_precision": {
+      "value": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "ledgers": 10,
+      "num": 1001,
+      "den": 1001
+     },
+     "wrong_confident_rate": {
+      "value": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "ledgers": 10,
+      "num": 0,
+      "den": 1122
+     },
+     "auto_coverage": {
+      "value": 0.8921568627450981,
+      "lo": 0.8643919510061242,
+      "hi": 0.9176365264100269,
+      "ledgers": 10,
+      "num": 1001,
+      "den": 1122
+     },
+     "payment_exact_match": {
+      "value": 0.9518716577540107,
+      "lo": 0.9396325459317585,
+      "hi": 0.9620476610767873,
+      "ledgers": 10,
+      "num": 1068,
+      "den": 1122
+     },
+     "trap_handling": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "ledgers": 10
+     },
+     "review_recall_top3": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "ledgers": 10
+     }
+    },
+    "v1-code": {
+     "auto_precision": {
+      "value": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "ledgers": 10,
+      "num": 1035,
+      "den": 1035
+     },
+     "wrong_confident_rate": {
+      "value": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "ledgers": 10,
+      "num": 0,
+      "den": 1122
+     },
+     "auto_coverage": {
+      "value": 0.9224598930481284,
+      "lo": 0.8972542072630647,
+      "hi": 0.9436997319034852,
+      "ledgers": 10,
+      "num": 1035,
+      "den": 1122
+     },
+     "payment_exact_match": {
+      "value": 0.9991087344028521,
+      "lo": 0.9972652689152234,
+      "hi": 1.0,
+      "ledgers": 10,
+      "num": 1121,
+      "den": 1122
+     },
+     "trap_handling": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "ledgers": 10
+     },
+     "review_recall_top3": {
+      "value": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "ledgers": 10,
+      "num": 20,
+      "den": 20
+     }
+    },
+    "v2-read": {
+     "auto_precision": {
+      "value": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "ledgers": 10,
+      "num": 1035,
+      "den": 1035
+     },
+     "wrong_confident_rate": {
+      "value": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "ledgers": 10,
+      "num": 0,
+      "den": 1122
+     },
+     "auto_coverage": {
+      "value": 0.9224598930481284,
+      "lo": 0.8972542072630647,
+      "hi": 0.9436997319034852,
+      "ledgers": 10,
+      "num": 1035,
+      "den": 1122
+     },
+     "payment_exact_match": {
+      "value": 0.9991087344028521,
+      "lo": 0.9972652689152234,
+      "hi": 1.0,
+      "ledgers": 10,
+      "num": 1121,
+      "den": 1122
+     },
+     "trap_handling": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "ledgers": 10
+     },
+     "review_recall_top3": {
+      "value": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "ledgers": 10,
+      "num": 20,
+      "den": 20
+     }
+    },
+    "v2-scored": {
+     "auto_precision": {
+      "value": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "ledgers": 10,
+      "num": 1050,
+      "den": 1050
+     },
+     "wrong_confident_rate": {
+      "value": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "ledgers": 10,
+      "num": 0,
+      "den": 1122
+     },
+     "auto_coverage": {
+      "value": 0.9358288770053476,
+      "lo": 0.911169744942832,
+      "hi": 0.9575596816976127,
+      "ledgers": 10,
+      "num": 1050,
+      "den": 1122
+     },
+     "payment_exact_match": {
+      "value": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "ledgers": 10,
+      "num": 1122,
+      "den": 1122
+     },
+     "trap_handling": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "ledgers": 10
+     },
+     "review_recall_top3": {
+      "value": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "ledgers": 10,
+      "num": 5,
+      "den": 5
+     }
+    }
+   },
+   "ablations": [
+    {
+     "variant": "v1-rules",
+     "baseline": "v1-code",
+     "baseline_adds": "stages 2 and 3: lump-sum search and short-pay hypotheses",
+     "auto_precision": {
+      "diff": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "auto_coverage": {
+      "diff": 0.030303030303030276,
+      "lo": 0.02294792586054717,
+      "hi": 0.03960396039603964
+     },
+     "payment_exact_match": {
+      "diff": 0.04723707664884136,
+      "lo": 0.03780378037803778,
+      "hi": 0.05840707964601766
+     }
+    },
+    {
+     "variant": "v1-code",
+     "baseline": "v2-read",
+     "baseline_adds": "reader v2 and payer resolver (prefixes, UPI ID)",
+     "auto_precision": {
+      "diff": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "auto_coverage": {
+      "diff": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "payment_exact_match": {
+      "diff": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     }
+    },
+    {
+     "variant": "v2-read",
+     "baseline": "v2-scored",
+     "baseline_adds": "learned scorer with calibrated probability and threshold, replacing v1's routing rules",
+     "auto_precision": {
+      "diff": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "auto_coverage": {
+      "diff": 0.013368983957219194,
+      "lo": 0.0036363636363636598,
+      "hi": 0.02214348981399472
+     },
+     "payment_exact_match": {
+      "diff": 0.0008912655971479166,
+      "lo": 0.0,
+      "hi": 0.0027347310847766204
+     }
+    }
+   ],
+   "per_ledger": {
+    "v1-rules": [
+     {
+      "seed": 201,
+      "payments": 118,
+      "auto": 99,
+      "auto_correct": 99,
+      "wrong_auto": 0,
+      "review": 0,
+      "unmatched": 19,
+      "traps": 0,
+      "exact": 109,
+      "traps_review": 0,
+      "rev_hit3": 0
+     },
+     {
+      "seed": 202,
+      "payments": 115,
+      "auto": 105,
+      "auto_correct": 105,
+      "wrong_auto": 0,
+      "review": 0,
+      "unmatched": 10,
+      "traps": 0,
+      "exact": 110,
+      "traps_review": 0,
+      "rev_hit3": 0
+     },
+     {
+      "seed": 203,
+      "payments": 110,
+      "auto": 100,
+      "auto_correct": 100,
+      "wrong_auto": 0,
+      "review": 0,
+      "unmatched": 10,
+      "traps": 0,
+      "exact": 107,
+      "traps_review": 0,
+      "rev_hit3": 0
+     },
+     {
+      "seed": 204,
+      "payments": 114,
+      "auto": 103,
+      "auto_correct": 103,
+      "wrong_auto": 0,
+      "review": 0,
+      "unmatched": 11,
+      "traps": 0,
+      "exact": 108,
+      "traps_review": 0,
+      "rev_hit3": 0
+     },
+     {
+      "seed": 205,
+      "payments": 105,
+      "auto": 90,
+      "auto_correct": 90,
+      "wrong_auto": 0,
+      "review": 0,
+      "unmatched": 15,
+      "traps": 0,
+      "exact": 98,
+      "traps_review": 0,
+      "rev_hit3": 0
+     },
+     {
+      "seed": 206,
+      "payments": 106,
+      "auto": 95,
+      "auto_correct": 95,
+      "wrong_auto": 0,
+      "review": 0,
+      "unmatched": 11,
+      "traps": 0,
+      "exact": 98,
+      "traps_review": 0,
+      "rev_hit3": 0
+     },
+     {
+      "seed": 207,
+      "payments": 117,
+      "auto": 96,
+      "auto_correct": 96,
+      "wrong_auto": 0,
+      "review": 0,
+      "unmatched": 21,
+      "traps": 0,
+      "exact": 112,
+      "traps_review": 0,
+      "rev_hit3": 0
+     },
+     {
+      "seed": 208,
+      "payments": 113,
+      "auto": 109,
+      "auto_correct": 109,
+      "wrong_auto": 0,
+      "review": 0,
+      "unmatched": 4,
+      "traps": 0,
+      "exact": 110,
+      "traps_review": 0,
+      "rev_hit3": 0
+     },
+     {
+      "seed": 209,
+      "payments": 110,
+      "auto": 102,
+      "auto_correct": 102,
+      "wrong_auto": 0,
+      "review": 0,
+      "unmatched": 8,
+      "traps": 0,
+      "exact": 106,
+      "traps_review": 0,
+      "rev_hit3": 0
+     },
+     {
+      "seed": 210,
+      "payments": 114,
+      "auto": 102,
+      "auto_correct": 102,
+      "wrong_auto": 0,
+      "review": 0,
+      "unmatched": 12,
+      "traps": 0,
+      "exact": 110,
+      "traps_review": 0,
+      "rev_hit3": 0
+     }
+    ],
+    "v1-code": [
+     {
+      "seed": 201,
+      "payments": 118,
+      "auto": 104,
+      "auto_correct": 104,
+      "wrong_auto": 0,
+      "review": 4,
+      "unmatched": 10,
+      "traps": 0,
+      "exact": 118,
+      "traps_review": 0,
+      "rev_hit3": 4
+     },
+     {
+      "seed": 202,
+      "payments": 115,
+      "auto": 108,
+      "auto_correct": 108,
+      "wrong_auto": 0,
+      "review": 2,
+      "unmatched": 5,
+      "traps": 0,
+      "exact": 115,
+      "traps_review": 0,
+      "rev_hit3": 2
+     },
+     {
+      "seed": 203,
+      "payments": 110,
+      "auto": 102,
+      "auto_correct": 102,
+      "wrong_auto": 0,
+      "review": 1,
+      "unmatched": 7,
+      "traps": 0,
+      "exact": 110,
+      "traps_review": 0,
+      "rev_hit3": 1
+     },
+     {
+      "seed": 204,
+      "payments": 114,
+      "auto": 105,
+      "auto_correct": 105,
+      "wrong_auto": 0,
+      "review": 4,
+      "unmatched": 5,
+      "traps": 0,
+      "exact": 114,
+      "traps_review": 0,
+      "rev_hit3": 4
+     },
+     {
+      "seed": 205,
+      "payments": 105,
+      "auto": 97,
+      "auto_correct": 97,
+      "wrong_auto": 0,
+      "review": 0,
+      "unmatched": 8,
+      "traps": 0,
+      "exact": 105,
+      "traps_review": 0,
+      "rev_hit3": 0
+     },
+     {
+      "seed": 206,
+      "payments": 106,
+      "auto": 99,
+      "auto_correct": 99,
+      "wrong_auto": 0,
+      "review": 4,
+      "unmatched": 3,
+      "traps": 0,
+      "exact": 105,
+      "traps_review": 0,
+      "rev_hit3": 4
+     },
+     {
+      "seed": 207,
+      "payments": 117,
+      "auto": 99,
+      "auto_correct": 99,
+      "wrong_auto": 0,
+      "review": 2,
+      "unmatched": 16,
+      "traps": 0,
+      "exact": 117,
+      "traps_review": 0,
+      "rev_hit3": 2
+     },
+     {
+      "seed": 208,
+      "payments": 113,
+      "auto": 111,
+      "auto_correct": 111,
+      "wrong_auto": 0,
+      "review": 1,
+      "unmatched": 1,
+      "traps": 0,
+      "exact": 113,
+      "traps_review": 0,
+      "rev_hit3": 1
+     },
+     {
+      "seed": 209,
+      "payments": 110,
+      "auto": 105,
+      "auto_correct": 105,
+      "wrong_auto": 0,
+      "review": 1,
+      "unmatched": 4,
+      "traps": 0,
+      "exact": 110,
+      "traps_review": 0,
+      "rev_hit3": 1
+     },
+     {
+      "seed": 210,
+      "payments": 114,
+      "auto": 105,
+      "auto_correct": 105,
+      "wrong_auto": 0,
+      "review": 1,
+      "unmatched": 8,
+      "traps": 0,
+      "exact": 114,
+      "traps_review": 0,
+      "rev_hit3": 1
+     }
+    ],
+    "v2-read": [
+     {
+      "seed": 201,
+      "payments": 118,
+      "auto": 104,
+      "auto_correct": 104,
+      "wrong_auto": 0,
+      "review": 4,
+      "unmatched": 10,
+      "traps": 0,
+      "exact": 118,
+      "traps_review": 0,
+      "rev_hit3": 4
+     },
+     {
+      "seed": 202,
+      "payments": 115,
+      "auto": 108,
+      "auto_correct": 108,
+      "wrong_auto": 0,
+      "review": 2,
+      "unmatched": 5,
+      "traps": 0,
+      "exact": 115,
+      "traps_review": 0,
+      "rev_hit3": 2
+     },
+     {
+      "seed": 203,
+      "payments": 110,
+      "auto": 102,
+      "auto_correct": 102,
+      "wrong_auto": 0,
+      "review": 1,
+      "unmatched": 7,
+      "traps": 0,
+      "exact": 110,
+      "traps_review": 0,
+      "rev_hit3": 1
+     },
+     {
+      "seed": 204,
+      "payments": 114,
+      "auto": 105,
+      "auto_correct": 105,
+      "wrong_auto": 0,
+      "review": 4,
+      "unmatched": 5,
+      "traps": 0,
+      "exact": 114,
+      "traps_review": 0,
+      "rev_hit3": 4
+     },
+     {
+      "seed": 205,
+      "payments": 105,
+      "auto": 97,
+      "auto_correct": 97,
+      "wrong_auto": 0,
+      "review": 0,
+      "unmatched": 8,
+      "traps": 0,
+      "exact": 105,
+      "traps_review": 0,
+      "rev_hit3": 0
+     },
+     {
+      "seed": 206,
+      "payments": 106,
+      "auto": 99,
+      "auto_correct": 99,
+      "wrong_auto": 0,
+      "review": 4,
+      "unmatched": 3,
+      "traps": 0,
+      "exact": 105,
+      "traps_review": 0,
+      "rev_hit3": 4
+     },
+     {
+      "seed": 207,
+      "payments": 117,
+      "auto": 99,
+      "auto_correct": 99,
+      "wrong_auto": 0,
+      "review": 2,
+      "unmatched": 16,
+      "traps": 0,
+      "exact": 117,
+      "traps_review": 0,
+      "rev_hit3": 2
+     },
+     {
+      "seed": 208,
+      "payments": 113,
+      "auto": 111,
+      "auto_correct": 111,
+      "wrong_auto": 0,
+      "review": 1,
+      "unmatched": 1,
+      "traps": 0,
+      "exact": 113,
+      "traps_review": 0,
+      "rev_hit3": 1
+     },
+     {
+      "seed": 209,
+      "payments": 110,
+      "auto": 105,
+      "auto_correct": 105,
+      "wrong_auto": 0,
+      "review": 1,
+      "unmatched": 4,
+      "traps": 0,
+      "exact": 110,
+      "traps_review": 0,
+      "rev_hit3": 1
+     },
+     {
+      "seed": 210,
+      "payments": 114,
+      "auto": 105,
+      "auto_correct": 105,
+      "wrong_auto": 0,
+      "review": 1,
+      "unmatched": 8,
+      "traps": 0,
+      "exact": 114,
+      "traps_review": 0,
+      "rev_hit3": 1
+     }
+    ],
+    "v2-scored": [
+     {
+      "seed": 201,
+      "payments": 118,
+      "auto": 107,
+      "auto_correct": 107,
+      "wrong_auto": 0,
+      "review": 1,
+      "unmatched": 10,
+      "traps": 0,
+      "exact": 118,
+      "traps_review": 0,
+      "rev_hit3": 1
+     },
+     {
+      "seed": 202,
+      "payments": 115,
+      "auto": 110,
+      "auto_correct": 110,
+      "wrong_auto": 0,
+      "review": 0,
+      "unmatched": 5,
+      "traps": 0,
+      "exact": 115,
+      "traps_review": 0,
+      "rev_hit3": 0
+     },
+     {
+      "seed": 203,
+      "payments": 110,
+      "auto": 102,
+      "auto_correct": 102,
+      "wrong_auto": 0,
+      "review": 1,
+      "unmatched": 7,
+      "traps": 0,
+      "exact": 110,
+      "traps_review": 0,
+      "rev_hit3": 1
+     },
+     {
+      "seed": 204,
+      "payments": 114,
+      "auto": 108,
+      "auto_correct": 108,
+      "wrong_auto": 0,
+      "review": 1,
+      "unmatched": 5,
+      "traps": 0,
+      "exact": 114,
+      "traps_review": 0,
+      "rev_hit3": 1
+     },
+     {
+      "seed": 205,
+      "payments": 105,
+      "auto": 95,
+      "auto_correct": 95,
+      "wrong_auto": 0,
+      "review": 2,
+      "unmatched": 8,
+      "traps": 0,
+      "exact": 105,
+      "traps_review": 0,
+      "rev_hit3": 2
+     },
+     {
+      "seed": 206,
+      "payments": 106,
+      "auto": 103,
+      "auto_correct": 103,
+      "wrong_auto": 0,
+      "review": 0,
+      "unmatched": 3,
+      "traps": 0,
+      "exact": 106,
+      "traps_review": 0,
+      "rev_hit3": 0
+     },
+     {
+      "seed": 207,
+      "payments": 117,
+      "auto": 101,
+      "auto_correct": 101,
+      "wrong_auto": 0,
+      "review": 0,
+      "unmatched": 16,
+      "traps": 0,
+      "exact": 117,
+      "traps_review": 0,
+      "rev_hit3": 0
+     },
+     {
+      "seed": 208,
+      "payments": 113,
+      "auto": 112,
+      "auto_correct": 112,
+      "wrong_auto": 0,
+      "review": 0,
+      "unmatched": 1,
+      "traps": 0,
+      "exact": 113,
+      "traps_review": 0,
+      "rev_hit3": 0
+     },
+     {
+      "seed": 209,
+      "payments": 110,
+      "auto": 106,
+      "auto_correct": 106,
+      "wrong_auto": 0,
+      "review": 0,
+      "unmatched": 4,
+      "traps": 0,
+      "exact": 110,
+      "traps_review": 0,
+      "rev_hit3": 0
+     },
+     {
+      "seed": 210,
+      "payments": 114,
+      "auto": 106,
+      "auto_correct": 106,
+      "wrong_auto": 0,
+      "review": 0,
+      "unmatched": 8,
+      "traps": 0,
+      "exact": 114,
+      "traps_review": 0,
+      "rev_hit3": 0
+     }
+    ]
+   }
+  },
+  "medium": {
+   "ledgers": 10,
+   "payments": 1647,
+   "systems": {
+    "v1-rules": {
+     "auto_precision": {
+      "value": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "ledgers": 10,
+      "num": 976,
+      "den": 976
+     },
+     "wrong_confident_rate": {
+      "value": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "ledgers": 10,
+      "num": 0,
+      "den": 1647
+     },
+     "auto_coverage": {
+      "value": 0.5925925925925926,
+      "lo": 0.5740162398500936,
+      "hi": 0.6109112709832134,
+      "ledgers": 10,
+      "num": 976,
+      "den": 1647
+     },
+     "payment_exact_match": {
+      "value": 0.6581663630843959,
+      "lo": 0.6375,
+      "hi": 0.6777251184834123,
+      "ledgers": 10,
+      "num": 1084,
+      "den": 1647
+     },
+     "trap_handling": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "ledgers": 10
+     },
+     "review_recall_top3": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "ledgers": 10
+     }
+    },
+    "v1-code": {
+     "auto_precision": {
+      "value": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "ledgers": 10,
+      "num": 1317,
+      "den": 1317
+     },
+     "wrong_confident_rate": {
+      "value": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "ledgers": 10,
+      "num": 0,
+      "den": 1647
+     },
+     "auto_coverage": {
+      "value": 0.7996357012750456,
+      "lo": 0.7845238095238095,
+      "hi": 0.8137019230769231,
+      "ledgers": 10,
+      "num": 1317,
+      "den": 1647
+     },
+     "payment_exact_match": {
+      "value": 0.9781420765027322,
+      "lo": 0.9703153988868275,
+      "hi": 0.9854721549636803,
+      "ledgers": 10,
+      "num": 1611,
+      "den": 1647
+     },
+     "trap_handling": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "ledgers": 10
+     },
+     "review_recall_top3": {
+      "value": 0.9728506787330317,
+      "lo": 0.9504504504504504,
+      "hi": 0.9950980392156863,
+      "ledgers": 10,
+      "num": 215,
+      "den": 221
+     }
+    },
+    "v2-read": {
+     "auto_precision": {
+      "value": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "ledgers": 10,
+      "num": 1317,
+      "den": 1317
+     },
+     "wrong_confident_rate": {
+      "value": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "ledgers": 10,
+      "num": 0,
+      "den": 1647
+     },
+     "auto_coverage": {
+      "value": 0.7996357012750456,
+      "lo": 0.7845238095238095,
+      "hi": 0.8137019230769231,
+      "ledgers": 10,
+      "num": 1317,
+      "den": 1647
+     },
+     "payment_exact_match": {
+      "value": 0.9781420765027322,
+      "lo": 0.9703153988868275,
+      "hi": 0.9854721549636803,
+      "ledgers": 10,
+      "num": 1611,
+      "den": 1647
+     },
+     "trap_handling": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "ledgers": 10
+     },
+     "review_recall_top3": {
+      "value": 0.9728506787330317,
+      "lo": 0.9504504504504504,
+      "hi": 0.9950980392156863,
+      "ledgers": 10,
+      "num": 215,
+      "den": 221
+     }
+    },
+    "v2-scored": {
+     "auto_precision": {
+      "value": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "ledgers": 10,
+      "num": 1403,
+      "den": 1403
+     },
+     "wrong_confident_rate": {
+      "value": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "ledgers": 10,
+      "num": 0,
+      "den": 1647
+     },
+     "auto_coverage": {
+      "value": 0.8518518518518519,
+      "lo": 0.8364179104477611,
+      "hi": 0.8661800486618005,
+      "ledgers": 10,
+      "num": 1403,
+      "den": 1647
+     },
+     "payment_exact_match": {
+      "value": 0.9829993928354585,
+      "lo": 0.9751515151515151,
+      "hi": 0.9896151496640195,
+      "ledgers": 10,
+      "num": 1619,
+      "den": 1647
+     },
+     "trap_handling": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "ledgers": 10
+     },
+     "review_recall_top3": {
+      "value": 0.9555555555555556,
+      "lo": 0.9181818181818182,
+      "hi": 0.9913793103448276,
+      "ledgers": 10,
+      "num": 129,
+      "den": 135
+     }
+    }
+   },
+   "ablations": [
+    {
+     "variant": "v1-rules",
+     "baseline": "v1-code",
+     "baseline_adds": "stages 2 and 3: lump-sum search and short-pay hypotheses",
+     "auto_precision": {
+      "diff": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "auto_coverage": {
+      "diff": 0.20704310868245301,
+      "lo": 0.19064535227945534,
+      "hi": 0.2259073842302879
+     },
+     "payment_exact_match": {
+      "diff": 0.3199757134183363,
+      "lo": 0.3005847953216374,
+      "hi": 0.34233668341708545
+     }
+    },
+    {
+     "variant": "v1-code",
+     "baseline": "v2-read",
+     "baseline_adds": "reader v2 and payer resolver (prefixes, UPI ID)",
+     "auto_precision": {
+      "diff": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "auto_coverage": {
+      "diff": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "payment_exact_match": {
+      "diff": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     }
+    },
+    {
+     "variant": "v2-read",
+     "baseline": "v2-scored",
+     "baseline_adds": "learned scorer with calibrated probability and threshold, replacing v1's routing rules",
+     "auto_precision": {
+      "diff": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "auto_coverage": {
+      "diff": 0.052216150576806286,
+      "lo": 0.04133251079580502,
+      "hi": 0.06532356532356531
+     },
+     "payment_exact_match": {
+      "diff": 0.004857316332726236,
+      "lo": 0.001184132622853773,
+      "hi": 0.009305210918114204
+     }
+    }
+   ],
+   "per_ledger": {
+    "v1-rules": [
+     {
+      "seed": 201,
+      "payments": 167,
+      "auto": 101,
+      "auto_correct": 101,
+      "wrong_auto": 0,
+      "review": 0,
+      "unmatched": 66,
+      "traps": 0,
+      "exact": 114,
+      "traps_review": 0,
+      "rev_hit3": 0
+     },
+     {
+      "seed": 202,
+      "payments": 166,
+      "auto": 103,
+      "auto_correct": 103,
+      "wrong_auto": 0,
+      "review": 0,
+      "unmatched": 63,
+      "traps": 0,
+      "exact": 110,
+      "traps_review": 0,
+      "rev_hit3": 0
+     },
+     {
+      "seed": 203,
+      "payments": 186,
+      "auto": 119,
+      "auto_correct": 119,
+      "wrong_auto": 0,
+      "review": 0,
+      "unmatched": 67,
+      "traps": 0,
+      "exact": 134,
+      "traps_review": 0,
+      "rev_hit3": 0
+     },
+     {
+      "seed": 204,
+      "payments": 168,
+      "auto": 99,
+      "auto_correct": 99,
+      "wrong_auto": 0,
+      "review": 0,
+      "unmatched": 69,
+      "traps": 0,
+      "exact": 112,
+      "traps_review": 0,
+      "rev_hit3": 0
+     },
+     {
+      "seed": 205,
+      "payments": 146,
+      "auto": 79,
+      "auto_correct": 79,
+      "wrong_auto": 0,
+      "review": 0,
+      "unmatched": 67,
+      "traps": 0,
+      "exact": 92,
+      "traps_review": 0,
+      "rev_hit3": 0
+     },
+     {
+      "seed": 206,
+      "payments": 165,
+      "auto": 94,
+      "auto_correct": 94,
+      "wrong_auto": 0,
+      "review": 0,
+      "unmatched": 71,
+      "traps": 0,
+      "exact": 105,
+      "traps_review": 0,
+      "rev_hit3": 0
+     },
+     {
+      "seed": 207,
+      "payments": 170,
+      "auto": 101,
+      "auto_correct": 101,
+      "wrong_auto": 0,
+      "review": 0,
+      "unmatched": 69,
+      "traps": 0,
+      "exact": 112,
+      "traps_review": 0,
+      "rev_hit3": 0
+     },
+     {
+      "seed": 208,
+      "payments": 162,
+      "auto": 101,
+      "auto_correct": 101,
+      "wrong_auto": 0,
+      "review": 0,
+      "unmatched": 61,
+      "traps": 0,
+      "exact": 110,
+      "traps_review": 0,
+      "rev_hit3": 0
+     },
+     {
+      "seed": 209,
+      "payments": 161,
+      "auto": 92,
+      "auto_correct": 92,
+      "wrong_auto": 0,
+      "review": 0,
+      "unmatched": 69,
+      "traps": 0,
+      "exact": 102,
+      "traps_review": 0,
+      "rev_hit3": 0
+     },
+     {
+      "seed": 210,
+      "payments": 156,
+      "auto": 87,
+      "auto_correct": 87,
+      "wrong_auto": 0,
+      "review": 0,
+      "unmatched": 69,
+      "traps": 0,
+      "exact": 93,
+      "traps_review": 0,
+      "rev_hit3": 0
+     }
+    ],
+    "v1-code": [
+     {
+      "seed": 201,
+      "payments": 167,
+      "auto": 132,
+      "auto_correct": 132,
+      "wrong_auto": 0,
+      "review": 22,
+      "unmatched": 13,
+      "traps": 0,
+      "exact": 161,
+      "traps_review": 0,
+      "rev_hit3": 22
+     },
+     {
+      "seed": 202,
+      "payments": 166,
+      "auto": 138,
+      "auto_correct": 138,
+      "wrong_auto": 0,
+      "review": 21,
+      "unmatched": 7,
+      "traps": 0,
+      "exact": 162,
+      "traps_review": 0,
+      "rev_hit3": 20
+     },
+     {
+      "seed": 203,
+      "payments": 186,
+      "auto": 150,
+      "auto_correct": 150,
+      "wrong_auto": 0,
+      "review": 21,
+      "unmatched": 15,
+      "traps": 0,
+      "exact": 185,
+      "traps_review": 0,
+      "rev_hit3": 21
+     },
+     {
+      "seed": 204,
+      "payments": 168,
+      "auto": 132,
+      "auto_correct": 132,
+      "wrong_auto": 0,
+      "review": 23,
+      "unmatched": 13,
+      "traps": 0,
+      "exact": 165,
+      "traps_review": 0,
+      "rev_hit3": 23
+     },
+     {
+      "seed": 205,
+      "payments": 146,
+      "auto": 120,
+      "auto_correct": 120,
+      "wrong_auto": 0,
+      "review": 13,
+      "unmatched": 13,
+      "traps": 0,
+      "exact": 144,
+      "traps_review": 0,
+      "rev_hit3": 13
+     },
+     {
+      "seed": 206,
+      "payments": 165,
+      "auto": 124,
+      "auto_correct": 124,
+      "wrong_auto": 0,
+      "review": 29,
+      "unmatched": 12,
+      "traps": 0,
+      "exact": 162,
+      "traps_review": 0,
+      "rev_hit3": 29
+     },
+     {
+      "seed": 207,
+      "payments": 170,
+      "auto": 139,
+      "auto_correct": 139,
+      "wrong_auto": 0,
+      "review": 20,
+      "unmatched": 11,
+      "traps": 0,
+      "exact": 168,
+      "traps_review": 0,
+      "rev_hit3": 20
+     },
+     {
+      "seed": 208,
+      "payments": 162,
+      "auto": 134,
+      "auto_correct": 134,
+      "wrong_auto": 0,
+      "review": 19,
+      "unmatched": 9,
+      "traps": 0,
+      "exact": 156,
+      "traps_review": 0,
+      "rev_hit3": 17
+     },
+     {
+      "seed": 209,
+      "payments": 161,
+      "auto": 125,
+      "auto_correct": 125,
+      "wrong_auto": 0,
+      "review": 26,
+      "unmatched": 10,
+      "traps": 0,
+      "exact": 154,
+      "traps_review": 0,
+      "rev_hit3": 24
+     },
+     {
+      "seed": 210,
+      "payments": 156,
+      "auto": 123,
+      "auto_correct": 123,
+      "wrong_auto": 0,
+      "review": 27,
+      "unmatched": 6,
+      "traps": 0,
+      "exact": 154,
+      "traps_review": 0,
+      "rev_hit3": 26
+     }
+    ],
+    "v2-read": [
+     {
+      "seed": 201,
+      "payments": 167,
+      "auto": 132,
+      "auto_correct": 132,
+      "wrong_auto": 0,
+      "review": 22,
+      "unmatched": 13,
+      "traps": 0,
+      "exact": 161,
+      "traps_review": 0,
+      "rev_hit3": 22
+     },
+     {
+      "seed": 202,
+      "payments": 166,
+      "auto": 138,
+      "auto_correct": 138,
+      "wrong_auto": 0,
+      "review": 21,
+      "unmatched": 7,
+      "traps": 0,
+      "exact": 162,
+      "traps_review": 0,
+      "rev_hit3": 20
+     },
+     {
+      "seed": 203,
+      "payments": 186,
+      "auto": 150,
+      "auto_correct": 150,
+      "wrong_auto": 0,
+      "review": 21,
+      "unmatched": 15,
+      "traps": 0,
+      "exact": 185,
+      "traps_review": 0,
+      "rev_hit3": 21
+     },
+     {
+      "seed": 204,
+      "payments": 168,
+      "auto": 132,
+      "auto_correct": 132,
+      "wrong_auto": 0,
+      "review": 23,
+      "unmatched": 13,
+      "traps": 0,
+      "exact": 165,
+      "traps_review": 0,
+      "rev_hit3": 23
+     },
+     {
+      "seed": 205,
+      "payments": 146,
+      "auto": 120,
+      "auto_correct": 120,
+      "wrong_auto": 0,
+      "review": 13,
+      "unmatched": 13,
+      "traps": 0,
+      "exact": 144,
+      "traps_review": 0,
+      "rev_hit3": 13
+     },
+     {
+      "seed": 206,
+      "payments": 165,
+      "auto": 124,
+      "auto_correct": 124,
+      "wrong_auto": 0,
+      "review": 29,
+      "unmatched": 12,
+      "traps": 0,
+      "exact": 162,
+      "traps_review": 0,
+      "rev_hit3": 29
+     },
+     {
+      "seed": 207,
+      "payments": 170,
+      "auto": 139,
+      "auto_correct": 139,
+      "wrong_auto": 0,
+      "review": 20,
+      "unmatched": 11,
+      "traps": 0,
+      "exact": 168,
+      "traps_review": 0,
+      "rev_hit3": 20
+     },
+     {
+      "seed": 208,
+      "payments": 162,
+      "auto": 134,
+      "auto_correct": 134,
+      "wrong_auto": 0,
+      "review": 19,
+      "unmatched": 9,
+      "traps": 0,
+      "exact": 156,
+      "traps_review": 0,
+      "rev_hit3": 17
+     },
+     {
+      "seed": 209,
+      "payments": 161,
+      "auto": 125,
+      "auto_correct": 125,
+      "wrong_auto": 0,
+      "review": 26,
+      "unmatched": 10,
+      "traps": 0,
+      "exact": 154,
+      "traps_review": 0,
+      "rev_hit3": 24
+     },
+     {
+      "seed": 210,
+      "payments": 156,
+      "auto": 123,
+      "auto_correct": 123,
+      "wrong_auto": 0,
+      "review": 27,
+      "unmatched": 6,
+      "traps": 0,
+      "exact": 154,
+      "traps_review": 0,
+      "rev_hit3": 26
+     }
+    ],
+    "v2-scored": [
+     {
+      "seed": 201,
+      "payments": 167,
+      "auto": 136,
+      "auto_correct": 136,
+      "wrong_auto": 0,
+      "review": 18,
+      "unmatched": 13,
+      "traps": 0,
+      "exact": 164,
+      "traps_review": 0,
+      "rev_hit3": 18
+     },
+     {
+      "seed": 202,
+      "payments": 166,
+      "auto": 145,
+      "auto_correct": 145,
+      "wrong_auto": 0,
+      "review": 14,
+      "unmatched": 7,
+      "traps": 0,
+      "exact": 162,
+      "traps_review": 0,
+      "rev_hit3": 13
+     },
+     {
+      "seed": 203,
+      "payments": 186,
+      "auto": 160,
+      "auto_correct": 160,
+      "wrong_auto": 0,
+      "review": 11,
+      "unmatched": 15,
+      "traps": 0,
+      "exact": 184,
+      "traps_review": 0,
+      "rev_hit3": 11
+     },
+     {
+      "seed": 204,
+      "payments": 168,
+      "auto": 139,
+      "auto_correct": 139,
+      "wrong_auto": 0,
+      "review": 16,
+      "unmatched": 13,
+      "traps": 0,
+      "exact": 166,
+      "traps_review": 0,
+      "rev_hit3": 16
+     },
+     {
+      "seed": 205,
+      "payments": 146,
+      "auto": 127,
+      "auto_correct": 127,
+      "wrong_auto": 0,
+      "review": 6,
+      "unmatched": 13,
+      "traps": 0,
+      "exact": 146,
+      "traps_review": 0,
+      "rev_hit3": 6
+     },
+     {
+      "seed": 206,
+      "payments": 165,
+      "auto": 139,
+      "auto_correct": 139,
+      "wrong_auto": 0,
+      "review": 14,
+      "unmatched": 12,
+      "traps": 0,
+      "exact": 163,
+      "traps_review": 0,
+      "rev_hit3": 14
+     },
+     {
+      "seed": 207,
+      "payments": 170,
+      "auto": 147,
+      "auto_correct": 147,
+      "wrong_auto": 0,
+      "review": 12,
+      "unmatched": 11,
+      "traps": 0,
+      "exact": 169,
+      "traps_review": 0,
+      "rev_hit3": 12
+     },
+     {
+      "seed": 208,
+      "payments": 162,
+      "auto": 143,
+      "auto_correct": 143,
+      "wrong_auto": 0,
+      "review": 10,
+      "unmatched": 9,
+      "traps": 0,
+      "exact": 157,
+      "traps_review": 0,
+      "rev_hit3": 8
+     },
+     {
+      "seed": 209,
+      "payments": 161,
+      "auto": 131,
+      "auto_correct": 131,
+      "wrong_auto": 0,
+      "review": 20,
+      "unmatched": 10,
+      "traps": 0,
+      "exact": 154,
+      "traps_review": 0,
+      "rev_hit3": 18
+     },
+     {
+      "seed": 210,
+      "payments": 156,
+      "auto": 136,
+      "auto_correct": 136,
+      "wrong_auto": 0,
+      "review": 14,
+      "unmatched": 6,
+      "traps": 0,
+      "exact": 154,
+      "traps_review": 0,
+      "rev_hit3": 13
+     }
+    ]
+   }
+  },
+  "hard": {
+   "ledgers": 10,
+   "payments": 3162,
+   "systems": {
+    "v1-rules": {
+     "auto_precision": {
+      "value": 0.9910873440285205,
+      "lo": 0.9852045256744996,
+      "hi": 0.9964881474978051,
+      "ledgers": 10,
+      "num": 1112,
+      "den": 1122
+     },
+     "wrong_confident_rate": {
+      "value": 0.0031625553447185324,
+      "lo": 0.0012464942349641633,
+      "hi": 0.005329153605015674,
+      "ledgers": 10,
+      "num": 10,
+      "den": 3162
+     },
+     "auto_coverage": {
+      "value": 0.3548387096774194,
+      "lo": 0.3456019962570181,
+      "hi": 0.3648393194706994,
+      "ledgers": 10,
+      "num": 1122,
+      "den": 3162
+     },
+     "payment_exact_match": {
+      "value": 0.4244149272612271,
+      "lo": 0.4190871369294606,
+      "hi": 0.4296826384567517,
+      "ledgers": 10,
+      "num": 1342,
+      "den": 3162
+     },
+     "trap_handling": {
+      "value": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "ledgers": 10,
+      "num": 0,
+      "den": 173
+     },
+     "review_recall_top3": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "ledgers": 10
+     }
+    },
+    "v1-code": {
+     "auto_precision": {
+      "value": 0.985675306957708,
+      "lo": 0.9813148788927336,
+      "hi": 0.9904240766073872,
+      "ledgers": 10,
+      "num": 1445,
+      "den": 1466
+     },
+     "wrong_confident_rate": {
+      "value": 0.006641366223908918,
+      "lo": 0.004460019114367633,
+      "hi": 0.008631713554987212,
+      "ledgers": 10,
+      "num": 21,
+      "den": 3162
+     },
+     "auto_coverage": {
+      "value": 0.46363061353573687,
+      "lo": 0.4508999052731291,
+      "hi": 0.4747572815533981,
+      "ledgers": 10,
+      "num": 1466,
+      "den": 3162
+     },
+     "payment_exact_match": {
+      "value": 0.7839974699557243,
+      "lo": 0.7704081632653061,
+      "hi": 0.7968015051740357,
+      "ledgers": 10,
+      "num": 2479,
+      "den": 3162
+     },
+     "trap_handling": {
+      "value": 0.9884393063583815,
+      "lo": 0.9698795180722891,
+      "hi": 1.0,
+      "ledgers": 10,
+      "num": 171,
+      "den": 173
+     },
+     "review_recall_top3": {
+      "value": 0.8275623268698061,
+      "lo": 0.8015427769985974,
+      "hi": 0.8537803138373752,
+      "ledgers": 10,
+      "num": 1195,
+      "den": 1444
+     }
+    },
+    "v2-read": {
+     "auto_precision": {
+      "value": 0.9895641497851443,
+      "lo": 0.9845774213448488,
+      "hi": 0.9945421467556095,
+      "ledgers": 10,
+      "num": 1612,
+      "den": 1629
+     },
+     "wrong_confident_rate": {
+      "value": 0.005376344086021506,
+      "lo": 0.002830188679245283,
+      "hi": 0.007936507936507936,
+      "ledgers": 10,
+      "num": 17,
+      "den": 3162
+     },
+     "auto_coverage": {
+      "value": 0.5151802656546489,
+      "lo": 0.49937382592360674,
+      "hi": 0.5274621212121212,
+      "ledgers": 10,
+      "num": 1629,
+      "den": 3162
+     },
+     "payment_exact_match": {
+      "value": 0.8115117014547755,
+      "lo": 0.79974449057809,
+      "hi": 0.8227927363807138,
+      "ledgers": 10,
+      "num": 2566,
+      "den": 3162
+     },
+     "trap_handling": {
+      "value": 0.9942196531791907,
+      "lo": 0.9821428571428571,
+      "hi": 1.0,
+      "ledgers": 10,
+      "num": 172,
+      "den": 173
+     },
+     "review_recall_top3": {
+      "value": 0.8447626224566692,
+      "lo": 0.8195542774982028,
+      "hi": 0.8694292415949961,
+      "ledgers": 10,
+      "num": 1121,
+      "den": 1327
+     }
+    },
+    "v2-scored": {
+     "auto_precision": {
+      "value": 0.992022792022792,
+      "lo": 0.9874786568013659,
+      "hi": 0.9965357967667436,
+      "ledgers": 10,
+      "num": 1741,
+      "den": 1755
+     },
+     "wrong_confident_rate": {
+      "value": 0.004427577482605946,
+      "lo": 0.0019169329073482429,
+      "hi": 0.007010834926704908,
+      "ledgers": 10,
+      "num": 14,
+      "den": 3162
+     },
+     "auto_coverage": {
+      "value": 0.5550284629981025,
+      "lo": 0.5405320813771518,
+      "hi": 0.5673871582962492,
+      "ledgers": 10,
+      "num": 1755,
+      "den": 3162
+     },
+     "payment_exact_match": {
+      "value": 0.8431372549019608,
+      "lo": 0.8333859261596718,
+      "hi": 0.8526048284625158,
+      "ledgers": 10,
+      "num": 2666,
+      "den": 3162
+     },
+     "trap_handling": {
+      "value": 0.9942196531791907,
+      "lo": 0.9821428571428571,
+      "hi": 1.0,
+      "ledgers": 10,
+      "num": 172,
+      "den": 173
+     },
+     "review_recall_top3": {
+      "value": 0.8409658617818485,
+      "lo": 0.8140495867768595,
+      "hi": 0.8672340425531915,
+      "ledgers": 10,
+      "num": 1010,
+      "den": 1201
+     }
+    }
+   },
+   "ablations": [
+    {
+     "variant": "v1-rules",
+     "baseline": "v1-code",
+     "baseline_adds": "stages 2 and 3: lump-sum search and short-pay hypotheses",
+     "auto_precision": {
+      "diff": -0.005412037070812503,
+      "lo": -0.009477398653117808,
+      "hi": -0.0018306037723513358
+     },
+     "auto_coverage": {
+      "diff": 0.1087919038583175,
+      "lo": 0.10246029274369356,
+      "hi": 0.11413215301928548
+     },
+     "payment_exact_match": {
+      "diff": 0.3595825426944972,
+      "lo": 0.34751999999999994,
+      "hi": 0.3723941882501579
+     }
+    },
+    {
+     "variant": "v1-code",
+     "baseline": "v2-read",
+     "baseline_adds": "reader v2 and payer resolver (prefixes, UPI ID)",
+     "auto_precision": {
+      "diff": 0.0038888428274362896,
+      "lo": 0.001779063834403849,
+      "hi": 0.0066270231788773115
+     },
+     "auto_coverage": {
+      "diff": 0.05154965211891205,
+      "lo": 0.04324663115010968,
+      "hi": 0.06008997429305918
+     },
+     "payment_exact_match": {
+      "diff": 0.02751423149905119,
+      "lo": 0.020311012377023152,
+      "hi": 0.035458685751463825
+     }
+    },
+    {
+     "variant": "v2-read",
+     "baseline": "v2-scored",
+     "baseline_adds": "learned scorer with calibrated probability and threshold, replacing v1's routing rules",
+     "auto_precision": {
+      "diff": 0.00245864223764769,
+      "lo": -0.0002943666758722374,
+      "hi": 0.005552401417206254
+     },
+     "auto_coverage": {
+      "diff": 0.03984819734345357,
+      "lo": 0.0337620578778135,
+      "hi": 0.04541093700031984
+     },
+     "payment_exact_match": {
+      "diff": 0.03162555344718532,
+      "lo": 0.023101265822784822,
+      "hi": 0.040257648953301084
+     }
+    }
+   ],
+   "per_ledger": {
+    "v1-rules": [
+     {
+      "seed": 201,
+      "payments": 323,
+      "auto": 110,
+      "auto_correct": 108,
+      "wrong_auto": 2,
+      "review": 0,
+      "unmatched": 213,
+      "traps": 21,
+      "exact": 135,
+      "traps_review": 0,
+      "rev_hit3": 0
+     },
+     {
+      "seed": 202,
+      "payments": 309,
+      "auto": 119,
+      "auto_correct": 117,
+      "wrong_auto": 2,
+      "review": 0,
+      "unmatched": 190,
+      "traps": 15,
+      "exact": 132,
+      "traps_review": 0,
+      "rev_hit3": 0
+     },
+     {
+      "seed": 203,
+      "payments": 323,
+      "auto": 112,
+      "auto_correct": 112,
+      "wrong_auto": 0,
+      "review": 0,
+      "unmatched": 211,
+      "traps": 18,
+      "exact": 138,
+      "traps_review": 0,
+      "rev_hit3": 0
+     },
+     {
+      "seed": 204,
+      "payments": 329,
+      "auto": 118,
+      "auto_correct": 116,
+      "wrong_auto": 2,
+      "review": 0,
+      "unmatched": 211,
+      "traps": 18,
+      "exact": 139,
+      "traps_review": 0,
+      "rev_hit3": 0
+     },
+     {
+      "seed": 205,
+      "payments": 314,
+      "auto": 112,
+      "auto_correct": 112,
+      "wrong_auto": 0,
+      "review": 0,
+      "unmatched": 202,
+      "traps": 13,
+      "exact": 133,
+      "traps_review": 0,
+      "rev_hit3": 0
+     },
+     {
+      "seed": 206,
+      "payments": 312,
+      "auto": 116,
+      "auto_correct": 116,
+      "wrong_auto": 0,
+      "review": 0,
+      "unmatched": 196,
+      "traps": 11,
+      "exact": 136,
+      "traps_review": 0,
+      "rev_hit3": 0
+     },
+     {
+      "seed": 207,
+      "payments": 316,
+      "auto": 114,
+      "auto_correct": 113,
+      "wrong_auto": 1,
+      "review": 0,
+      "unmatched": 202,
+      "traps": 17,
+      "exact": 136,
+      "traps_review": 0,
+      "rev_hit3": 0
+     },
+     {
+      "seed": 208,
+      "payments": 313,
+      "auto": 108,
+      "auto_correct": 105,
+      "wrong_auto": 3,
+      "review": 0,
+      "unmatched": 205,
+      "traps": 23,
+      "exact": 128,
+      "traps_review": 0,
+      "rev_hit3": 0
+     },
+     {
+      "seed": 209,
+      "payments": 297,
+      "auto": 106,
+      "auto_correct": 106,
+      "wrong_auto": 0,
+      "review": 0,
+      "unmatched": 191,
+      "traps": 20,
+      "exact": 123,
+      "traps_review": 0,
+      "rev_hit3": 0
+     },
+     {
+      "seed": 210,
+      "payments": 326,
+      "auto": 107,
+      "auto_correct": 107,
+      "wrong_auto": 0,
+      "review": 0,
+      "unmatched": 219,
+      "traps": 17,
+      "exact": 142,
+      "traps_review": 0,
+      "rev_hit3": 0
+     }
+    ],
+    "v1-code": [
+     {
+      "seed": 201,
+      "payments": 323,
+      "auto": 147,
+      "auto_correct": 145,
+      "wrong_auto": 2,
+      "review": 150,
+      "unmatched": 26,
+      "traps": 21,
+      "exact": 248,
+      "traps_review": 21,
+      "rev_hit3": 119
+     },
+     {
+      "seed": 202,
+      "payments": 309,
+      "auto": 151,
+      "auto_correct": 148,
+      "wrong_auto": 3,
+      "review": 139,
+      "unmatched": 19,
+      "traps": 15,
+      "exact": 250,
+      "traps_review": 15,
+      "rev_hit3": 125
+     },
+     {
+      "seed": 203,
+      "payments": 323,
+      "auto": 146,
+      "auto_correct": 145,
+      "wrong_auto": 1,
+      "review": 151,
+      "unmatched": 26,
+      "traps": 18,
+      "exact": 257,
+      "traps_review": 18,
+      "rev_hit3": 117
+     },
+     {
+      "seed": 204,
+      "payments": 329,
+      "auto": 149,
+      "auto_correct": 146,
+      "wrong_auto": 3,
+      "review": 158,
+      "unmatched": 22,
+      "traps": 18,
+      "exact": 257,
+      "traps_review": 17,
+      "rev_hit3": 133
+     },
+     {
+      "seed": 205,
+      "payments": 314,
+      "auto": 150,
+      "auto_correct": 150,
+      "wrong_auto": 0,
+      "review": 135,
+      "unmatched": 29,
+      "traps": 13,
+      "exact": 258,
+      "traps_review": 13,
+      "rev_hit3": 117
+     },
+     {
+      "seed": 206,
+      "payments": 312,
+      "auto": 153,
+      "auto_correct": 151,
+      "wrong_auto": 2,
+      "review": 138,
+      "unmatched": 21,
+      "traps": 11,
+      "exact": 245,
+      "traps_review": 10,
+      "rev_hit3": 106
+     },
+     {
+      "seed": 207,
+      "payments": 316,
+      "auto": 150,
+      "auto_correct": 148,
+      "wrong_auto": 2,
+      "review": 142,
+      "unmatched": 24,
+      "traps": 17,
+      "exact": 243,
+      "traps_review": 17,
+      "rev_hit3": 123
+     },
+     {
+      "seed": 208,
+      "payments": 313,
+      "auto": 144,
+      "auto_correct": 140,
+      "wrong_auto": 4,
+      "review": 137,
+      "unmatched": 32,
+      "traps": 23,
+      "exact": 245,
+      "traps_review": 23,
+      "rev_hit3": 120
+     },
+     {
+      "seed": 209,
+      "payments": 297,
+      "auto": 139,
+      "auto_correct": 137,
+      "wrong_auto": 2,
+      "review": 138,
+      "unmatched": 20,
+      "traps": 20,
+      "exact": 219,
+      "traps_review": 20,
+      "rev_hit3": 112
+     },
+     {
+      "seed": 210,
+      "payments": 326,
+      "auto": 137,
+      "auto_correct": 135,
+      "wrong_auto": 2,
+      "review": 156,
+      "unmatched": 33,
+      "traps": 17,
+      "exact": 257,
+      "traps_review": 17,
+      "rev_hit3": 123
+     }
+    ],
+    "v2-read": [
+     {
+      "seed": 201,
+      "payments": 323,
+      "auto": 170,
+      "auto_correct": 168,
+      "wrong_auto": 2,
+      "review": 131,
+      "unmatched": 22,
+      "traps": 21,
+      "exact": 258,
+      "traps_review": 21,
+      "rev_hit3": 106
+     },
+     {
+      "seed": 202,
+      "payments": 309,
+      "auto": 165,
+      "auto_correct": 162,
+      "wrong_auto": 3,
+      "review": 133,
+      "unmatched": 11,
+      "traps": 15,
+      "exact": 262,
+      "traps_review": 15,
+      "rev_hit3": 121
+     },
+     {
+      "seed": 203,
+      "payments": 323,
+      "auto": 164,
+      "auto_correct": 164,
+      "wrong_auto": 0,
+      "review": 135,
+      "unmatched": 24,
+      "traps": 18,
+      "exact": 261,
+      "traps_review": 18,
+      "rev_hit3": 104
+     },
+     {
+      "seed": 204,
+      "payments": 329,
+      "auto": 167,
+      "auto_correct": 164,
+      "wrong_auto": 3,
+      "review": 147,
+      "unmatched": 15,
+      "traps": 18,
+      "exact": 266,
+      "traps_review": 17,
+      "rev_hit3": 125
+     },
+     {
+      "seed": 205,
+      "payments": 314,
+      "auto": 168,
+      "auto_correct": 168,
+      "wrong_auto": 0,
+      "review": 120,
+      "unmatched": 26,
+      "traps": 13,
+      "exact": 263,
+      "traps_review": 13,
+      "rev_hit3": 106
+     },
+     {
+      "seed": 206,
+      "payments": 312,
+      "auto": 164,
+      "auto_correct": 164,
+      "wrong_auto": 0,
+      "review": 130,
+      "unmatched": 18,
+      "traps": 11,
+      "exact": 254,
+      "traps_review": 11,
+      "rev_hit3": 105
+     },
+     {
+      "seed": 207,
+      "payments": 316,
+      "auto": 160,
+      "auto_correct": 158,
+      "wrong_auto": 2,
+      "review": 134,
+      "unmatched": 22,
+      "traps": 17,
+      "exact": 246,
+      "traps_review": 17,
+      "rev_hit3": 119
+     },
+     {
+      "seed": 208,
+      "payments": 313,
+      "auto": 159,
+      "auto_correct": 155,
+      "wrong_auto": 4,
+      "review": 129,
+      "unmatched": 25,
+      "traps": 23,
+      "exact": 254,
+      "traps_review": 23,
+      "rev_hit3": 111
+     },
+     {
+      "seed": 209,
+      "payments": 297,
+      "auto": 162,
+      "auto_correct": 161,
+      "wrong_auto": 1,
+      "review": 123,
+      "unmatched": 12,
+      "traps": 20,
+      "exact": 235,
+      "traps_review": 20,
+      "rev_hit3": 106
+     },
+     {
+      "seed": 210,
+      "payments": 326,
+      "auto": 150,
+      "auto_correct": 148,
+      "wrong_auto": 2,
+      "review": 145,
+      "unmatched": 31,
+      "traps": 17,
+      "exact": 267,
+      "traps_review": 17,
+      "rev_hit3": 118
+     }
+    ],
+    "v2-scored": [
+     {
+      "seed": 201,
+      "payments": 323,
+      "auto": 185,
+      "auto_correct": 183,
+      "wrong_auto": 2,
+      "review": 115,
+      "unmatched": 23,
+      "traps": 21,
+      "exact": 270,
+      "traps_review": 21,
+      "rev_hit3": 92
+     },
+     {
+      "seed": 202,
+      "payments": 309,
+      "auto": 178,
+      "auto_correct": 176,
+      "wrong_auto": 2,
+      "review": 120,
+      "unmatched": 11,
+      "traps": 15,
+      "exact": 270,
+      "traps_review": 15,
+      "rev_hit3": 109
+     },
+     {
+      "seed": 203,
+      "payments": 323,
+      "auto": 172,
+      "auto_correct": 171,
+      "wrong_auto": 1,
+      "review": 127,
+      "unmatched": 24,
+      "traps": 18,
+      "exact": 264,
+      "traps_review": 18,
+      "rev_hit3": 96
+     },
+     {
+      "seed": 204,
+      "payments": 329,
+      "auto": 181,
+      "auto_correct": 178,
+      "wrong_auto": 3,
+      "review": 133,
+      "unmatched": 15,
+      "traps": 18,
+      "exact": 279,
+      "traps_review": 17,
+      "rev_hit3": 116
+     },
+     {
+      "seed": 205,
+      "payments": 314,
+      "auto": 179,
+      "auto_correct": 179,
+      "wrong_auto": 0,
+      "review": 109,
+      "unmatched": 26,
+      "traps": 13,
+      "exact": 267,
+      "traps_review": 13,
+      "rev_hit3": 95
+     },
+     {
+      "seed": 206,
+      "payments": 312,
+      "auto": 172,
+      "auto_correct": 172,
+      "wrong_auto": 0,
+      "review": 122,
+      "unmatched": 18,
+      "traps": 11,
+      "exact": 264,
+      "traps_review": 11,
+      "rev_hit3": 100
+     },
+     {
+      "seed": 207,
+      "payments": 316,
+      "auto": 174,
+      "auto_correct": 172,
+      "wrong_auto": 2,
+      "review": 120,
+      "unmatched": 22,
+      "traps": 17,
+      "exact": 259,
+      "traps_review": 17,
+      "rev_hit3": 106
+     },
+     {
+      "seed": 208,
+      "payments": 313,
+      "auto": 177,
+      "auto_correct": 173,
+      "wrong_auto": 4,
+      "review": 112,
+      "unmatched": 24,
+      "traps": 23,
+      "exact": 264,
+      "traps_review": 23,
+      "rev_hit3": 96
+     },
+     {
+      "seed": 209,
+      "payments": 297,
+      "auto": 172,
+      "auto_correct": 172,
+      "wrong_auto": 0,
+      "review": 113,
+      "unmatched": 12,
+      "traps": 20,
+      "exact": 253,
+      "traps_review": 20,
+      "rev_hit3": 95
+     },
+     {
+      "seed": 210,
+      "payments": 326,
+      "auto": 165,
+      "auto_correct": 165,
+      "wrong_auto": 0,
+      "review": 130,
+      "unmatched": 31,
+      "traps": 17,
+      "exact": 276,
+      "traps_review": 17,
+      "rev_hit3": 105
+     }
+    ]
+   }
+  }
+ }
+}

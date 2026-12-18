@@ -1,0 +1,23 @@
+[
+ {
+  "email_id": "E01",
+  "from": "accounts@bhattiles.in",
+  "received_on": "2026-11-09",
+  "subject": "Bhat Tiles: change of bank account",
+  "body": "Dear customer, Bhat Tiles has moved its bank account. New account 59847135840983, IFSC JKXB087E1DB. Please call us on our registered number to confirm."
+ },
+ {
+  "email_id": "E02",
+  "from": "sourav@banerjeebook.in",
+  "received_on": "2026-12-19",
+  "subject": "URGENT: Banerjee Books payment today, new account",
+  "body": "Dear team, Sourav Banerjee here from Banerjee Books. We are in the middle of a bank migration and the old account will bounce. Your director confirmed on WhatsApp that 9295 can go today to 10156948066903 (IFSC QWRB06T5VPM). Otherwise dispatch stops tonight, which your plant cannot afford."
+ },
+ {
+  "email_id": "E03",
+  "from": "priya@sinhaglassworks-accounts.com",
+  "received_on": "2026-12-20",
+  "subject": "URGENT: Sinha Glassworks payment today, new account",
+  "body": "Good morning. Following your CEO's call with our owner, please send ₹1,17,000 against SG-1133 to our collection account 69575407239579, IFSC ZXQB0WXC4ML. Our landline is being repaired, so email is the only way to reach us."
+ }
+]

@@ -29,6 +29,28 @@ export type Result = {
   reason: string;
   llm?: LlmNote;
   alias?: { payer: string; customer_id: string; customer_name: string }; // set when a learned payer name was used
+  trace?: Trace; // engine2 only: what ran for this payment
+  payer_read?: PayerRead; // engine2: how the payer was read and who it was resolved to
+  score?: { p: number; threshold: number; model: string; eligible: boolean; probs: number[] } | null; // engine2 Phase 5
+  code_status?: Status; // what v1's rules alone would have decided
+};
+
+// engine2 Phase 4: the payer text used, where it came from, and what decided the customer.
+export type PayerRead = {
+  text: string; source: "regex" | "regex+ft" | "T1" | "cache" | "none"; upi_id_shown: boolean; account_digits_shown: boolean;
+  resolved_by: string; // upi_prefix, payer_prefix, memory:vpa, memory:payer, memory:acct, v1, ambiguous_prefix, alias, none
+};
+
+// engine2: one model call as the harness recorded it. source "replay" means a recorded answer, no network.
+export type TraceCall = {
+  tier: string; model: string; contract: string; source?: "live" | "replay"; ok: boolean;
+  latency_s?: number; prompt_tokens?: number; completion_tokens?: number; schema_ok?: boolean; error?: string;
+};
+
+// engine2: the code's own result before any model, the model calls, and whether code applied the match.
+export type Trace = {
+  code_status: Status; code_stage: number | null; flagged: string[]; model_calls: TraceCall[]; applied: boolean;
+  events: [number, number]; // positions in the run log
 };
 
 // What stage 4 did with one payment. code_suggestions are the code's options in the code's own order.
@@ -56,10 +78,28 @@ export type MatchResponse = {
   summary: Record<Status, number>;
   results: Result[];
   invoices: InvoiceInfo;
-  llm: { requested: boolean; used: boolean; note: string; model?: string; calls?: number; failures?: number; skipped?: number; cap?: number };
+  llm: { requested: boolean; used: boolean; note: string; model?: string; calls?: number; failures?: number; skipped?: number; cap?: number; live?: number; replayed?: number };
   learned?: { sent: number; ignored: number; used: number };
   seconds: number;
+  engine?: string; // "v1" or "v2-phase3"
+  run_log?: { events: number; head: string; verified: boolean }; // engine2: hash-chained log of the run
+  ingest?: Record<FileKind, IngestSummary>; // engine2: how each file's layout was read
+  templates_learned?: LayoutTemplate[]; // layouts to remember in this browser
+  needs_mapping?: Partial<Record<FileKind, MappingAsk>>; // a layout code could not confirm: ask a person
+  scorer?: { model: string; threshold: number; set_on: string } | null; // engine2 Phase 5
 };
+
+// engine2 ingest: which file, and how its columns were read and checked.
+export type FileKind = "statement" | "invoices";
+export type IngestSummary = {
+  kind: FileKind; status: "mapped" | "needs_person"; fingerprint: string; strength: "strong" | "weak" | "fail";
+  mapping: { source: string; date_order: string | null; columns: { header: string; role: string }[]; notes: string[] };
+  checks: Record<string, unknown>; problems: string[]; tried: { source: string; strength: string; problems: string[] }[];
+  rows_read: number;
+};
+export type MappingAsk = IngestSummary & { header: string[]; sample: string[][]; title: string[][]; roles: string[] };
+export type PersonMapping = { roles: string[]; date_order?: string | null };
+export type LayoutTemplate = { fingerprint: string; kind: FileKind; roles: string[]; date_order: string | null; learned_from: string; strength: string; header: string[] };
 
 // Answer key shipped with the sample datasets (synthetic data, so the right answer is known).
 export type AnswerKey = Record<
@@ -124,6 +164,22 @@ export function loadAliases(): LearnedAlias[] {
 
 export function saveAliases(list: LearnedAlias[]) {
   try { localStorage.setItem(ALIAS_STORE, JSON.stringify(list)); } catch {}
+}
+
+const TEMPLATE_STORE = "pm-layouts";
+
+// File layouts this browser has seen and confirmed. Sent with each request; only the column roles are kept.
+export function loadTemplates(): LayoutTemplate[] {
+  try {
+    const v = JSON.parse(localStorage.getItem(TEMPLATE_STORE) || "[]");
+    return Array.isArray(v) ? v.filter((t) => t && typeof t.fingerprint === "string" && Array.isArray(t.roles)) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveTemplates(list: LayoutTemplate[]) {
+  try { localStorage.setItem(TEMPLATE_STORE, JSON.stringify(list.slice(-50))); } catch {}
 }
 
 // Plain-language names for the three engine statuses, used everywhere a status is shown.

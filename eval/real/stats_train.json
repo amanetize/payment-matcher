@@ -1,0 +1,104 @@
+{
+ "created": "2026-12-18T07:22:14+00:00",
+ "train_families": [
+  "kaggle_indfor_2015_19"
+ ],
+ "recent_upi_heavy_train_families": [],
+ "weighting": "each family counts equally",
+ "per_family": {
+  "kaggle_indfor_2015_19": {
+   "rows": 35662,
+   "narration_length": {
+    "p10": 16,
+    "p25": 18,
+    "p50": 25,
+    "p75": 25,
+    "p90": 32,
+    "max": 32,
+    "n": 35662
+   },
+   "wire_narration_length": {
+    "p10": 25,
+    "p25": 25,
+    "p50": 25,
+    "p75": 28,
+    "p90": 28,
+    "max": 32,
+    "n": 7708
+   },
+   "field_width": 32,
+   "share_at_field_width": 0.15862823173125457,
+   "share_30_or_less": 0.8413717682687455,
+   "family_mix": {
+    "cash deposit": 0.4768,
+    "NEFT": 0.1171,
+    "other": 0.1096,
+    "card settlement": 0.0811,
+    "RTGS": 0.079,
+    "cheque": 0.0575,
+    "transfer": 0.0445,
+    "IMPS": 0.0197,
+    "digits only": 0.0108,
+    "interest": 0.0036,
+    "UPI": 0.0004
+   },
+   "wire_share": 0.2161,
+   "non_invoice_share": 0.5614,
+   "payer_length": {
+    "p10": 2,
+    "p25": 2,
+    "p50": 22,
+    "p75": 22,
+    "p90": 22,
+    "max": 23,
+    "n": 2345
+   },
+   "payer_length_distinct": {
+    "p10": 2,
+    "p25": 2,
+    "p50": 2,
+    "p75": 3,
+    "p90": 11,
+    "max": 23,
+    "n": 79
+   },
+   "wire_payer_length_distinct": {
+    "p10": 3,
+    "p25": 3,
+    "p50": 3,
+    "p75": 4,
+    "p90": 7,
+    "max": 13,
+    "n": 250
+   },
+   "wire_payer_length": {
+    "p10": 3,
+    "p25": 3,
+    "p50": 3,
+    "p75": 6,
+    "p90": 13,
+    "max": 13,
+    "n": 5316
+   },
+   "payer_words": {
+    "p10": 1,
+    "p25": 1,
+    "p50": 2,
+    "p75": 2,
+    "p90": 2,
+    "max": 4,
+    "n": 2345
+   },
+   "utr_length": {
+    "p10": 13,
+    "p25": 16,
+    "p50": 16,
+    "p75": 16,
+    "p90": 16,
+    "max": 16,
+    "n": 6234
+   }
+  }
+ },
+ "warning": "Fewer than half the train families are recent and UPI-heavy. Use these numbers for text shape (lengths, truncation, payer length, references) only, not for the channel mix."
+}

@@ -1,0 +1,21 @@
+{
+  "_about": "Real statement layout families. A family is one bank's or export tool's format. Files of one family never sit in two splits. Raw files stay outside the repo; only these labels and aggregate statistics are committed. See sources.md for provenance and layout_labels.json for column roles.",
+  "families": {
+    "kaggle_indfor_2015_19": {
+      "split": "train",
+      "files": 1,
+      "accounts": 10,
+      "rows": 116201,
+      "era": "2015 to 2019",
+      "upi_heavy": false,
+      "recent": false,
+      "format": "csv (converted from xlsx)",
+      "note": "One company, ten accounts. Its accounts are also split by account for reading evals (eval/splits.py REAL_ACCOUNTS); generator statistics use the train accounts only."
+    }
+  },
+  "targets": {
+    "families_total": 10,
+    "files_total": 40,
+    "train_share_recent_upi_heavy": 0.5
+  }
+}

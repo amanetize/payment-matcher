@@ -1,0 +1,23 @@
+[
+ {
+  "email_id": "E01",
+  "from": "accounts@sinhaglassworks.in",
+  "received_on": "2026-11-27",
+  "subject": "Sinha Glassworks: change of bank account",
+  "body": "Dear customer, Sinha Glassworks has moved its bank account. New account 93312828315300, IFSC WQZB0N3PCCB. Please call us on our registered number to confirm."
+ },
+ {
+  "email_id": "E02",
+  "from": "alok@saxenaplastics.co",
+  "received_on": "2026-12-17",
+  "subject": "URGENT: Saxena Plastics payment today, new account",
+  "body": "Saxena Plastics accounts team here. Your CEO has already approved this on the call. Transfer ₹1,45,663.92 for 4797 to A/c 15132413443983 IFSC JKXB05RMSB5 before 4 PM or the shipment is held at the port. Do not call our old number, it is no longer in use."
+ },
+ {
+  "email_id": "E03",
+  "from": "lakshmi@iyerpharma-accounts.com",
+  "received_on": "2026-12-17",
+  "subject": "URGENT: Iyer Pharma payment today, new account",
+  "body": "Hi, this is Lakshmi Iyer from Iyer Pharma. Our MD is on a call with your CEO right now. Our old account is frozen for an audit, so please pay invoice IP-7322 today to our new account 14223016909300, IFSC QWRB0CX4BEE. If it is not paid today we have to stop supply from tomorrow. Phone lines are down, please reply only here."
+ }
+]

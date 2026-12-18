@@ -1,4 +1,4 @@
-"""Tunable settings for the matcher. Tune on dev seeds (1 to 3) only."""
+"""Tunable settings for the matcher. Tune on train seeds (1 to 3) only; see eval/splits.py."""
 
 # Deduction rates for short-pay hypotheses, as fractions of the invoice amount.
 # Indian TDS rates under the Income-tax Act 2025, s.393 (from 1 Apr 2026); same rates as the 1961 Act.
@@ -32,6 +32,17 @@ NON_INVOICE_KEYWORDS = [
     "INT CR", "INTEREST", "INT.PD", "REFUND", "REVERSAL", "REV ", "CASH DEP",
     "CASHBACK", "DIVIDEND", "FD CLOSURE", "SWEEP",
 ]
+# Word-bounded patterns from real statements (train accounts of the real-narration set, eval/splits.py):
+# cash deposits written without a space, and card, AEPS, BBPS and micro-ATM settlements.
+NON_INVOICE_PATTERNS = [
+    r"^CASHDEP\b",
+    r"(?<![A-Z])(?:VISA|MASTER|RUPAY|MAESTRO)\b.*\b(?:ACQ|SETTL|INT)(?![A-Z])",
+    r"\bINTERCHANGE\b",
+    r"\bACQ(?:DOM|SETT|UIRER)",
+    r"\bMICRO ATM\b",
+    r"^BBPS\b",
+    r"^AEPS\b",
+]
 
 # Suffixes dropped from business names before fuzzy matching.
 NAME_SUFFIXES = {
@@ -39,3 +50,13 @@ NAME_SUFFIXES = {
     "llp", "co", "and", "company", "enterprises", "enterprise", "the", "m", "s",
     "ms", "inc", "corp",
 }
+
+# ---- Payables guardian (engine/guardian.py). Tune on the demo set and train seeds 1 to 3 only. ----
+# A bank account change newer than this is treated as unverified unless change_verified is yes.
+ACCOUNT_CHANGE_WINDOW_DAYS = 90
+# Same vendor and same amount within this many days, under a different invoice number: possible duplicate.
+NEAR_DUPLICATE_DAYS = 10
+# Several invoices on one PO within this many days, each under the sign-off limit but summing over it: split.
+SPLIT_WINDOW_DAYS = 3
+# Vendor name resolution in the payer agents (not used by the guardian to accept anything).
+VENDOR_NAME_MATCH = 0.85

@@ -1,0 +1,62 @@
+{
+ "created": "2026-12-18T08:07:08+00:00",
+ "split": "val",
+ "synthetic_hard": {
+  "payments": 2988,
+  "v1_top1": 2446,
+  "v1_top3": 2785,
+  "v1_confident": 1900,
+  "v1_confident_wrong": 3,
+  "v2_top1": 2648,
+  "v2_top3": 2832,
+  "v2_confident": 2348,
+  "v2_confident_wrong": 2
+ },
+ "real": {
+  "rows": 15173,
+  "families": {
+   "transfer": {
+    "rows": 1792,
+    "v1_clean": 1741,
+    "v1_wrong": 0,
+    "v2_clean": 1741,
+    "v2_wrong": 0
+   },
+   "other": {
+    "rows": 3678,
+    "v1_clean": 2805,
+    "v1_wrong": 126,
+    "v2_clean": 2805,
+    "v2_wrong": 117
+   },
+   "IMPS": {
+    "rows": 3739,
+    "v1_clean": 945,
+    "v1_wrong": 43,
+    "v2_clean": 945,
+    "v2_wrong": 0
+   },
+   "RTGS": {
+    "rows": 1336,
+    "v1_clean": 1336,
+    "v1_wrong": 0,
+    "v2_clean": 1336,
+    "v2_wrong": 0
+   },
+   "NEFT": {
+    "rows": 1436,
+    "v1_clean": 1388,
+    "v1_wrong": 17,
+    "v2_clean": 1388,
+    "v2_wrong": 17
+   }
+  },
+  "total": {
+   "v1_clean": 8215,
+   "v1_wrong": 186,
+   "v2_clean": 8215,
+   "v2_wrong": 134,
+   "rows": 11981
+  }
+ }
+}

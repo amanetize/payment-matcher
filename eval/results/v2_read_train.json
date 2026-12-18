@@ -1,0 +1,76 @@
+{
+ "created": "2026-12-18T08:06:24+00:00",
+ "split": "train",
+ "synthetic_hard": {
+  "payments": 6076,
+  "v1_top1": 4965,
+  "v1_top3": 5654,
+  "v1_confident": 3819,
+  "v1_confident_wrong": 8,
+  "v2_top1": 5392,
+  "v2_top3": 5759,
+  "v2_confident": 4768,
+  "v2_confident_wrong": 7
+ },
+ "real": {
+  "rows": 35662,
+  "families": {
+   "transfer": {
+    "rows": 1588,
+    "v1_clean": 1586,
+    "v1_wrong": 0,
+    "v2_clean": 1586,
+    "v2_wrong": 0
+   },
+   "other": {
+    "rows": 3910,
+    "v1_clean": 2294,
+    "v1_wrong": 445,
+    "v2_clean": 1882,
+    "v2_wrong": 8
+   },
+   "NEFT": {
+    "rows": 4175,
+    "v1_clean": 3422,
+    "v1_wrong": 0,
+    "v2_clean": 3422,
+    "v2_wrong": 0
+   },
+   "RTGS": {
+    "rows": 2816,
+    "v1_clean": 1894,
+    "v1_wrong": 0,
+    "v2_clean": 1894,
+    "v2_wrong": 0
+   },
+   "cheque": {
+    "rows": 2050,
+    "v1_clean": 81,
+    "v1_wrong": 0,
+    "v2_clean": 81,
+    "v2_wrong": 0
+   },
+   "UPI": {
+    "rows": 16,
+    "v1_clean": 13,
+    "v1_wrong": 0,
+    "v2_clean": 13,
+    "v2_wrong": 0
+   },
+   "IMPS": {
+    "rows": 701,
+    "v1_clean": 678,
+    "v1_wrong": 0,
+    "v2_clean": 678,
+    "v2_wrong": 0
+   }
+  },
+  "total": {
+   "v1_clean": 9968,
+   "v1_wrong": 445,
+   "v2_clean": 9556,
+   "v2_wrong": 8,
+   "rows": 15256
+  }
+ }
+}

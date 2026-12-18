@@ -2,9 +2,9 @@
  "meta": {
   "tier": 1,
   "seed": 5,
-  "split": "test",
+  "split": "val",
   "allocation_unit": "paise",
-  "deduction_rates_confirmed": false
+  "deduction_rates_confirmed": true
  },
  "payments": {
   "P0001": {

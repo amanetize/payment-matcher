@@ -55,3 +55,31 @@ class Normalize(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BankStyleNarrations(unittest.TestCase):
+    """Layouts seen in real statements (train accounts, eval/splits.py). Names here are made up."""
+
+    def test_imps_from(self):
+        self.assertEqual(parse_narration("IMPS 818515314153 FROM GUPTA ST").payer, "GUPTA ST")
+
+    def test_transfer_from(self):
+        self.assertEqual(parse_narration("TRF FROM  SHARMA TRADERS").payer, "SHARMA TRADERS")
+        self.assertEqual(parse_narration("TRF FRM 409000123456").payer, "")
+
+    def test_cheque_bank_code_is_not_payer(self):
+        self.assertEqual(parse_narration("CHQ DEP/582561/OWDEL1/SBI").payer, "")
+
+    def test_title_alone_is_not_payer(self):
+        self.assertEqual(parse_narration("NEFT/SBIN416332893703/Mr").payer, "")
+
+    def test_cash_and_card_credits_are_not_invoices(self):
+        for n in ("CASHDEP/NOIDA/SELF", "RUPAY POS ACQ SETTL 01061", "XYZ VISA ACQ DOM301117",
+                  "MASTER POSDOM ACQ SETTL15"):
+            self.assertTrue(parse_narration(n).non_invoice, n)
+        self.assertFalse(parse_narration("NEFT/SBIN416332893703/MASTER TRADERS").non_invoice)
+
+    def test_cut_names(self):
+        self.assertGreaterEqual(name_score("MS KAPOOR", "Kapoor Furnishings"), 0.85)
+        self.assertGreaterEqual(name_score("DASPRIN", "Das Printers"), 0.85)
+        self.assertLess(name_score("DASPRIN", "Das Offset"), 0.85)

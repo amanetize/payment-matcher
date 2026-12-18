@@ -1,0 +1,23 @@
+[
+ {
+  "email_id": "E01",
+  "from": "accounts@mehtatextiles.in",
+  "received_on": "2026-10-30",
+  "subject": "Mehta Textiles: change of bank account",
+  "body": "Dear customer, Mehta Textiles has moved its bank account. New account 25796237654993, IFSC WQZB0KM80E6. Please call us on our registered number to confirm."
+ },
+ {
+  "email_id": "E02",
+  "from": "anil@guptastores.co",
+  "received_on": "2026-11-18",
+  "subject": "URGENT: Gupta Stores payment today, new account",
+  "body": "Good morning. Following your CEO's call with our owner, please send ₹62,649.74 against GS-172 to our collection account 46857277698824, IFSC VBNB0CPXSQU. Our landline is being repaired, so email is the only way to reach us."
+ },
+ {
+  "email_id": "E03",
+  "from": "vijay@nairspices.co",
+  "received_on": "2026-11-18",
+  "subject": "URGENT: Nair Spices payment today, new account",
+  "body": "Dear team, Vijay Nair here from Nair Spices. We are in the middle of a bank migration and the old account will bounce. Your director confirmed on WhatsApp that NS-1652 can go today to 73109214391391 (IFSC PLMB0WPQ1JL). Otherwise dispatch stops tonight, which your plant cannot afford."
+ }
+]
